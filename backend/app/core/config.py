@@ -35,5 +35,38 @@ class Settings:
         os.getenv("LLM_TIMEOUT", "120")
     )
 
+    EMBEDDING_MODEL = os.getenv(
+        "EMBEDDING_MODEL", "nomic-embed-text"
+    )
+
+    EMBEDDING_BASE_URL = os.getenv(
+        "EMBEDDING_BASE_URL",
+        "http://localhost:11434"
+    )
+
+    EMBEDDING_BATCH_SIZE = int(
+        os.getenv("EMBEDDING_BATCH_SIZE", "32")
+    )
+
+    EMBEDDING_TIMEOUT = float(
+        os.getenv("EMBEDDING_TIMEOUT", "120")
+    )
+
+    RAG_CHUNK_SIZE = int(
+        os.getenv("RAG_CHUNK_SIZE", "1000")
+    )
+
+    RAG_CHUNK_OVERLAP = int(
+        os.getenv("RAG_CHUNK_OVERLAP", "200")
+    )
+
+    RAG_TOP_K = int(
+        os.getenv("RAG_TOP_K", "3")
+    )
+
+    RAG_SIMILARITY_THRESHOLD = float(
+        os.getenv("RAG_SIMILARITY_THRESHOLD", "0.0")
+    )
+
 
 settings = Settings()

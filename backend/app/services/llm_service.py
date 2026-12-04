@@ -38,18 +38,26 @@ class LLMService:
                 f"Unsupported provider: {self.provider}"
             )
 
-    async def generate_response(self, prompt: str):
+    async def generate_response(
+        self,
+        prompt: str,
+        system_prompt: str | None = None
+    ) -> str | None:
+
+        if system_prompt is None:
+
+            system_prompt = (
+                "You are NexusAI, a helpful and accurate "
+                "AI assistant. If you are unsure about "
+                "something, acknowledge your uncertainty."
+            )
 
         response = await self.client.chat.completions.create(
             model=self.model,
             messages=[
                 {
                     "role": "system",
-                    "content": (
-                        "You are NexusAI, a helpful and accurate "
-                        "AI assistant. If you are unsure about "
-                        "something, acknowledge your uncertainty."
-                    )
+                    "content": system_prompt
                 },
                 {
                     "role": "user",

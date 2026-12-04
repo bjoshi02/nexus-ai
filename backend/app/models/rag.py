@@ -1,0 +1,52 @@
+
+from pydantic import BaseModel, Field
+
+from backend.app.core.config import settings
+
+
+class IngestionResponse(BaseModel):
+
+    source: str
+    documents_processed: int
+    chunks_created: int
+    total_vectors: int
+
+
+class RAGQueryRequest(BaseModel):
+
+    question: str = Field(
+        min_length=1,
+        max_length=5000
+    )
+
+    top_k: int = Field(
+        default=settings.RAG_TOP_K,
+        ge=1,
+        le=10
+    )
+
+    similarity_threshold: float = Field(
+        default=settings.RAG_SIMILARITY_THRESHOLD,
+        ge=-1.0,
+        le=1.0
+    )
+
+
+class SourceReference(BaseModel):
+
+    reference_id: int
+    chunk_id: str
+    source: str
+    page_number: int | None = None
+    content: str
+    similarity_score: float
+
+
+class RAGQueryResponse(BaseModel):
+
+    question: str
+    answer: str
+    sources: list[SourceReference]
+    model: str
+    provider: str
+    
