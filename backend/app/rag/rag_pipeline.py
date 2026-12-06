@@ -7,9 +7,13 @@ from backend.app.rag.text_splitter import (
     text_splitter
 )
 
-from backend.app.rag.vector_store import (
-    vector_store
+from backend.app.repositories.base import VectorStore
+
+from backend.app.repositories.pgvector_store import (
+    PgVectorStore
 )
+
+from backend.app.database.connection import database
 
 from backend.app.services.embedding_service import (
     embedding_service
@@ -33,6 +37,10 @@ from backend.app.core.config import settings
 
 
 class RAGPipeline:
+
+    def __init__(self, vector_store: VectorStore):
+
+        self.vector_store = vector_store
 
     SYSTEM_PROMPT = """
     You are NexusAI, a document-based question
@@ -94,13 +102,13 @@ class RAGPipeline:
             )
         ]
 
-        vector_store.add(records)
+        await self.vector_store.add(records)
 
         return IngestionResponse(
             source=documents[0].source,
             documents_processed=len(documents),
             chunks_created=len(chunks),
-            total_vectors=vector_store.count()
+            total_vectors=await self.vector_store.count()
         )
 
     async def query(
@@ -112,7 +120,7 @@ class RAGPipeline:
         )
     ) -> RAGQueryResponse:
 
-        if vector_store.count() == 0:
+        if await self.vector_store.count() == 0:
             return self._empty_response(question)
 
         query_embedding = (
@@ -121,7 +129,7 @@ class RAGPipeline:
             )
         )
 
-        results = vector_store.search(
+        results = await self.vector_store.search(
             query_embedding=query_embedding,
             top_k=top_k,
             threshold=threshold
@@ -214,4 +222,6 @@ class RAGPipeline:
         )
 
 
-rag_pipeline = RAGPipeline()
+vector_store = PgVectorStore(database)
+
+rag_pipeline = RAGPipeline(vector_store)

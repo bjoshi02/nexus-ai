@@ -22,10 +22,7 @@ from backend.app.models.rag import (
 )
 
 from backend.app.rag.rag_pipeline import (
-    rag_pipeline
-)
-
-from backend.app.rag.vector_store import (
+    rag_pipeline,
     vector_store
 )
 
@@ -171,17 +168,18 @@ async def query_documents(
 async def get_stats():
 
     return {
-        "total_vectors": vector_store.count(),
-        "storage_type": "in-memory"
+        "total_vectors": await vector_store.count(),
+        "storage_type": "postgresql-pgvector",
+        "index_type": "hnsw"
     }
 
 
 @router.delete("/index")
 async def clear_index():
 
-    vector_store.clear()
+    await vector_store.clear()
 
     return {
         "message": "Knowledge base cleared",
-        "total_vectors": vector_store.count()
+        "total_vectors": await vector_store.count()
     }

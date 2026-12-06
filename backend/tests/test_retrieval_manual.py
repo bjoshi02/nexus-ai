@@ -55,7 +55,7 @@ async def main():
                 )
             )
 
-        store.add(records)
+        await store.add(records)
 
         question = "Does the company pay for professional courses?"
 
@@ -65,7 +65,7 @@ async def main():
             )
         )
 
-        results = store.search(
+        results = await store.search(
             query_embedding,
             top_k=3
         )

@@ -68,5 +68,41 @@ class Settings:
         os.getenv("RAG_SIMILARITY_THRESHOLD", "0.0")
     )
 
+    POSTGRES_HOST = os.getenv(
+        "POSTGRES_HOST", "localhost"
+    )
+
+    POSTGRES_PORT = int(
+        os.getenv("POSTGRES_PORT", "5432")
+    )
+
+    POSTGRES_DB = os.getenv(
+        "POSTGRES_DB", "nexusai"
+    )
+
+    POSTGRES_USER = os.getenv(
+        "POSTGRES_USER", "nexus_user"
+    )
+
+    POSTGRES_PASSWORD = os.getenv(
+        "POSTGRES_PASSWORD", ""
+    )
+
+    DB_POOL_MIN_SIZE = int(
+        os.getenv("DB_POOL_MIN_SIZE", "1")
+    )
+
+    DB_POOL_MAX_SIZE = int(
+        os.getenv("DB_POOL_MAX_SIZE", "5")
+    )
+
+    EMBEDDING_DIMENSION = int(
+        os.getenv("EMBEDDING_DIMENSION", "768")
+    )
+
+    HNSW_EF_SEARCH = int(
+        os.getenv("HNSW_EF_SEARCH", "40")
+    )
+
 
 settings = Settings()

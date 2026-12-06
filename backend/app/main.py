@@ -13,15 +13,20 @@ from backend.app.services.embedding_service import (
     embedding_service
 )
 
+from backend.app.database.connection import database
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
     try:
+
+        await database.connect()
         yield
 
     finally:
 
+        await database.close()
         await embedding_service.close()
         await llm_service.client.close()
 

@@ -6,8 +6,10 @@ from backend.app.models.document import (
     SearchResult
 )
 
+from backend.app.repositories.base import VectorStore
 
-class InMemoryVectorStore:
+
+class InMemoryVectorStore(VectorStore):
 
     def __init__(self):
 
@@ -39,7 +41,7 @@ class InMemoryVectorStore:
 
         return float(np.clip(score, -1.0, 1.0))
 
-    def add(
+    async def add(
         self,
         records: list[VectorRecord]
     ) -> None:
@@ -68,7 +70,7 @@ class InMemoryVectorStore:
         for record in records:
             self._records[record.chunk.id] = record
 
-    def search(
+    async def search(
         self,
         query_embedding: list[float],
         top_k: int = 3,
@@ -111,11 +113,11 @@ class InMemoryVectorStore:
 
         return results[:top_k]
 
-    def count(self) -> int:
+    async def count(self) -> int:
 
         return len(self._records)
 
-    def clear(self) -> None:
+    async def clear(self) -> None:
 
         self._records.clear()
         self._dimension = None
