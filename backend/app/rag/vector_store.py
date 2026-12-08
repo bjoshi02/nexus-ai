@@ -92,6 +92,18 @@ class InMemoryVectorStore(VectorStore):
 
         for record in self._records.values():
 
+            if source is not None:
+                if record.chunk.source != source:
+                    continue
+
+            if file_id is not None:
+                if record.chunk.file_id != file_id:
+                    continue
+
+            if page_number is not None:
+                if record.chunk.page_number != page_number:
+                    continue
+
             score = self.cosine_similarity(
                 query_embedding,
                 record.embedding

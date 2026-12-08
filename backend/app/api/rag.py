@@ -26,6 +26,14 @@ from backend.app.rag.rag_pipeline import (
     vector_store
 )
 
+from uuid import UUID
+
+from fastapi import Query
+
+from backend.app.models.document import (
+    DocumentMetadata
+)
+
 
 logger = logging.getLogger(__name__)
 
@@ -139,7 +147,14 @@ async def query_documents(
         return await rag_pipeline.query(
             question=request.question,
             top_k=request.top_k,
-            threshold=request.similarity_threshold
+            threshold=request.similarity_threshold,
+            source=request.source,
+            file_id=(
+                str(request.file_id)
+                if request.file_id
+                else None
+            ),
+            page_number=request.page_number
         )
 
     except (
@@ -183,3 +198,49 @@ async def clear_index():
         "message": "Knowledge base cleared",
         "total_vectors": await vector_store.count()
     }
+
+
+@router.get(
+    "/documents",
+    response_model=list[DocumentMetadata]
+)
+async def list_documents(
+    limit: int = Query(
+        default=100,
+        ge=1,
+        le=500
+    ),
+    offset: int = Query(
+        default=0,
+        ge=0
+    )
+):
+
+    return await vector_store.list_documents(
+        limit=limit,
+        offset=offset
+    )
+
+
+@router.delete("/documents/{file_id}")
+async def delete_document(
+    file_id: UUID
+):
+
+    deleted = await vector_store.delete_document(
+        str(file_id)
+    )
+
+    if not deleted:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found"
+        )
+
+    return {
+        "message": "Document deleted successfully",
+        "document_id": str(file_id),
+        "total_vectors": await vector_store.count()
+    }
+

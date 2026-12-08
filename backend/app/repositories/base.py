@@ -1,5 +1,6 @@
 
 from abc import ABC, abstractmethod
+from backend.app.models.document import DocumentMetadata
 
 from backend.app.models.document import (
     VectorRecord,
@@ -21,7 +22,10 @@ class VectorStore(ABC):
         self,
         query_embedding: list[float],
         top_k: int = 3,
-        threshold: float = 0.0
+        threshold: float = 0.0,
+        source: str | None = None,
+        file_id: str | None = None,
+        page_number: int | None = None
     ) -> list[SearchResult]:
         pass
 
@@ -31,4 +35,36 @@ class VectorStore(ABC):
 
     @abstractmethod
     async def clear(self) -> None:
+        pass
+
+class DocumentVectorStore(VectorStore):
+
+    @abstractmethod
+    async def find_document_by_hash(
+        self,
+        content_hash: str
+    ) -> DocumentMetadata | None:
+        pass
+
+    @abstractmethod
+    async def save_document(
+        self,
+        document: DocumentMetadata,
+        records: list[VectorRecord]
+    ) -> bool:
+        pass
+
+    @abstractmethod
+    async def list_documents(
+        self,
+        limit: int = 100,
+        offset: int = 0
+    ) -> list[DocumentMetadata]:
+        pass
+
+    @abstractmethod
+    async def delete_document(
+        self,
+        file_id: str
+    ) -> bool:
         pass

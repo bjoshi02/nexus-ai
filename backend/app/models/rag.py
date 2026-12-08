@@ -1,6 +1,5 @@
-
 from pydantic import BaseModel, Field
-
+from uuid import UUID
 from backend.app.core.config import settings
 
 
@@ -10,6 +9,8 @@ class IngestionResponse(BaseModel):
     documents_processed: int
     chunks_created: int
     total_vectors: int
+    document_id: str | None = None
+    duplicate: bool = False
 
 
 class RAGQueryRequest(BaseModel):
@@ -31,10 +32,22 @@ class RAGQueryRequest(BaseModel):
         le=1.0
     )
 
+    source: str | None = Field(
+        default=None,
+        max_length=255
+    )
+
+    file_id: UUID | None = None
+
+    page_number: int | None = Field(
+        default=None,
+        ge=1
+    )
 
 class SourceReference(BaseModel):
 
     reference_id: int
+    file_id: str | None = None
     chunk_id: str
     source: str
     page_number: int | None = None
@@ -49,4 +62,3 @@ class RAGQueryResponse(BaseModel):
     sources: list[SourceReference]
     model: str
     provider: str
-    

@@ -3,7 +3,9 @@ import numpy as np
 
 from psycopg.rows import dict_row
 
-from backend.app.repositories.base import VectorStore
+from backend.app.repositories.base import (
+    DocumentVectorStore
+)
 
 from backend.app.database.connection import Database
 
@@ -15,8 +17,10 @@ from backend.app.models.document import (
     SearchResult
 )
 
+from backend.app.models.document import DocumentMetadata
 
-class PgVectorStore(VectorStore):
+
+class PgVectorStore(DocumentVectorStore):
 
     def __init__(self, database: Database):
 
@@ -110,11 +114,15 @@ class PgVectorStore(VectorStore):
                     values
                 )
 
+    
     async def search(
         self,
         query_embedding: list[float],
         top_k: int = 3,
-        threshold: float = 0.0
+        threshold: float = 0.0,
+        source: str | None = None,
+        file_id: str | None = None,
+        page_number: int | None = None
     ) -> list[SearchResult]:
 
         if top_k <= 0:
@@ -131,24 +139,115 @@ class PgVectorStore(VectorStore):
             query_embedding
         )
 
-        sql = """
-            SELECT
-                id,
-                document_id,
-                content,
+        conditions = [
+            "embedding_model = %s"
+        ]
+
+        params = [
+            settings.EMBEDDING_MODEL
+        ]
+
+        if source is not None:
+
+            conditions.append("source = %s")
+            params.append(source)
+
+        if file_id is not None:
+
+            conditions.append("file_id = %s")
+            params.append(file_id)
+
+        if page_number is not None:
+
+            conditions.append("page_number = %s")
+            params.append(page_number)
+
+        where_clause = " AND ".join(conditions)
+
+        has_filters = any(
+            value is not None
+            for value in (
                 source,
-                page_number,
-                chunk_index,
-                1 - (embedding <=> %s) AS score
+                file_id,
+                page_number
+            )
+        )
 
-            FROM document_chunks
+        if has_filters:
 
-            WHERE embedding_model = %s
+            # Materialise eligible rows first.
+            # Perform exact similarity search on them.
+            sql = f"""
+                WITH eligible AS MATERIALIZED (
 
-            ORDER BY embedding <=> %s
+                    SELECT
+                        id,
+                        file_id,
+                        document_id,
+                        content,
+                        source,
+                        page_number,
+                        chunk_index,
+                        embedding
 
-            LIMIT %s
-        """
+                    FROM document_chunks
+
+                    WHERE {where_clause}
+                )
+
+                SELECT
+                    id,
+                    file_id,
+                    document_id,
+                    content,
+                    source,
+                    page_number,
+                    chunk_index,
+                    1 - (embedding <=> %s) AS score
+
+                FROM eligible
+
+                ORDER BY embedding <=> %s
+
+                LIMIT %s
+            """
+
+            query_params = (
+                *params,
+                query_vector,
+                query_vector,
+                top_k
+            )
+
+        else:
+
+            # HNSW-compatible unrestricted search.
+            sql = f"""
+                SELECT
+                    id,
+                    file_id,
+                    document_id,
+                    content,
+                    source,
+                    page_number,
+                    chunk_index,
+                    1 - (embedding <=> %s) AS score
+
+                FROM document_chunks
+
+                WHERE {where_clause}
+
+                ORDER BY embedding <=> %s
+
+                LIMIT %s
+            """
+
+            query_params = (
+                query_vector,
+                *params,
+                query_vector,
+                top_k
+            )
 
         async with self.database.pool.connection() as conn:
 
@@ -164,17 +263,14 @@ class PgVectorStore(VectorStore):
                         true
                     )
                     """,
-                    (str(settings.HNSW_EF_SEARCH),)
+                    (
+                        str(settings.HNSW_EF_SEARCH),
+                    )
                 )
 
                 await cursor.execute(
                     sql,
-                    (
-                        query_vector,
-                        settings.EMBEDDING_MODEL,
-                        query_vector,
-                        top_k
-                    )
+                    query_params
                 )
 
                 rows = await cursor.fetchall()
@@ -190,6 +286,11 @@ class PgVectorStore(VectorStore):
 
             chunk = DocumentChunk(
                 id=str(row["id"]),
+                file_id=(
+                    str(row["file_id"])
+                    if row["file_id"] is not None
+                    else None
+                ),
                 document_id=str(row["document_id"]),
                 content=row["content"],
                 source=row["source"],
@@ -205,6 +306,7 @@ class PgVectorStore(VectorStore):
             )
 
         return results
+
 
     async def count(self) -> int:
 
@@ -227,5 +329,183 @@ class PgVectorStore(VectorStore):
             async with conn.cursor() as cursor:
 
                 await cursor.execute(
-                    "TRUNCATE TABLE document_chunks"
+                    """
+                    TRUNCATE TABLE
+                        document_chunks,
+                        documents
+                    """
                 )
+
+    async def find_document_by_hash(
+        self,
+        content_hash: str
+    ) -> DocumentMetadata | None:
+
+        async with self.database.pool.connection() as conn:
+
+            async with conn.cursor(
+                row_factory=dict_row
+            ) as cursor:
+
+                await cursor.execute(
+                    """
+                    SELECT *
+                    FROM documents
+                    WHERE content_hash = %s
+                    """,
+                    (content_hash,)
+                )
+
+                row = await cursor.fetchone()
+
+        if row is None:
+            return None
+
+        row["id"] = str(row["id"])
+
+        return DocumentMetadata(**row)
+
+
+    async def save_document(
+        self,
+        document: DocumentMetadata,
+        records: list[VectorRecord]
+    ) -> bool:
+
+        document_sql = """
+            INSERT INTO documents (
+                id,
+                filename,
+                content_hash,
+                file_type,
+                file_size,
+                chunk_count
+            )
+            VALUES (%s, %s, %s, %s, %s, %s)
+
+            ON CONFLICT (content_hash)
+            DO NOTHING
+
+            RETURNING id
+        """
+
+        chunk_sql = """
+            INSERT INTO document_chunks (
+                id,
+                file_id,
+                document_id,
+                content,
+                source,
+                page_number,
+                chunk_index,
+                embedding,
+                embedding_model
+            )
+            VALUES (
+                %s, %s, %s, %s, %s,
+                %s, %s, %s, %s
+            )
+        """
+
+        values = [
+            (
+                record.chunk.id,
+                document.id,
+                record.chunk.document_id,
+                record.chunk.content,
+                record.chunk.source,
+                record.chunk.page_number,
+                record.chunk.chunk_index,
+                self._validate_embedding(
+                    record.embedding
+                ),
+                settings.EMBEDDING_MODEL
+            )
+            for record in records
+        ]
+
+        async with self.database.pool.connection() as conn:
+
+            async with conn.cursor() as cursor:
+
+                await cursor.execute(
+                    document_sql,
+                    (
+                        document.id,
+                        document.filename,
+                        document.content_hash,
+                        document.file_type,
+                        document.file_size,
+                        document.chunk_count
+                    )
+                )
+
+                inserted = await cursor.fetchone()
+
+                if inserted is None:
+                    return False
+
+                await cursor.executemany(
+                    chunk_sql,
+                    values
+                )
+
+        return True
+
+    async def list_documents(
+        self,
+        limit: int = 100,
+        offset: int = 0
+    ) -> list[DocumentMetadata]:
+
+        async with self.database.pool.connection() as conn:
+
+            async with conn.cursor(
+                row_factory=dict_row
+            ) as cursor:
+
+                await cursor.execute(
+                    """
+                    SELECT *
+                    FROM documents
+                    ORDER BY created_at DESC, id DESC
+                    LIMIT %s OFFSET %s
+                    """,
+                    (limit, offset)
+                )
+
+                rows = await cursor.fetchall()
+
+        documents = []
+
+        for row in rows:
+
+            row["id"] = str(row["id"])
+
+            documents.append(
+                DocumentMetadata(**row)
+            )
+
+        return documents
+
+    async def delete_document(
+        self,
+        file_id: str
+    ) -> bool:
+
+        async with self.database.pool.connection() as conn:
+
+            async with conn.cursor() as cursor:
+
+                await cursor.execute(
+                    """
+                    DELETE FROM documents
+                    WHERE id = %s
+                    RETURNING id
+                    """,
+                    (file_id,)
+                )
+
+                deleted = await cursor.fetchone()
+
+        return deleted is not None

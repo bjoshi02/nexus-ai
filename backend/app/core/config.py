@@ -104,5 +104,13 @@ class Settings:
         os.getenv("HNSW_EF_SEARCH", "40")
     )
 
+    RAG_CHUNK_SIZE_TOKENS = int(
+        os.getenv("RAG_CHUNK_SIZE_TOKENS", "400")
+    )
+
+    RAG_CHUNK_OVERLAP_TOKENS = int(
+        os.getenv("RAG_CHUNK_OVERLAP_TOKENS", "60")
+    )
+
 
 settings = Settings()

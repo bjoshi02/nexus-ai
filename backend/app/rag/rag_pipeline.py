@@ -35,10 +35,29 @@ from backend.app.models.rag import (
 
 from backend.app.core.config import settings
 
+from pathlib import Path
+
+from starlette.concurrency import run_in_threadpool
+
+from backend.app.rag.document_hasher import (
+    document_hasher
+)
+
+from backend.app.models.document import (
+    DocumentMetadata
+)
+
+from backend.app.repositories.base import (
+    DocumentVectorStore
+)
+
 
 class RAGPipeline:
 
-    def __init__(self, vector_store: VectorStore):
+    def __init__(
+        self,
+        vector_store: DocumentVectorStore
+    ):
 
         self.vector_store = vector_store
 
@@ -58,24 +77,52 @@ class RAGPipeline:
     7. Keep the answer clear and relevant.
     """
 
+    
     async def ingest(
         self,
         file_path: str,
         source_name: str | None = None
     ) -> IngestionResponse:
 
-        documents = document_loader.load(file_path)
+        path = Path(file_path)
 
-        if source_name:
-            for document in documents:
-                document.source = source_name
+        filename = source_name or path.name
+
+        # Step 1: Calculate the file fingerprint.
+        content_hash = await run_in_threadpool(
+            document_hasher.hash_file,
+            file_path
+        )
+
+        # Step 2: Check for duplicate documents.
+        existing = (
+            await self.vector_store.find_document_by_hash(
+                content_hash
+            )
+        )
+
+        if existing:
+            return await self._duplicate_response(
+                existing
+            )
+
+        # Step 3: Extract document content.
+        documents = await run_in_threadpool(
+            document_loader.load,
+            file_path
+        )
 
         if not documents:
             raise ValueError(
                 "No readable document content found"
             )
 
-        chunks = text_splitter.split_documents(
+        for document in documents:
+            document.source = filename
+
+        # Step 4: Perform advanced chunking.
+        chunks = await run_in_threadpool(
+            text_splitter.split_documents,
             documents
         )
 
@@ -84,6 +131,19 @@ class RAGPipeline:
                 "No document chunks generated"
             )
 
+        # Step 5: Create file-level metadata.
+        metadata = DocumentMetadata(
+            filename=filename,
+            content_hash=content_hash,
+            file_type=path.suffix.lower(),
+            file_size=path.stat().st_size,
+            chunk_count=len(chunks)
+        )
+
+        for chunk in chunks:
+            chunk.file_id = metadata.id
+
+        # Step 6: Generate embeddings.
         embeddings = (
             await embedding_service.embed_documents(
                 [chunk.content for chunk in chunks]
@@ -102,22 +162,63 @@ class RAGPipeline:
             )
         ]
 
-        await self.vector_store.add(records)
+        # Step 7: Persist document and chunks atomically.
+        inserted = await self.vector_store.save_document(
+            metadata,
+            records
+        )
+
+        # Handle concurrent duplicate uploads.
+        if not inserted:
+
+            existing = (
+                await self.vector_store.find_document_by_hash(
+                    content_hash
+                )
+            )
+
+            if existing is None:
+                raise RuntimeError(
+                    "Concurrent document state changed; retry"
+                )
+
+            return await self._duplicate_response(
+                existing
+            )
 
         return IngestionResponse(
-            source=documents[0].source,
+            document_id=metadata.id,
+            source=filename,
             documents_processed=len(documents),
             chunks_created=len(chunks),
-            total_vectors=await self.vector_store.count()
+            total_vectors=await self.vector_store.count(),
+            duplicate=False
         )
+
+
+    async def _duplicate_response(
+        self,
+        document: DocumentMetadata
+    ) -> IngestionResponse:
+
+        return IngestionResponse(
+            document_id=document.id,
+            source=document.filename,
+            documents_processed=0,
+            chunks_created=0,
+            total_vectors=await self.vector_store.count(),
+            duplicate=True
+        )
+
 
     async def query(
         self,
         question: str,
         top_k: int = settings.RAG_TOP_K,
-        threshold: float = (
-            settings.RAG_SIMILARITY_THRESHOLD
-        )
+        threshold: float = settings.RAG_SIMILARITY_THRESHOLD,
+        source: str | None = None,
+        file_id: str | None = None,
+        page_number: int | None = None
     ) -> RAGQueryResponse:
 
         if await self.vector_store.count() == 0:
@@ -132,7 +233,10 @@ class RAGPipeline:
         results = await self.vector_store.search(
             query_embedding=query_embedding,
             top_k=top_k,
-            threshold=threshold
+            threshold=threshold,
+            source=source,
+            file_id=file_id,
+            page_number=page_number
         )
 
         if not results:
@@ -147,6 +251,7 @@ class RAGPipeline:
             sources.append(
                 SourceReference(
                     reference_id=index,
+                    file_id=result.chunk.file_id,
                     chunk_id=result.chunk.id,
                     source=result.chunk.source,
                     page_number=result.chunk.page_number,
