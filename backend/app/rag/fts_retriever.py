@@ -1,6 +1,5 @@
 from dataclasses import dataclass
-
-from psycopg_pool import ConnectionPool
+from psycopg_pool import AsyncConnectionPool
 from psycopg.rows import dict_row
 
 
@@ -13,10 +12,10 @@ class FTSResult:
 
 class FTSRetriever:
 
-    def __init__(self, pool: ConnectionPool):
+    def __init__(self, pool: AsyncConnectionPool):
         self.pool = pool
 
-    def search(
+    async def search(
         self,
         query: str,
         top_k: int = 5,
@@ -50,8 +49,8 @@ class FTSRetriever:
             LIMIT %s
         """
 
-        with self.pool.connection() as conn:
-            with conn.cursor(
+        async with self.pool.connection() as conn:
+            async with conn.cursor(
                 row_factory=dict_row
             ) as cursor:
 
@@ -70,4 +69,3 @@ class FTSRetriever:
             )
             for row in rows
         ]
-    
