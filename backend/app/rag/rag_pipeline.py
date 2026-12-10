@@ -1,3 +1,11 @@
+from backend.app.rag.reranker import (
+    CrossEncoderReranker,
+)
+
+from backend.app.rag.reranking_retriever import (
+    RerankingRetriever,
+)
+
 from backend.app.rag.dense_retriever import (
     DenseRetriever
 )
@@ -68,7 +76,7 @@ class RAGPipeline:
     def __init__(
         self,
         vector_store: DocumentVectorStore,
-        retriever: HybridRetriever,
+        retriever: RerankingRetriever,
     ):
         self.vector_store = vector_store
         self.retriever = retriever
@@ -252,34 +260,34 @@ class RAGPipeline:
 
         # Step 2: Construct source references.
 
-        sources = []
+        sources = [
+            SourceReference(
+                reference_id=index,
+                file_id=result.chunk.file_id,
+                chunk_id=result.chunk.id,
+                source=result.chunk.source,
+                page_number=result.chunk.page_number,
+                content=result.chunk.content,
 
-        for index, result in enumerate(
-            results,
-            start=1,
-        ):
-            sources.append(
-                SourceReference(
-                    reference_id=index,
-                    file_id=result.chunk.file_id,
-                    chunk_id=result.chunk.id,
-                    source=result.chunk.source,
-                    page_number=result.chunk.page_number,
-                    content=result.chunk.content,
+                similarity_score=(
+                    result.retrieval_scores.get("dense")
+                ),
 
-                    similarity_score=(
-                        result.retrieval_scores.get("dense")
-                    ),
+                lexical_score=(
+                    result.retrieval_scores.get("lexical")
+                ),
 
-                    lexical_score=(
-                        result.retrieval_scores.get("lexical")
-                    ),
+                rrf_score=result.score,
 
-                    rrf_score=result.score,
+                rerank_score=result.rerank_score,
 
-                    ranks=result.ranks,
-                )
+                ranks=result.ranks,
             )
+            for index, result in enumerate(
+                results,
+                start=1,
+            )
+        ]
 
         # Step 3: Build the prompt.
 
@@ -372,7 +380,21 @@ hybrid_retriever = HybridRetriever(
     rrf_k=60,
 )
 
+cross_encoder_reranker = CrossEncoderReranker(
+    model_name=(
+        "cross-encoder/ms-marco-MiniLM-L6-v2"
+    ),
+    batch_size=16,
+    device="cpu",
+)
+
+reranking_retriever = RerankingRetriever(
+    hybrid_retriever=hybrid_retriever,
+    reranker=cross_encoder_reranker,
+    candidate_k=20,
+)
+
 rag_pipeline = RAGPipeline(
     vector_store=vector_store,
-    retriever=hybrid_retriever,
+    retriever=reranking_retriever,
 )
