@@ -54,12 +54,12 @@ class FTSRetriever:
                 row_factory=dict_row
             ) as cursor:
 
-                cursor.execute(
+                await cursor.execute(
                     sql,
                     (query, top_k),
                 )
 
-                rows = cursor.fetchall()
+                rows = await cursor.fetchall()
 
         return [
             FTSResult(
