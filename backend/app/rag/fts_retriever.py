@@ -42,6 +42,41 @@ class FTSRetriever:
         if not query.strip():
             return []
 
+        # Step 1: Strict lexical retrieval.
+
+        results = await self._execute_search(
+            query=query,
+            top_k=top_k,
+            source=source,
+            file_id=file_id,
+            page_number=page_number,
+            fallback=False,
+        )
+
+        if results:
+            return results
+
+        # Step 2: Broader OR-based retrieval.
+
+        return await self._execute_search(
+            query=query,
+            top_k=top_k,
+            source=source,
+            file_id=file_id,
+            page_number=page_number,
+            fallback=True,
+        )
+
+    async def _execute_search(
+        self,
+        query: str,
+        top_k: int,
+        source: str | None,
+        file_id: str | None,
+        page_number: int | None,
+        fallback: bool,
+    ) -> list[FTSResult]:
+
         conditions = [
             "dc.search_vector @@ sq.query",
             "dc.embedding_model = %s",
@@ -66,12 +101,28 @@ class FTSRetriever:
 
         where_clause = " AND ".join(conditions)
 
+        if fallback:
+            query_expression = """
+                (
+                    SELECT string_agg(
+                        quote_literal(lexeme),
+                        ' | '
+                    )::tsquery
+                    FROM unnest(
+                        tsvector_to_array(
+                            to_tsvector('english', %s)
+                        )
+                    ) AS terms(lexeme)
+                )
+            """
+        else:
+            query_expression = """
+                websearch_to_tsquery('english', %s)
+            """
+
         sql = f"""
             WITH search_query AS (
-                SELECT websearch_to_tsquery(
-                    'english',
-                    %s
-                ) AS query
+                SELECT {query_expression} AS query
             )
             SELECT
                 dc.id,
