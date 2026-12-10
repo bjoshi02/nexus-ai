@@ -1,3 +1,14 @@
+from backend.app.rag.dense_retriever import (
+    DenseRetriever
+)
+
+from backend.app.rag.fts_retriever import (
+    FTSRetriever
+)
+
+from backend.app.rag.hybrid_retriever import (
+    HybridRetriever
+)
 
 from backend.app.rag.document_loader import (
     document_loader
@@ -56,10 +67,11 @@ class RAGPipeline:
 
     def __init__(
         self,
-        vector_store: DocumentVectorStore
+        vector_store: DocumentVectorStore,
+        retriever: HybridRetriever,
     ):
-
         self.vector_store = vector_store
+        self.retriever = retriever
 
     SYSTEM_PROMPT = """
     You are NexusAI, a document-based question
@@ -218,36 +230,34 @@ class RAGPipeline:
         threshold: float = settings.RAG_SIMILARITY_THRESHOLD,
         source: str | None = None,
         file_id: str | None = None,
-        page_number: int | None = None
+        page_number: int | None = None,
     ) -> RAGQueryResponse:
 
         if await self.vector_store.count() == 0:
             return self._empty_response(question)
 
-        query_embedding = (
-            await embedding_service.embed_query(
-                question
-            )
-        )
+        # Step 1: Perform hybrid retrieval.
 
-        results = await self.vector_store.search(
-            query_embedding=query_embedding,
+        results = await self.retriever.search(
+            query=question,
             top_k=top_k,
             threshold=threshold,
             source=source,
             file_id=file_id,
-            page_number=page_number
+            page_number=page_number,
         )
 
         if not results:
             return self._empty_response(question)
 
+        # Step 2: Construct source references.
+
         sources = []
 
         for index, result in enumerate(
-            results, start=1
+            results,
+            start=1,
         ):
-
             sources.append(
                 SourceReference(
                     reference_id=index,
@@ -256,18 +266,33 @@ class RAGPipeline:
                     source=result.chunk.source,
                     page_number=result.chunk.page_number,
                     content=result.chunk.content,
-                    similarity_score=result.score
+
+                    similarity_score=(
+                        result.retrieval_scores.get("dense")
+                    ),
+
+                    lexical_score=(
+                        result.retrieval_scores.get("lexical")
+                    ),
+
+                    rrf_score=result.score,
+
+                    ranks=result.ranks,
                 )
             )
 
+        # Step 3: Build the prompt.
+
         prompt = self._build_prompt(
             question,
-            sources
+            sources,
         )
+
+        # Step 4: Generate the answer.
 
         answer = await llm_service.generate_response(
             prompt=prompt,
-            system_prompt=self.SYSTEM_PROMPT
+            system_prompt=self.SYSTEM_PROMPT,
         )
 
         if not answer or not answer.strip():
@@ -275,12 +300,14 @@ class RAGPipeline:
                 "LLM returned an empty response"
             )
 
+        # Step 5: Return the answer and citations.
+
         return RAGQueryResponse(
             question=question,
             answer=answer,
             sources=sources,
             model=llm_service.model,
-            provider=llm_service.provider
+            provider=llm_service.provider,
         )
 
     def _build_prompt(
@@ -329,4 +356,23 @@ class RAGPipeline:
 
 vector_store = PgVectorStore(database)
 
-rag_pipeline = RAGPipeline(vector_store)
+dense_retriever = DenseRetriever(
+    embedding_service=embedding_service,
+    vector_store=vector_store,
+)
+
+fts_retriever = FTSRetriever(
+    pool=database.pool,
+)
+
+hybrid_retriever = HybridRetriever(
+    dense_retriever=dense_retriever,
+    lexical_retriever=fts_retriever,
+    candidate_k=20,
+    rrf_k=60,
+)
+
+rag_pipeline = RAGPipeline(
+    vector_store=vector_store,
+    retriever=hybrid_retriever,
+)

@@ -1,13 +1,25 @@
 from dataclasses import dataclass
+
 from psycopg_pool import AsyncConnectionPool
 from psycopg.rows import dict_row
+
+from backend.app.models.document import DocumentChunk
+from backend.app.core.config import settings
 
 
 @dataclass(frozen=True)
 class FTSResult:
-    chunk_id: str
-    content: str
+
+    chunk: DocumentChunk
     score: float
+
+    @property
+    def chunk_id(self) -> str:
+        return str(self.chunk.id)
+
+    @property
+    def content(self) -> str:
+        return self.chunk.content
 
 
 class FTSRetriever:
@@ -19,6 +31,9 @@ class FTSRetriever:
         self,
         query: str,
         top_k: int = 5,
+        source: str | None = None,
+        file_id: str | None = None,
+        page_number: int | None = None,
     ) -> list[FTSResult]:
 
         if top_k <= 0:
@@ -27,7 +42,31 @@ class FTSRetriever:
         if not query.strip():
             return []
 
-        sql = """
+        conditions = [
+            "dc.search_vector @@ sq.query",
+            "dc.embedding_model = %s",
+        ]
+
+        params = [
+            query,
+            settings.EMBEDDING_MODEL,
+        ]
+
+        if source is not None:
+            conditions.append("dc.source = %s")
+            params.append(source)
+
+        if file_id is not None:
+            conditions.append("dc.file_id = %s")
+            params.append(file_id)
+
+        if page_number is not None:
+            conditions.append("dc.page_number = %s")
+            params.append(page_number)
+
+        where_clause = " AND ".join(conditions)
+
+        sql = f"""
             WITH search_query AS (
                 SELECT websearch_to_tsquery(
                     'english',
@@ -35,8 +74,13 @@ class FTSRetriever:
                 ) AS query
             )
             SELECT
-                dc.id AS chunk_id,
+                dc.id,
+                dc.file_id,
+                dc.document_id,
                 dc.content,
+                dc.source,
+                dc.page_number,
+                dc.chunk_index,
                 ts_rank_cd(
                     dc.search_vector,
                     sq.query,
@@ -44,10 +88,12 @@ class FTSRetriever:
                 ) AS score
             FROM document_chunks dc
             CROSS JOIN search_query sq
-            WHERE dc.search_vector @@ sq.query
+            WHERE {where_clause}
             ORDER BY score DESC, dc.id
             LIMIT %s
         """
+
+        params.append(top_k)
 
         async with self.pool.connection() as conn:
             async with conn.cursor(
@@ -56,15 +102,26 @@ class FTSRetriever:
 
                 await cursor.execute(
                     sql,
-                    (query, top_k),
+                    tuple(params),
                 )
 
                 rows = await cursor.fetchall()
 
         return [
             FTSResult(
-                chunk_id=str(row["chunk_id"]),
-                content=row["content"],
+                chunk=DocumentChunk(
+                    id=str(row["id"]),
+                    file_id=(
+                        str(row["file_id"])
+                        if row["file_id"] is not None
+                        else None
+                    ),
+                    document_id=str(row["document_id"]),
+                    content=row["content"],
+                    source=row["source"],
+                    page_number=row["page_number"],
+                    chunk_index=row["chunk_index"],
+                ),
                 score=float(row["score"]),
             )
             for row in rows

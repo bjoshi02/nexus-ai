@@ -52,7 +52,15 @@ class SourceReference(BaseModel):
     source: str
     page_number: int | None = None
     content: str
-    similarity_score: float
+
+    similarity_score: float | None = None
+    lexical_score: float | None = None
+    rrf_score: float | None = None
+    rerank_score: float | None = None
+
+    ranks: dict[str, int] = Field(
+        default_factory=dict
+    )
 
 
 class RAGQueryResponse(BaseModel):

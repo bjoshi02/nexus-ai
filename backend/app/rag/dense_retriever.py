@@ -1,11 +1,21 @@
 from dataclasses import dataclass
 
+from backend.app.models.document import DocumentChunk
+
 
 @dataclass(frozen=True)
 class DenseResult:
-    chunk_id: str
-    content: str
+
+    chunk: DocumentChunk
     score: float
+
+    @property
+    def chunk_id(self) -> str:
+        return str(self.chunk.id)
+
+    @property
+    def content(self) -> str:
+        return self.chunk.content
 
 
 class DenseRetriever:
@@ -22,22 +32,36 @@ class DenseRetriever:
         self,
         query: str,
         top_k: int = 5,
+        source: str | None = None,
+        file_id: str | None = None,
+        page_number: int | None = None,
+        threshold: float = -1.0,
     ) -> list[DenseResult]:
 
+        if top_k <= 0:
+            raise ValueError("top_k must be positive")
+
+        if not query.strip():
+            return []
+
         query_embedding = (
-            await self.embedding_service.embed_query(query)
+            await self.embedding_service.embed_query(
+                query
+            )
         )
 
         results = await self.vector_store.search(
             query_embedding=query_embedding,
             top_k=top_k,
-            threshold=-1.0,
+            threshold=threshold,
+            source=source,
+            file_id=file_id,
+            page_number=page_number,
         )
 
         return [
             DenseResult(
-                chunk_id=result.chunk.id,
-                content=result.chunk.content,
+                chunk=result.chunk,
                 score=result.score,
             )
             for result in results
