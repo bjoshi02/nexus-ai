@@ -41,11 +41,12 @@ class LLMService:
     async def generate_response(
         self,
         prompt: str,
-        system_prompt: str | None = None
+        system_prompt: str | None = None,
+        temperature: float | None = None,
+        max_tokens: int | None = None,
     ) -> str | None:
 
         if system_prompt is None:
-
             system_prompt = (
                 "You are NexusAI, a helpful and accurate "
                 "AI assistant. If you are unsure about "
@@ -57,15 +58,23 @@ class LLMService:
             messages=[
                 {
                     "role": "system",
-                    "content": system_prompt
+                    "content": system_prompt,
                 },
                 {
                     "role": "user",
-                    "content": prompt
-                }
+                    "content": prompt,
+                },
             ],
-            temperature=settings.LLM_TEMPERATURE,
-            max_tokens=settings.LLM_MAX_TOKENS
+            temperature=(
+                temperature
+                if temperature is not None
+                else settings.LLM_TEMPERATURE
+            ),
+            max_tokens=(
+                max_tokens
+                if max_tokens is not None
+                else settings.LLM_MAX_TOKENS
+            ),
         )
 
         return response.choices[0].message.content

@@ -3,6 +3,8 @@ import json
 
 from pathlib import Path
 
+from time import perf_counter
+
 from backend.app.rag.rag_pipeline import (
     dense_retriever,
     fts_retriever,
@@ -11,6 +13,8 @@ from backend.app.rag.rag_pipeline import (
 )
 
 from backend.app.database.connection import database
+
+from backend.app.rag.rag_pipeline import query_transformer
 
 from backend.app.services.embedding_service import (
     embedding_service,
@@ -25,6 +29,10 @@ from backend.app.core.config import settings
 from backend.evaluation.evaluator import (
     RetrievalEvaluator,
 )
+
+rewrite_latencies: list[float] = []
+rewritten_retrieval_latencies: list[float] = []
+rewrite_records: list[dict] = []
 
 
 # ----------------------------------------
@@ -97,6 +105,53 @@ async def reranked_adapter(
         for result in results
     ]
 
+# ----------------------------------------
+# Rewritten search adapter
+# ----------------------------------------
+
+async def rewritten_search(
+    query: str,
+    k: int,
+) -> list[str]:
+
+    # Measure query rewriting latency
+    start = perf_counter()
+
+    rewritten_query = await query_transformer.rewrite(
+        query
+    )
+
+    rewrite_end = perf_counter()
+
+    # Reuse the existing reranked adapter
+    chunk_ids = await reranked_adapter(
+        query=rewritten_query,
+        k=k,
+    )
+
+    retrieval_end = perf_counter()
+
+    rewrite_ms = (rewrite_end - start) * 1000
+
+    retrieval_ms = (
+        retrieval_end - rewrite_end
+    ) * 1000
+
+    rewrite_latencies.append(rewrite_ms)
+
+    rewritten_retrieval_latencies.append(
+        retrieval_ms
+    )
+
+    rewrite_records.append({
+        "original_query": query,
+        "rewritten_query": rewritten_query,
+        "rewrite_latency_ms": rewrite_ms,
+        "retrieval_latency_ms": retrieval_ms,
+    })
+
+    return chunk_ids
+
 
 # ----------------------------------------
 # Benchmark runner
@@ -114,7 +169,6 @@ async def run_benchmark(
     with dataset_path.open(
         encoding="utf-8"
     ) as file:
-
         dataset = json.load(file)
 
     if not dataset:
@@ -133,6 +187,12 @@ async def run_benchmark(
             k,
         )
 
+        # Exclude warm-up measurements
+        if name == "Rewritten":
+            rewrite_latencies.clear()
+            rewritten_retrieval_latencies.clear()
+            rewrite_records.clear()
+
         print(f"Evaluating {name} retriever...")
 
         result = await evaluator.evaluate(
@@ -144,7 +204,6 @@ async def run_benchmark(
         report[name] = result
 
     return report
-
 
 # ----------------------------------------
 # Print benchmark report
@@ -185,6 +244,91 @@ def print_report(report: dict):
     print("=" * 105)
 
 
+def print_rewrite_report():
+
+    if not rewrite_latencies:
+        return
+
+    avg_rewrite = (
+        sum(rewrite_latencies)
+        / len(rewrite_latencies)
+    )
+
+    avg_retrieval = (
+        sum(rewritten_retrieval_latencies)
+        / len(rewritten_retrieval_latencies)
+    )
+
+    unchanged_count = sum(
+        record["original_query"].strip()
+        == record["rewritten_query"].strip()
+        for record in rewrite_records
+    )
+
+    print("\n" + "=" * 70)
+    print("QUERY REWRITING PERFORMANCE")
+    print("=" * 70)
+
+    print(
+        f"Total queries evaluated: "
+        f"{len(rewrite_latencies)}"
+    )
+
+    print(
+        f"Average rewriting latency: "
+        f"{avg_rewrite:.2f} ms"
+    )
+
+    print(
+        f"Average retrieval latency: "
+        f"{avg_retrieval:.2f} ms"
+    )
+
+    print(
+        f"Average combined latency: "
+        f"{avg_rewrite + avg_retrieval:.2f} ms"
+    )
+
+    print(
+        f"Minimum rewriting latency: "
+        f"{min(rewrite_latencies):.2f} ms"
+    )
+
+    print(
+        f"Maximum rewriting latency: "
+        f"{max(rewrite_latencies):.2f} ms"
+    )
+
+    print(f"Unchanged queries: {unchanged_count}")
+
+    print("=" * 70)
+
+
+def save_rewrite_records():
+
+    output_path = (
+        Path(__file__).parent
+        / "rewrite_results.json"
+    )
+
+    with output_path.open(
+        "w",
+        encoding="utf-8",
+    ) as file:
+
+        json.dump(
+            rewrite_records,
+            file,
+            indent=4,
+            ensure_ascii=False,
+        )
+
+    print(
+        f"\nRewrite results saved to: "
+        f"{output_path}"
+    )
+
+
 # ----------------------------------------
 # Application lifecycle
 # ----------------------------------------
@@ -201,18 +345,20 @@ async def main():
                 "Sparse": sparse_adapter,
                 "Hybrid": hybrid_adapter,
                 "Reranked": reranked_adapter,
+                "Rewritten": rewritten_search,
             },
             k=5,
         )
 
         print_report(report)
+        print_rewrite_report()
+        save_rewrite_records()
 
     finally:
 
         await database.close()
         await embedding_service.close()
         await llm_service.client.close()
-
 
 if __name__ == "__main__":
 

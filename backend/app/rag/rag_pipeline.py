@@ -1,3 +1,7 @@
+from backend.app.services.query_transformer import (
+    QueryTransformer,
+)
+
 from backend.app.rag.reranker import (
     CrossEncoderReranker,
 )
@@ -77,9 +81,11 @@ class RAGPipeline:
         self,
         vector_store: DocumentVectorStore,
         retriever: RerankingRetriever,
+        query_transformer: QueryTransformer,
     ):
         self.vector_store = vector_store
         self.retriever = retriever
+        self.query_transformer = query_transformer
 
     SYSTEM_PROMPT = """
     You are NexusAI, a document-based question
@@ -244,10 +250,20 @@ class RAGPipeline:
         if await self.vector_store.count() == 0:
             return self._empty_response(question)
 
-        # Step 1: Perform hybrid retrieval.
+        # Step 1: Transform the retrieval query.
+
+        retrieval_query = question
+
+        if settings.RAG_QUERY_REWRITE_ENABLED:
+
+            retrieval_query = await self.query_transformer.rewrite(
+                question
+            )
+
+        # Step 2: Perform hybrid retrieval and reranking.
 
         results = await self.retriever.search(
-            query=question,
+            query=retrieval_query,
             top_k=top_k,
             threshold=threshold,
             source=source,
@@ -258,7 +274,7 @@ class RAGPipeline:
         if not results:
             return self._empty_response(question)
 
-        # Step 2: Construct source references.
+        # Step 3: Construct source references.
 
         sources = [
             SourceReference(
@@ -289,14 +305,14 @@ class RAGPipeline:
             )
         ]
 
-        # Step 3: Build the prompt.
+        # Step 4: Build the prompt.
 
         prompt = self._build_prompt(
             question,
             sources,
         )
 
-        # Step 4: Generate the answer.
+        # Step 5: Generate the answer.
 
         answer = await llm_service.generate_response(
             prompt=prompt,
@@ -308,7 +324,7 @@ class RAGPipeline:
                 "LLM returned an empty response"
             )
 
-        # Step 5: Return the answer and citations.
+        # Step 6: Return the answer and citations.
 
         return RAGQueryResponse(
             question=question,
@@ -394,7 +410,12 @@ reranking_retriever = RerankingRetriever(
     candidate_k=20,
 )
 
+query_transformer = QueryTransformer(
+    llm_service=llm_service,
+)
+
 rag_pipeline = RAGPipeline(
     vector_store=vector_store,
     retriever=reranking_retriever,
+    query_transformer=query_transformer,
 )

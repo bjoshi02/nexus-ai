@@ -112,5 +112,14 @@ class Settings:
         os.getenv("RAG_CHUNK_OVERLAP_TOKENS", "60")
     )
 
+    RAG_QUERY_REWRITE_ENABLED: bool = True
+
+    RAG_QUERY_DOMAIN: str = ""
+
+    RAG_QUERY_TRANSFORM_TEMPERATURE: float = 0.0
+
+    RAG_QUERY_REWRITE_MAX_TOKENS: int = 128
+    
+    RAG_QUERY_EXPANSION_MAX_TOKENS: int = 256
 
 settings = Settings()

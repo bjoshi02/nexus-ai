@@ -8,7 +8,7 @@ from backend.app.rag.text_splitter import (
 
 
 documents = document_loader.load(
-    "data/documents/employee_policy.txt"
+    "data/documents/employee_leave_2026.txt"
 )
 
 splitter = TextSplitter(
