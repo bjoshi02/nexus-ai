@@ -1,0 +1,279 @@
+[
+  {
+    "id": "q01",
+    "query": "What is the domestic hotel reimbursement cap?",
+    "relevant_chunk_ids": [
+      "353910f5-9956-4bd8-8044-8d34ec909d79",
+      "3c53643c-60a6-46a1-a1de-974b1236b130",
+      "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6"
+    ]
+  },
+  {
+    "id": "q02",
+    "query": "What is the minimum password length and MFA requirement?",
+    "relevant_chunk_ids": [
+      "31b0de72-d976-4353-a026-a087f439518f",
+      "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+      "8a6ee49b-7df4-460e-a112-42697fe6b45d"
+    ]
+  },
+  {
+    "id": "q03",
+    "query": "When do performance reviews occur?",
+    "relevant_chunk_ids": [
+      "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+      "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+      "f150c0d4-1c0d-467d-af20-ad1529ba5bb7"
+    ]
+  },
+  {
+    "id": "q04",
+    "query": "What is the standard notice period for permanent employees?",
+    "relevant_chunk_ids": [
+      "18fc17c8-c809-4ede-a6c6-525218926079",
+      "5456e1ab-6098-4bad-b837-df9e267979ac",
+      "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+    ]
+  },
+  {
+    "id": "q05",
+    "query": "What is the standard laptop replacement cycle?",
+    "relevant_chunk_ids": [
+      "1fa0c274-1144-42c9-a9b0-90251e64903a",
+      "b6231967-19da-4c73-934d-34dcb3d419a4"
+    ]
+  },
+  {
+    "id": "q06",
+    "query": "When must vendor security assessments be renewed?",
+    "relevant_chunk_ids": [
+      "7660433e-d4fb-48d9-96fe-c370e9f64765",
+      "f6e5d87c-d265-4c96-b0d3-29538dacb266"
+    ]
+  },
+  {
+    "id": "q07",
+    "query": "How long after a hiring process ends must applicant records be kept?",
+    "relevant_chunk_ids": [
+      "0ac686d1-a1e0-412e-a3b8-6317181a7c53",
+      "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+      "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+    ]
+  },
+  {
+    "id": "q08",
+    "query": "Can I get my money back for a professional exam if I pass it?",
+    "relevant_chunk_ids": [
+      "1559485e-2774-4f42-8bca-935c61e18fb7",
+      "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+      "5441b7b9-6416-4d4d-8304-6399b72756c5"
+    ]
+  },
+  {
+    "id": "q09",
+    "query": "How often can I speak privately with a counselor at company expense?",
+    "relevant_chunk_ids": [
+      "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+      "e9eff8bc-4497-4f60-b645-1fe5a1734dff"
+    ]
+  },
+  {
+    "id": "q10",
+    "query": "How far in advance should a new starter’s computer be requested?",
+    "relevant_chunk_ids": [
+      "7c9cf917-0d7b-4d7f-a962-b1ee21020c72",
+      "bad3fc79-83f4-4266-826a-fd230f68c882"
+    ]
+  },
+  {
+    "id": "q11",
+    "query": "How soon must I alert the cyber team about a suspicious email?",
+    "relevant_chunk_ids": [
+      "31b0de72-d976-4353-a026-a087f439518f",
+      "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+      "8a6ee49b-7df4-460e-a112-42697fe6b45d"
+    ]
+  },
+  {
+    "id": "q12",
+    "query": "When will my company login stop working after I leave?",
+    "relevant_chunk_ids": [
+      "18fc17c8-c809-4ede-a6c6-525218926079",
+      "5456e1ab-6098-4bad-b837-df9e267979ac",
+      "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+    ]
+  },
+  {
+    "id": "q13",
+    "query": "What is the target annual bonus percentage for grade G5?",
+    "relevant_chunk_ids": [
+      "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+      "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+      "f2a487d8-13ff-4042-bb7d-98214f1329c8"
+    ]
+  },
+  {
+    "id": "q14",
+    "query": "What is the annual home office equipment reimbursement cap?",
+    "relevant_chunk_ids": [
+      "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+      "79a27206-5255-4917-a4d6-15f257690e43"
+    ]
+  },
+  {
+    "id": "q15",
+    "query": "How much family health insurance coverage is provided per policy year?",
+    "relevant_chunk_ids": [
+      "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+      "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+      "e9eff8bc-4497-4f60-b645-1fe5a1734dff"
+    ]
+  },
+  {
+    "id": "q16",
+    "query": "What purchase amount triggers finance director approval?",
+    "relevant_chunk_ids": [
+      "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+      "7660433e-d4fb-48d9-96fe-c370e9f64765",
+      "f6e5d87c-d265-4c96-b0d3-29538dacb266"
+    ]
+  },
+  {
+    "id": "q17",
+    "query": "How many calendar days after returning do I have to submit travel expense claims?",
+    "relevant_chunk_ids": [
+      "3c53643c-60a6-46a1-a1de-974b1236b130",
+      "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6"
+    ]
+  },
+  {
+    "id": "q18",
+    "query": "How many paid annual leave days and carry-forward days are allowed in 2026?",
+    "relevant_chunk_ids": [
+      "0ee2305c-0aca-4c86-95ee-36eea8545242",
+      "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+      "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+    ]
+  },
+  {
+    "id": "q19",
+    "query": "How many paid annual leave days and carry-forward days are allowed in 2027?",
+    "relevant_chunk_ids": [
+      "0d5e421f-59c4-430f-af92-1481c3241db4",
+      "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+      "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+    ]
+  },
+  {
+    "id": "q20",
+    "query": "What is the sick leave allowance and medical certification threshold in 2027?",
+    "relevant_chunk_ids": [
+      "0d5e421f-59c4-430f-af92-1481c3241db4",
+      "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+      "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+    ]
+  },
+  {
+    "id": "q21",
+    "query": "How many weeks of parental leave are available to eligible primary caregivers in 2026?",
+    "relevant_chunk_ids": [
+      "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+      "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+    ]
+  },
+  {
+    "id": "q22",
+    "query": "Compare annual leave and carry-forward limits in 2026 and 2027.",
+    "relevant_chunk_ids": [
+      "0d5e421f-59c4-430f-af92-1481c3241db4",
+      "0ee2305c-0aca-4c86-95ee-36eea8545242",
+      "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+      "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+      "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+      "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+    ]
+  },
+  {
+    "id": "q23",
+    "query": "When are salary reviews and performance reviews conducted?",
+    "relevant_chunk_ids": [
+      "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+      "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+      "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+      "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+      "f150c0d4-1c0d-467d-af20-ad1529ba5bb7",
+      "f2a487d8-13ff-4042-bb7d-98214f1329c8"
+    ]
+  },
+  {
+    "id": "q24",
+    "query": "When is corporate access revoked after departure and how long are financial records retained?",
+    "relevant_chunk_ids": [
+      "0ac686d1-a1e0-412e-a3b8-6317181a7c53",
+      "18fc17c8-c809-4ede-a6c6-525218926079",
+      "5456e1ab-6098-4bad-b837-df9e267979ac",
+      "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+      "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+      "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+    ]
+  },
+  {
+    "id": "q25",
+    "query": "How many paid learning days and 2026 annual leave days are available?",
+    "relevant_chunk_ids": [
+      "0ee2305c-0aca-4c86-95ee-36eea8545242",
+      "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+      "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+      "5441b7b9-6416-4d4d-8304-6399b72756c5",
+      "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+    ]
+  },
+  {
+    "id": "q26",
+    "query": "What is the deadline for new hire security training and for reporting suspected phishing?",
+    "relevant_chunk_ids": [
+      "3198dedc-00fd-422b-bf75-39494cc36e24",
+      "31b0de72-d976-4353-a026-a087f439518f",
+      "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+      "7c9cf917-0d7b-4d7f-a962-b1ee21020c72",
+      "8a6ee49b-7df4-460e-a112-42697fe6b45d",
+      "bad3fc79-83f4-4266-826a-fd230f68c882"
+    ]
+  },
+  {
+    "id": "q27",
+    "query": "What is the RPO for critical payment services?",
+    "relevant_chunk_ids": [
+      "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+      "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+      "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+    ]
+  },
+  {
+    "id": "q28",
+    "query": "What is the RTO for critical payment services?",
+    "relevant_chunk_ids": [
+      "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+      "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+      "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+    ]
+  },
+  {
+    "id": "q29",
+    "query": "What are the P1 incident acknowledgement and restoration SLA targets?",
+    "relevant_chunk_ids": [
+      "1fa0c274-1144-42c9-a9b0-90251e64903a",
+      "b6231967-19da-4c73-934d-34dcb3d419a4",
+      "cdd011af-7466-485e-92b3-240213c5f23c"
+    ]
+  },
+  {
+    "id": "q30",
+    "query": "How many WFH days per week are permitted with manager approval?",
+    "relevant_chunk_ids": [
+      "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+      "79a27206-5255-4917-a4d6-15f257690e43",
+      "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27"
+    ]
+  }
+]
