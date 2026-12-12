@@ -6,6 +6,12 @@ from torch.nn import Identity
 from backend.app.models.document import DocumentChunk
 from backend.app.rag.hybrid_retriever import HybridResult
 
+from typing import Sequence
+
+from backend.app.rag.multi_query_retriever import (
+    MultiQueryResult,
+)
+
 
 @dataclass(frozen=True)
 class RerankedResult:
@@ -53,7 +59,9 @@ class CrossEncoderReranker:
     def rerank(
         self,
         query: str,
-        candidates: list[HybridResult],
+        candidates: Sequence[
+            HybridResult | MultiQueryResult
+        ],
         top_k: int = 5,
     ) -> list[RerankedResult]:
 

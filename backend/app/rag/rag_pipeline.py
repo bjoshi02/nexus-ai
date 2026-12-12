@@ -10,6 +10,10 @@ from backend.app.rag.reranking_retriever import (
     RerankingRetriever,
 )
 
+from backend.app.rag.multi_query_retriever import (
+    MultiQueryRetriever,
+)
+
 from backend.app.rag.dense_retriever import (
     DenseRetriever
 )
@@ -250,20 +254,11 @@ class RAGPipeline:
         if await self.vector_store.count() == 0:
             return self._empty_response(question)
 
-        # Step 1: Transform the retrieval query.
-
-        retrieval_query = question
-
-        if settings.RAG_QUERY_REWRITE_ENABLED:
-
-            retrieval_query = await self.query_transformer.rewrite(
-                question
-            )
-
-        # Step 2: Perform hybrid retrieval and reranking.
+        # Step 1: Perform multi-query retrieval
+        # and cross-encoder reranking.
 
         results = await self.retriever.search(
-            query=retrieval_query,
+            query=question,
             top_k=top_k,
             threshold=threshold,
             source=source,
@@ -414,8 +409,25 @@ query_transformer = QueryTransformer(
     llm_service=llm_service,
 )
 
+
+multi_query_retriever = MultiQueryRetriever(
+    retriever=hybrid_retriever,
+    query_expander=query_transformer,
+    num_queries=3,
+    candidate_k=20,
+    rrf_k=60,
+)
+
+
+multi_query_reranking_retriever = RerankingRetriever(
+    hybrid_retriever=multi_query_retriever,
+    reranker=cross_encoder_reranker,
+    candidate_k=20,
+)
+
+
 rag_pipeline = RAGPipeline(
     vector_store=vector_store,
-    retriever=reranking_retriever,
+    retriever=multi_query_reranking_retriever,
     query_transformer=query_transformer,
 )

@@ -10,6 +10,7 @@ from backend.app.rag.rag_pipeline import (
     fts_retriever,
     hybrid_retriever,
     reranking_retriever,
+    multi_query_reranking_retriever,
 )
 
 from backend.app.database.connection import database
@@ -33,7 +34,8 @@ from backend.evaluation.evaluator import (
 rewrite_latencies: list[float] = []
 rewritten_retrieval_latencies: list[float] = []
 rewrite_records: list[dict] = []
-
+multi_query_latencies: list[float] = []
+multi_query_records: list[dict] = []
 
 # ----------------------------------------
 # Retrieval adapters
@@ -152,6 +154,56 @@ async def rewritten_search(
 
     return chunk_ids
 
+# ----------------------------------------
+# Multi-query retrieval adapter
+# ----------------------------------------
+
+async def multi_query_adapter(
+    query: str,
+    k: int,
+) -> list[str]:
+
+    start = perf_counter()
+
+    results = (
+        await multi_query_reranking_retriever.search(
+            query=query,
+            top_k=k,
+            threshold=settings.RAG_SIMILARITY_THRESHOLD,
+        )
+    )
+
+    latency_ms = (
+        perf_counter() - start
+    ) * 1000
+
+    chunk_ids = [
+        str(result.chunk.id)
+        for result in results
+    ]
+
+    multi_query_latencies.append(
+        latency_ms
+    )
+
+    multi_query_records.append({
+        "original_query": query,
+        "latency_ms": latency_ms,
+        "retrieved_chunk_ids": chunk_ids,
+        "results": [
+            {
+                "chunk_id": str(result.chunk.id),
+                "source": result.chunk.source,
+                "rrf_score": result.score,
+                "rerank_score": result.rerank_score,
+                "retrieval_scores": result.retrieval_scores,
+                "ranks": result.ranks,
+            }
+            for result in results
+        ],
+    })
+
+    return chunk_ids
 
 # ----------------------------------------
 # Benchmark runner
@@ -193,6 +245,10 @@ async def run_benchmark(
             rewritten_retrieval_latencies.clear()
             rewrite_records.clear()
 
+        if name == "MultiQuery":
+            multi_query_latencies.clear()
+            multi_query_records.clear()
+
         print(f"Evaluating {name} retriever...")
 
         result = await evaluator.evaluate(
@@ -208,6 +264,50 @@ async def run_benchmark(
 # ----------------------------------------
 # Print benchmark report
 # ----------------------------------------
+
+def print_multi_query_report():
+
+    if not multi_query_latencies:
+        return
+
+    avg_latency = (
+        sum(multi_query_latencies)
+        / len(multi_query_latencies)
+    )
+
+    print("\n" + "=" * 70)
+
+    print("MULTI-QUERY RETRIEVAL PERFORMANCE")
+
+    print("=" * 70)
+
+    print(
+        f"Total queries evaluated: "
+        f"{len(multi_query_latencies)}"
+    )
+
+    print(
+        f"Average retrieval latency: "
+        f"{avg_latency:.2f} ms"
+    )
+
+    print(
+        f"Minimum retrieval latency: "
+        f"{min(multi_query_latencies):.2f} ms"
+    )
+
+    print(
+        f"Maximum retrieval latency: "
+        f"{max(multi_query_latencies):.2f} ms"
+    )
+
+    print(
+        f"Query rewriting enabled: "
+        f"{settings.RAG_QUERY_REWRITE_ENABLED}"
+    )
+
+    print("=" * 70)
+
 
 def print_report(report: dict):
 
@@ -329,6 +429,30 @@ def save_rewrite_records():
     )
 
 
+def save_multi_query_records():
+
+    output_path = (
+        Path(__file__).parent
+        / "multi_query_results.json"
+    )
+
+    with output_path.open(
+        "w",
+        encoding="utf-8",
+    ) as file:
+
+        json.dump(
+            multi_query_records,
+            file,
+            indent=4,
+            ensure_ascii=False,
+        )
+
+    print(
+        f"\nMulti-query results saved to: "
+        f"{output_path}"
+    )
+
 # ----------------------------------------
 # Application lifecycle
 # ----------------------------------------
@@ -346,6 +470,7 @@ async def main():
                 "Hybrid": hybrid_adapter,
                 "Reranked": reranked_adapter,
                 "Rewritten": rewritten_search,
+                "MultiQuery": multi_query_adapter,
             },
             k=5,
         )
@@ -353,6 +478,7 @@ async def main():
         print_report(report)
         print_rewrite_report()
         save_rewrite_records()
+        save_multi_query_records()
 
     finally:
 

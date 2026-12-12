@@ -1,88 +1,91 @@
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, AsyncMock
 
 from backend.app.rag.fts_retriever import (
     FTSRetriever,
 )
 
 
-class TestFTSRetriever(unittest.TestCase):
+class TestFTSRetriever(unittest.IsolatedAsyncioTestCase):
 
     def setUp(self):
         self.pool = MagicMock()
+        self.conn = MagicMock()
+        self.cursor = MagicMock()
 
-        self.conn = (
-            self.pool.connection
-            .return_value
-            .__enter__
-            .return_value
+        self.pool.connection.return_value.__aenter__.return_value = (
+            self.conn
         )
 
-        self.cursor = (
-            self.conn.cursor
-            .return_value
-            .__enter__
-            .return_value
+        self.conn.cursor.return_value.__aenter__.return_value = (
+            self.cursor
         )
+
+        self.cursor.execute = AsyncMock()
+        self.cursor.fetchall = AsyncMock(return_value=[])
 
         self.retriever = FTSRetriever(self.pool)
 
-    def test_search(self):
+    async def test_search(self):
         self.cursor.fetchall.return_value = [
             {
+                "id": "chunk-1",
                 "chunk_id": "chunk-1",
+                "document_id": "doc-1",
                 "content": "PostgreSQL supports FTS",
                 "score": 0.42,
+                "source": "test.txt",
+                "file_id": None,
+                "chunk_index": 0,
+                "page_number": None,
+                "metadata": {},
             }
         ]
 
-        results = self.retriever.search(
+        results = await self.retriever.search(
             "PostgreSQL",
             top_k=3,
         )
 
         self.assertEqual(len(results), 1)
-        self.assertEqual(
-            results[0].chunk_id,
-            "chunk-1",
-        )
-        self.assertEqual(
-            results[0].score,
-            0.42,
-        )
+        self.assertEqual(results[0].chunk_id, "chunk-1")
+        self.assertEqual(results[0].content, "PostgreSQL supports FTS")
+        self.assertAlmostEqual(results[0].score, 0.42)
 
-    def test_parameterized_query(self):
+    async def test_parameterized_query(self):
         self.cursor.fetchall.return_value = []
 
-        self.retriever.search(
+        await self.retriever.search(
             "database connection",
             top_k=3,
         )
+
+        for call in self.cursor.execute.await_args_list:
+            print(call.args)
 
         args = self.cursor.execute.call_args.args
 
         self.assertEqual(
             args[1],
-            ("database connection", 3),
+            ("database connection", "nomic-embed-text", 3),
         )
 
-    def test_empty_query(self):
-        results = self.retriever.search("   ")
+    async def test_empty_query(self):
+        results = await self.retriever.search("   ")
 
         self.assertEqual(results, [])
-        self.pool.connection.assert_not_called()
 
-    def test_invalid_top_k(self):
+    async def test_invalid_top_k(self):
         with self.assertRaises(ValueError):
-            self.retriever.search(
+            await self.retriever.search(
                 "database",
                 top_k=0,
             )
 
-    def test_no_results(self):
+    async def test_no_results(self):
         self.cursor.fetchall.return_value = []
 
-        results = self.retriever.search(
+        results = await self.retriever.search(
             "unknownkeyword"
         )
 

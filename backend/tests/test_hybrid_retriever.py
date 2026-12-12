@@ -1,33 +1,72 @@
 import unittest
-from dataclasses import dataclass
-from unittest.mock import MagicMock
 
+from dataclasses import dataclass
+from unittest.mock import MagicMock, AsyncMock
+
+from backend.app.models.document import DocumentChunk
 from backend.app.rag.hybrid_retriever import (
     HybridRetriever,
 )
 
 
-@dataclass
+@dataclass(frozen=True)
 class MockResult:
-    chunk_id: str
-    content: str
+    chunk: DocumentChunk
     score: float
 
+    @property
+    def chunk_id(self) -> str:
+        return str(self.chunk.id)
 
-class TestHybridRetriever(unittest.TestCase):
+    @property
+    def content(self) -> str:
+        return self.chunk.content
+
+
+class TestHybridRetriever(unittest.IsolatedAsyncioTestCase):
 
     def setUp(self):
         self.dense = MagicMock()
         self.lexical = MagicMock()
 
+        self.dense.search = AsyncMock()
+        self.lexical.search = AsyncMock()
+
+        self.chunk1 = DocumentChunk(
+            id="D1",
+            document_id="DOC1",
+            file_id="FILE1",
+            content="Document 1",
+            source="test1.txt",
+            chunk_index=0,
+        )
+
+        self.chunk2 = DocumentChunk(
+            id="D2",
+            document_id="DOC2",
+            file_id="FILE2",
+            content="Document 2",
+            source="test2.txt",
+            chunk_index=0,
+        )
+
+        self.chunk3 = DocumentChunk(
+            id="D3",
+            document_id="DOC3",
+            file_id="FILE3",
+            content="Document 3",
+            source="test3.txt",
+            chunk_index=0,
+        )
+
         self.dense.search.return_value = [
-            MockResult("D1", "Document 1", 0.1),
-            MockResult("D2", "Document 2", 0.2),
+            MockResult(self.chunk1, 0.1),
+            MockResult(self.chunk2, 0.2),
         ]
 
         self.lexical.search.return_value = [
-            MockResult("D2", "Document 2", 0.8),
-            MockResult("D3", "Document 3", 0.5),
+            MockResult(self.chunk2, 0.8),
+            MockResult(self.chunk3, 0.5),
         ]
 
         self.retriever = HybridRetriever(
@@ -36,16 +75,16 @@ class TestHybridRetriever(unittest.TestCase):
             candidate_k=20,
         )
 
-    def test_hybrid_ranking(self):
-        results = self.retriever.search("query")
+    async def test_hybrid_ranking(self):
+        results = await self.retriever.search("query")
 
         self.assertEqual(
             [r.chunk_id for r in results],
             ["D2", "D1", "D3"],
         )
 
-    def test_deduplication(self):
-        results = self.retriever.search("query")
+    async def test_deduplication(self):
+        results = await self.retriever.search("query")
 
         ids = [r.chunk_id for r in results]
 
@@ -54,8 +93,10 @@ class TestHybridRetriever(unittest.TestCase):
             len(set(ids)),
         )
 
-    def test_retrieval_provenance(self):
-        results = self.retriever.search("query")
+        self.assertEqual(len(ids), 3)
+
+    async def test_retrieval_provenance(self):
+        results = await self.retriever.search("query")
 
         self.assertEqual(
             results[0].ranks,
@@ -73,39 +114,49 @@ class TestHybridRetriever(unittest.TestCase):
             },
         )
 
-    def test_candidate_k(self):
-        self.retriever.search("query", top_k=3)
-
-        self.dense.search.assert_called_once_with(
-            query="query",
-            top_k=20,
+    async def test_candidate_k(self):
+        await self.retriever.search(
+            "query",
+            top_k=3,
         )
 
-        self.lexical.search.assert_called_once_with(
+        self.dense.search.assert_awaited_once_with(
             query="query",
             top_k=20,
+            source=None,
+            file_id=None,
+            page_number=None,
+            threshold=-1.0,
         )
 
-    def test_empty_lexical_results(self):
+        self.lexical.search.assert_awaited_once_with(
+            query="query",
+            top_k=20,
+            source=None,
+            file_id=None,
+            page_number=None,
+        )
+
+    async def test_empty_lexical_results(self):
         self.lexical.search.return_value = []
 
-        results = self.retriever.search("query")
+        results = await self.retriever.search("query")
 
         self.assertEqual(
             [r.chunk_id for r in results],
             ["D1", "D2"],
         )
 
-    def test_empty_query(self):
-        results = self.retriever.search(" ")
+    async def test_empty_query(self):
+        results = await self.retriever.search(" ")
 
         self.assertEqual(results, [])
 
         self.dense.search.assert_not_called()
         self.lexical.search.assert_not_called()
 
-    def test_top_k(self):
-        results = self.retriever.search(
+    async def test_top_k(self):
+        results = await self.retriever.search(
             "query",
             top_k=1,
         )

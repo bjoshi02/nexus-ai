@@ -1,7 +1,7 @@
 import asyncio
 
 from backend.app.rag.hybrid_retriever import (
-    HybridRetriever,
+    DenseRetrieverProtocol,
 )
 
 from backend.app.rag.reranker import (
@@ -14,7 +14,7 @@ class RerankingRetriever:
 
     def __init__(
         self,
-        hybrid_retriever: HybridRetriever,
+        hybrid_retriever: DenseRetrieverProtocol,
         reranker: CrossEncoderReranker,
         candidate_k: int = 20,
     ):

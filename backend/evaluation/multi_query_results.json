@@ -1,0 +1,2755 @@
+[
+    {
+        "original_query": "What is the domestic hotel reimbursement cap?",
+        "latency_ms": 1410.4903329862282,
+        "retrieved_chunk_ids": [
+            "353910f5-9956-4bd8-8044-8d34ec909d79",
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "1559485e-2774-4f42-8bca-935c61e18fb7"
+        ],
+        "results": [
+            {
+                "chunk_id": "353910f5-9956-4bd8-8044-8d34ec909d79",
+                "source": "travel_reimbursement.txt",
+                "rrf_score": 0.06478053939714437,
+                "rerank_score": 5.73270320892334,
+                "retrieval_scores": {
+                    "dense": 0.8100534677506414,
+                    "lexical": 0.33333334
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 2,
+                    "query_2": 2,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "3c53643c-60a6-46a1-a1de-974b1236b130",
+                "source": "travel_reimbursement.txt",
+                "rrf_score": 0.06453291699193339,
+                "rerank_score": 5.283646583557129,
+                "retrieval_scores": {
+                    "dense": 0.79450661107702,
+                    "lexical": 0.4117647
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 1,
+                    "query_2": 3,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6",
+                "source": "travel_reimbursement.txt",
+                "rrf_score": 0.06426850662704708,
+                "rerank_score": 4.798620223999023,
+                "retrieval_scores": {
+                    "dense": 0.7693546276900073,
+                    "lexical": 0.4117647
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 3,
+                    "query_2": 1,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "5441b7b9-6416-4d4d-8304-6399b72756c5",
+                "source": "learning.txt",
+                "rrf_score": 0.057763132389998056,
+                "rerank_score": -8.596332550048828,
+                "retrieval_scores": {
+                    "dense": 0.6065199697805141
+                },
+                "ranks": {
+                    "query_0": 7,
+                    "query_1": 7,
+                    "query_2": 7,
+                    "query_3": 17
+                }
+            },
+            {
+                "chunk_id": "1559485e-2774-4f42-8bca-935c61e18fb7",
+                "source": "learning.txt",
+                "rrf_score": 0.06010014528850145,
+                "rerank_score": -9.051031112670898,
+                "retrieval_scores": {
+                    "dense": 0.6491632879777803
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 6,
+                    "query_2": 4,
+                    "query_3": 13
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "What is the minimum password length and MFA requirement?",
+        "latency_ms": 1879.121958045289,
+        "retrieved_chunk_ids": [
+            "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+            "8a6ee49b-7df4-460e-a112-42697fe6b45d",
+            "31b0de72-d976-4353-a026-a087f439518f",
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "1fa0c274-1144-42c9-a9b0-90251e64903a"
+        ],
+        "results": [
+            {
+                "chunk_id": "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+                "source": "information_security.txt",
+                "rrf_score": 0.06280843765045739,
+                "rerank_score": -2.2417337894439697,
+                "retrieval_scores": {
+                    "dense": 0.7235220646109018,
+                    "lexical": 0.23076923
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 4,
+                    "query_2": 7,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "8a6ee49b-7df4-460e-a112-42697fe6b45d",
+                "source": "information_security.txt",
+                "rrf_score": 0.06557377049180328,
+                "rerank_score": -3.689072847366333,
+                "retrieval_scores": {
+                    "dense": 0.6627407490059142,
+                    "lexical": 0.61538464
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 1,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "31b0de72-d976-4353-a026-a087f439518f",
+                "source": "information_security.txt",
+                "rrf_score": 0.06171155517333391,
+                "rerank_score": -5.950077056884766,
+                "retrieval_scores": {
+                    "dense": 0.67630003556316,
+                    "lexical": 0.6
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 11,
+                    "query_2": 2,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "0d5e421f-59c4-430f-af92-1481c3241db4",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.057166199813258635,
+                "rerank_score": -10.816320419311523,
+                "retrieval_scores": {
+                    "lexical": 0.6
+                },
+                "ranks": {
+                    "query_0": 10,
+                    "query_1": 10,
+                    "query_2": 8,
+                    "query_3": 12
+                }
+            },
+            {
+                "chunk_id": "1fa0c274-1144-42c9-a9b0-90251e64903a",
+                "source": "it_support.txt",
+                "rrf_score": 0.04235739750445633,
+                "rerank_score": -10.846419334411621,
+                "retrieval_scores": {
+                    "dense": 0.5920473270459523,
+                    "lexical": 0.16666667
+                },
+                "ranks": {
+                    "query_1": 6,
+                    "query_2": 20,
+                    "query_3": 8
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "When do performance reviews occur?",
+        "latency_ms": 1462.6770410686731,
+        "retrieved_chunk_ids": [
+            "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+            "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+            "f150c0d4-1c0d-467d-af20-ad1529ba5bb7",
+            "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+            "e951f20c-c98c-43b2-81f1-e2c0d4e45484"
+        ],
+        "results": [
+            {
+                "chunk_id": "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+                "source": "performance.txt",
+                "rrf_score": 0.06140497200948021,
+                "rerank_score": 8.073535919189453,
+                "retrieval_scores": {
+                    "dense": 0.8177110878746933,
+                    "lexical": 0.23076923
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 3,
+                    "query_2": 14,
+                    "query_3": 4
+                }
+            },
+            {
+                "chunk_id": "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+                "source": "performance.txt",
+                "rrf_score": 0.06452452301209573,
+                "rerank_score": 7.2095184326171875,
+                "retrieval_scores": {
+                    "dense": 0.7892882776058993,
+                    "lexical": 0.54545456
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 1,
+                    "query_2": 2,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "f150c0d4-1c0d-467d-af20-ad1529ba5bb7",
+                "source": "performance.txt",
+                "rrf_score": 0.06504494976203068,
+                "rerank_score": 6.244283676147461,
+                "retrieval_scores": {
+                    "dense": 0.755547152622687,
+                    "lexical": 0.6
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 2,
+                    "query_2": 1,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+                "source": "compensation.txt",
+                "rrf_score": 0.06158851361057244,
+                "rerank_score": 0.18625368177890778,
+                "retrieval_scores": {
+                    "dense": 0.6914556983717202,
+                    "lexical": 0.4117647
+                },
+                "ranks": {
+                    "query_0": 5,
+                    "query_1": 4,
+                    "query_2": 8,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+                "source": "compensation.txt",
+                "rrf_score": 0.04639423076923077,
+                "rerank_score": -0.07600391656160355,
+                "retrieval_scores": {
+                    "dense": 0.7029796000744188,
+                    "lexical": 0.2857143
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 5,
+                    "query_3": 5
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "What is the standard notice period for permanent employees?",
+        "latency_ms": 1556.7321659764275,
+        "retrieved_chunk_ids": [
+            "18fc17c8-c809-4ede-a6c6-525218926079",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "5456e1ab-6098-4bad-b837-df9e267979ac",
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+        ],
+        "results": [
+            {
+                "chunk_id": "18fc17c8-c809-4ede-a6c6-525218926079",
+                "source": "offboarding.txt",
+                "rrf_score": 0.06269384138236597,
+                "rerank_score": 8.541563987731934,
+                "retrieval_scores": {
+                    "dense": 0.8312961652985958,
+                    "lexical": 0.23076923
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 1,
+                    "query_3": 14
+                }
+            },
+            {
+                "chunk_id": "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+                "source": "offboarding.txt",
+                "rrf_score": 0.06374807987711213,
+                "rerank_score": 7.83951473236084,
+                "retrieval_scores": {
+                    "dense": 0.8004690408708712,
+                    "lexical": 0.6
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 3,
+                    "query_2": 3,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "5456e1ab-6098-4bad-b837-df9e267979ac",
+                "source": "offboarding.txt",
+                "rrf_score": 0.06478053939714437,
+                "rerank_score": 6.065054893493652,
+                "retrieval_scores": {
+                    "dense": 0.772563533232355,
+                    "lexical": 0.6296296
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 2,
+                    "query_2": 2,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "0d5e421f-59c4-430f-af92-1481c3241db4",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.060909780578898225,
+                "rerank_score": -4.709810733795166,
+                "retrieval_scores": {
+                    "dense": 0.7168657284174782,
+                    "lexical": 0.54545456
+                },
+                "ranks": {
+                    "query_0": 8,
+                    "query_1": 8,
+                    "query_2": 4,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.05976202239789197,
+                "rerank_score": -4.92008113861084,
+                "retrieval_scores": {
+                    "dense": 0.7159864696212231,
+                    "lexical": 0.54545456
+                },
+                "ranks": {
+                    "query_0": 9,
+                    "query_1": 9,
+                    "query_2": 6,
+                    "query_3": 4
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "What is the standard laptop replacement cycle?",
+        "latency_ms": 1486.068084021099,
+        "retrieved_chunk_ids": [
+            "1fa0c274-1144-42c9-a9b0-90251e64903a",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "5456e1ab-6098-4bad-b837-df9e267979ac",
+            "18fc17c8-c809-4ede-a6c6-525218926079"
+        ],
+        "results": [
+            {
+                "chunk_id": "1fa0c274-1144-42c9-a9b0-90251e64903a",
+                "source": "it_support.txt",
+                "rrf_score": 0.06402049075403121,
+                "rerank_score": -5.225578308105469,
+                "retrieval_scores": {
+                    "dense": 0.6013740838803496,
+                    "lexical": 0.16666667
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 4,
+                    "query_2": 2,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "b6231967-19da-4c73-934d-34dcb3d419a4",
+                "source": "it_support.txt",
+                "rrf_score": 0.06504494976203068,
+                "rerank_score": -7.034192085266113,
+                "retrieval_scores": {
+                    "dense": 0.628392926337444,
+                    "lexical": 0.16666667
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 1,
+                    "query_2": 1,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+                "source": "offboarding.txt",
+                "rrf_score": 0.04253559685590506,
+                "rerank_score": -11.000592231750488,
+                "retrieval_scores": {
+                    "dense": 0.5707732953453359,
+                    "lexical": 0.16666667
+                },
+                "ranks": {
+                    "query_0": 19,
+                    "query_1": 9,
+                    "query_3": 5
+                }
+            },
+            {
+                "chunk_id": "5456e1ab-6098-4bad-b837-df9e267979ac",
+                "source": "offboarding.txt",
+                "rrf_score": 0.042690226775641764,
+                "rerank_score": -11.032896041870117,
+                "retrieval_scores": {
+                    "dense": 0.5703830034682661,
+                    "lexical": 0.16666667
+                },
+                "ranks": {
+                    "query_0": 13,
+                    "query_1": 8,
+                    "query_3": 10
+                }
+            },
+            {
+                "chunk_id": "18fc17c8-c809-4ede-a6c6-525218926079",
+                "source": "offboarding.txt",
+                "rrf_score": 0.0637801061386466,
+                "rerank_score": -11.087175369262695,
+                "retrieval_scores": {
+                    "dense": 0.6200499617964108,
+                    "lexical": 0.16666667
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 2,
+                    "query_2": 5,
+                    "query_3": 1
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "When must vendor security assessments be renewed?",
+        "latency_ms": 1537.039083079435,
+        "retrieved_chunk_ids": [
+            "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+            "7660433e-d4fb-48d9-96fe-c370e9f64765",
+            "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "7902e9ec-f80b-44e7-b2f4-58218826b06d"
+        ],
+        "results": [
+            {
+                "chunk_id": "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+                "source": "procurement.txt",
+                "rrf_score": 0.06351569577376029,
+                "rerank_score": 3.7520155906677246,
+                "retrieval_scores": {
+                    "dense": 0.6830383102802685,
+                    "lexical": 0.6
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 3,
+                    "query_2": 2,
+                    "query_3": 5
+                }
+            },
+            {
+                "chunk_id": "7660433e-d4fb-48d9-96fe-c370e9f64765",
+                "source": "procurement.txt",
+                "rrf_score": 0.06505334374186833,
+                "rerank_score": -4.317587852478027,
+                "retrieval_scores": {
+                    "dense": 0.705049977459018,
+                    "lexical": 0.52380955
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 1,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+                "source": "procurement.txt",
+                "rrf_score": 0.0608888867449008,
+                "rerank_score": -5.412102699279785,
+                "retrieval_scores": {
+                    "dense": 0.6795860887807645,
+                    "lexical": 0.16666667
+                },
+                "ranks": {
+                    "query_0": 5,
+                    "query_1": 8,
+                    "query_2": 3,
+                    "query_3": 7
+                }
+            },
+            {
+                "chunk_id": "bad3fc79-83f4-4266-826a-fd230f68c882",
+                "source": "onboarding.txt",
+                "rrf_score": 0.06088125548726954,
+                "rerank_score": -6.256414890289307,
+                "retrieval_scores": {
+                    "dense": 0.694480859575379,
+                    "lexical": 0.16666667
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 7,
+                    "query_2": 4,
+                    "query_3": 8
+                }
+            },
+            {
+                "chunk_id": "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+                "source": "information_security.txt",
+                "rrf_score": 0.04548239750445633,
+                "rerank_score": -6.88261079788208,
+                "retrieval_scores": {
+                    "dense": 0.6735161573512738,
+                    "lexical": 0.23076923
+                },
+                "ranks": {
+                    "query_0": 8,
+                    "query_1": 6,
+                    "query_3": 4
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "How long after a hiring process ends must applicant records be kept?",
+        "latency_ms": 1767.2924579819664,
+        "retrieved_chunk_ids": [
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+            "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+            "0ac686d1-a1e0-412e-a3b8-6317181a7c53",
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+        ],
+        "results": [
+            {
+                "chunk_id": "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+                "source": "data_retention.txt",
+                "rrf_score": 0.06388621022179364,
+                "rerank_score": 4.641754627227783,
+                "retrieval_scores": {
+                    "dense": 0.8197716337647188,
+                    "lexical": 0.6
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 1,
+                    "query_3": 8
+                }
+            },
+            {
+                "chunk_id": "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+                "source": "data_retention.txt",
+                "rrf_score": 0.054088045526401694,
+                "rerank_score": 4.042303085327148,
+                "retrieval_scores": {
+                    "dense": 0.7862804083836236
+                },
+                "ranks": {
+                    "query_0": 17,
+                    "query_1": 14,
+                    "query_2": 13,
+                    "query_3": 12
+                }
+            },
+            {
+                "chunk_id": "0ac686d1-a1e0-412e-a3b8-6317181a7c53",
+                "source": "data_retention.txt",
+                "rrf_score": 0.06452452301209573,
+                "rerank_score": 3.5857555866241455,
+                "retrieval_scores": {
+                    "dense": 0.7417577907932086,
+                    "lexical": 0.61538464
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 2,
+                    "query_2": 2,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "bad3fc79-83f4-4266-826a-fd230f68c882",
+                "source": "onboarding.txt",
+                "rrf_score": 0.06167237780141006,
+                "rerank_score": 1.042314887046814,
+                "retrieval_scores": {
+                    "dense": 0.7531642549776526,
+                    "lexical": 0.6
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 3,
+                    "query_2": 5,
+                    "query_3": 10
+                }
+            },
+            {
+                "chunk_id": "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+                "source": "offboarding.txt",
+                "rrf_score": 0.060215964590964594,
+                "rerank_score": -1.0332567691802979,
+                "retrieval_scores": {
+                    "dense": 0.7400515919817103,
+                    "lexical": 0.54545456
+                },
+                "ranks": {
+                    "query_0": 5,
+                    "query_1": 4,
+                    "query_2": 3,
+                    "query_3": 15
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "Can I get my money back for a professional exam if I pass it?",
+        "latency_ms": 1620.0557498959824,
+        "retrieved_chunk_ids": [
+            "1559485e-2774-4f42-8bca-935c61e18fb7",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "3c53643c-60a6-46a1-a1de-974b1236b130"
+        ],
+        "results": [
+            {
+                "chunk_id": "1559485e-2774-4f42-8bca-935c61e18fb7",
+                "source": "learning.txt",
+                "rrf_score": 0.062418140733171174,
+                "rerank_score": -10.383716583251953,
+                "retrieval_scores": {
+                    "dense": 0.6648233339717096,
+                    "lexical": 0.16666667
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 7,
+                    "query_2": 8,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "5441b7b9-6416-4d4d-8304-6399b72756c5",
+                "source": "learning.txt",
+                "rrf_score": 0.06478053939714437,
+                "rerank_score": -10.511899948120117,
+                "retrieval_scores": {
+                    "dense": 0.6232430796366853,
+                    "lexical": 0.5652174
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 2,
+                    "query_2": 1,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+                "source": "learning.txt",
+                "rrf_score": 0.06325967938871165,
+                "rerank_score": -10.730660438537598,
+                "retrieval_scores": {
+                    "dense": 0.5916866575594876,
+                    "lexical": 0.54545456
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 5,
+                    "query_2": 2,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.04064659977703456,
+                "rerank_score": -11.076811790466309,
+                "retrieval_scores": {
+                    "lexical": 0.5833333
+                },
+                "ranks": {
+                    "query_1": 15,
+                    "query_2": 18,
+                    "query_3": 9
+                }
+            },
+            {
+                "chunk_id": "3c53643c-60a6-46a1-a1de-974b1236b130",
+                "source": "travel_reimbursement.txt",
+                "rrf_score": 0.02854251012145749,
+                "rerank_score": -11.099777221679688,
+                "retrieval_scores": {
+                    "dense": 0.5765541265743686,
+                    "lexical": 0.5
+                },
+                "ranks": {
+                    "query_0": 16,
+                    "query_2": 5
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "How often can I speak privately with a counselor at company expense?",
+        "latency_ms": 1608.7830000324175,
+        "retrieved_chunk_ids": [
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "bad3fc79-83f4-4266-826a-fd230f68c882"
+        ],
+        "results": [
+            {
+                "chunk_id": "3c53643c-60a6-46a1-a1de-974b1236b130",
+                "source": "travel_reimbursement.txt",
+                "rrf_score": 0.047907090265630725,
+                "rerank_score": -9.41206169128418,
+                "retrieval_scores": {
+                    "dense": 0.6729584325030281,
+                    "lexical": 0.67741936
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 2,
+                    "query_3": 5
+                }
+            },
+            {
+                "chunk_id": "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+                "source": "remote_work.txt",
+                "rrf_score": 0.06001949556119727,
+                "rerank_score": -10.589259147644043,
+                "retrieval_scores": {
+                    "dense": 0.6229461890696084,
+                    "lexical": 0.6875
+                },
+                "ranks": {
+                    "query_0": 7,
+                    "query_1": 4,
+                    "query_2": 5,
+                    "query_3": 11
+                }
+            },
+            {
+                "chunk_id": "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.04235739750445633,
+                "rerank_score": -10.64661693572998,
+                "retrieval_scores": {
+                    "dense": 0.6486321897130003,
+                    "lexical": 0.6969697
+                },
+                "ranks": {
+                    "query_0": 20,
+                    "query_2": 8,
+                    "query_3": 6
+                }
+            },
+            {
+                "chunk_id": "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.05707048795426704,
+                "rerank_score": -10.661846160888672,
+                "retrieval_scores": {
+                    "dense": 0.6480776104788296,
+                    "lexical": 0.6969697
+                },
+                "ranks": {
+                    "query_0": 19,
+                    "query_1": 19,
+                    "query_2": 4,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "bad3fc79-83f4-4266-826a-fd230f68c882",
+                "source": "onboarding.txt",
+                "rrf_score": 0.03021353930031804,
+                "rerank_score": -10.838109970092773,
+                "retrieval_scores": {
+                    "dense": 0.6368945677311173,
+                    "lexical": 0.47368422
+                },
+                "ranks": {
+                    "query_0": 11,
+                    "query_2": 2
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "How far in advance should a new starter’s computer be requested?",
+        "latency_ms": 1622.2273749299347,
+        "retrieved_chunk_ids": [
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "31b0de72-d976-4353-a026-a087f439518f",
+            "3198dedc-00fd-422b-bf75-39494cc36e24",
+            "7c9cf917-0d7b-4d7f-a962-b1ee21020c72",
+            "b6231967-19da-4c73-934d-34dcb3d419a4"
+        ],
+        "results": [
+            {
+                "chunk_id": "bad3fc79-83f4-4266-826a-fd230f68c882",
+                "source": "onboarding.txt",
+                "rrf_score": 0.06362179985690733,
+                "rerank_score": -6.1411285400390625,
+                "retrieval_scores": {
+                    "dense": 0.7417098110049413,
+                    "lexical": 0.64285713
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 2,
+                    "query_3": 8
+                }
+            },
+            {
+                "chunk_id": "31b0de72-d976-4353-a026-a087f439518f",
+                "source": "information_security.txt",
+                "rrf_score": 0.06042774214213215,
+                "rerank_score": -7.483979225158691,
+                "retrieval_scores": {
+                    "dense": 0.684025218501861,
+                    "lexical": 0.52380955
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 5,
+                    "query_2": 7,
+                    "query_3": 9
+                }
+            },
+            {
+                "chunk_id": "3198dedc-00fd-422b-bf75-39494cc36e24",
+                "source": "onboarding.txt",
+                "rrf_score": 0.05725784869620486,
+                "rerank_score": -7.551267147064209,
+                "retrieval_scores": {
+                    "dense": 0.7219741774782369
+                },
+                "ranks": {
+                    "query_0": 10,
+                    "query_1": 12,
+                    "query_2": 13,
+                    "query_3": 5
+                }
+            },
+            {
+                "chunk_id": "7c9cf917-0d7b-4d7f-a962-b1ee21020c72",
+                "source": "onboarding.txt",
+                "rrf_score": 0.06216502065259337,
+                "rerank_score": -7.749367713928223,
+                "retrieval_scores": {
+                    "dense": 0.710759059462211,
+                    "lexical": 0.6551724
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 2,
+                    "query_2": 1,
+                    "query_3": 14
+                }
+            },
+            {
+                "chunk_id": "b6231967-19da-4c73-934d-34dcb3d419a4",
+                "source": "it_support.txt",
+                "rrf_score": 0.05660267783218603,
+                "rerank_score": -8.208744049072266,
+                "retrieval_scores": {
+                    "dense": 0.6980161666870316,
+                    "lexical": 0.09090909
+                },
+                "ranks": {
+                    "query_0": 12,
+                    "query_1": 15,
+                    "query_2": 17,
+                    "query_3": 1
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "How soon must I alert the cyber team about a suspicious email?",
+        "latency_ms": 1478.8743749959394,
+        "retrieved_chunk_ids": [
+            "31b0de72-d976-4353-a026-a087f439518f",
+            "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+            "8a6ee49b-7df4-460e-a112-42697fe6b45d",
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "b6231967-19da-4c73-934d-34dcb3d419a4"
+        ],
+        "results": [
+            {
+                "chunk_id": "31b0de72-d976-4353-a026-a087f439518f",
+                "source": "information_security.txt",
+                "rrf_score": 0.06557377049180328,
+                "rerank_score": -6.448358535766602,
+                "retrieval_scores": {
+                    "dense": 0.746901719654354,
+                    "lexical": 0.47368422
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 1,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+                "source": "information_security.txt",
+                "rrf_score": 0.06247160381644707,
+                "rerank_score": -6.579664707183838,
+                "retrieval_scores": {
+                    "dense": 0.7602772224859458,
+                    "lexical": 0.16666667
+                },
+                "ranks": {
+                    "query_0": 11,
+                    "query_1": 2,
+                    "query_2": 2,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "8a6ee49b-7df4-460e-a112-42697fe6b45d",
+                "source": "information_security.txt",
+                "rrf_score": 0.06374807987711213,
+                "rerank_score": -8.09573745727539,
+                "retrieval_scores": {
+                    "dense": 0.7207215831083409,
+                    "lexical": 0.44444445
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 3,
+                    "query_2": 3,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "bad3fc79-83f4-4266-826a-fd230f68c882",
+                "source": "onboarding.txt",
+                "rrf_score": 0.059601791689972955,
+                "rerank_score": -9.502811431884766,
+                "retrieval_scores": {
+                    "dense": 0.6718459129333687,
+                    "lexical": 0.4117647
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 9,
+                    "query_2": 6,
+                    "query_3": 11
+                }
+            },
+            {
+                "chunk_id": "b6231967-19da-4c73-934d-34dcb3d419a4",
+                "source": "it_support.txt",
+                "rrf_score": 0.06202651515151515,
+                "rerank_score": -9.760931015014648,
+                "retrieval_scores": {
+                    "dense": 0.6556815729900425,
+                    "lexical": 0.33333334
+                },
+                "ranks": {
+                    "query_0": 6,
+                    "query_1": 4,
+                    "query_2": 4,
+                    "query_3": 4
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "When will my company login stop working after I leave?",
+        "latency_ms": 1618.2307919953018,
+        "retrieved_chunk_ids": [
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+        ],
+        "results": [
+            {
+                "chunk_id": "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.047907090265630725,
+                "rerank_score": -4.964648246765137,
+                "retrieval_scores": {
+                    "dense": 0.7158260220029986,
+                    "lexical": 0.7058824
+                },
+                "ranks": {
+                    "query_0": 5,
+                    "query_1": 2,
+                    "query_2": 1
+                }
+            },
+            {
+                "chunk_id": "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.06329899003253049,
+                "rerank_score": -4.997027397155762,
+                "retrieval_scores": {
+                    "dense": 0.7159391854983405,
+                    "lexical": 0.7058824
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 1,
+                    "query_2": 2,
+                    "query_3": 6
+                }
+            },
+            {
+                "chunk_id": "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+                "source": "data_retention.txt",
+                "rrf_score": 0.054691910260701214,
+                "rerank_score": -5.247470855712891,
+                "retrieval_scores": {
+                    "dense": 0.720237684214499
+                },
+                "ranks": {
+                    "query_0": 17,
+                    "query_1": 13,
+                    "query_2": 14,
+                    "query_3": 9
+                }
+            },
+            {
+                "chunk_id": "0d5e421f-59c4-430f-af92-1481c3241db4",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.04813947436898257,
+                "rerank_score": -5.694815635681152,
+                "retrieval_scores": {
+                    "dense": 0.6840483404556513,
+                    "lexical": 0.7297297
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 3,
+                    "query_2": 3
+                }
+            },
+            {
+                "chunk_id": "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.04689826302729529,
+                "rerank_score": -5.719934463500977,
+                "retrieval_scores": {
+                    "dense": 0.6818406202603138,
+                    "lexical": 0.7297297
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 5,
+                    "query_2": 5
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "What is the target annual bonus percentage for grade G5?",
+        "latency_ms": 1662.7632500603795,
+        "retrieved_chunk_ids": [
+            "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+            "f2a487d8-13ff-4042-bb7d-98214f1329c8",
+            "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "b6231967-19da-4c73-934d-34dcb3d419a4"
+        ],
+        "results": [
+            {
+                "chunk_id": "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+                "source": "compensation.txt",
+                "rrf_score": 0.061388577517609774,
+                "rerank_score": 5.770811557769775,
+                "retrieval_scores": {
+                    "dense": 0.7397709668365549,
+                    "lexical": 0.375
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 3,
+                    "query_2": 14,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "f2a487d8-13ff-4042-bb7d-98214f1329c8",
+                "source": "compensation.txt",
+                "rrf_score": 0.06456494325346784,
+                "rerank_score": 2.6668877601623535,
+                "retrieval_scores": {
+                    "dense": 0.6443496346473694,
+                    "lexical": 0.52380955
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 5,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+                "source": "compensation.txt",
+                "rrf_score": 0.06452452301209573,
+                "rerank_score": 0.5242677927017212,
+                "retrieval_scores": {
+                    "dense": 0.6591385765737218,
+                    "lexical": 0.52380955
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 2,
+                    "query_2": 1,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+                "source": "learning.txt",
+                "rrf_score": 0.06250763125763126,
+                "rerank_score": -10.4722900390625,
+                "retrieval_scores": {
+                    "dense": 0.5891736639531729,
+                    "lexical": 0.54545456
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 4,
+                    "query_2": 3,
+                    "query_3": 5
+                }
+            },
+            {
+                "chunk_id": "b6231967-19da-4c73-934d-34dcb3d419a4",
+                "source": "it_support.txt",
+                "rrf_score": 0.04455662862159789,
+                "rerank_score": -10.772777557373047,
+                "retrieval_scores": {
+                    "dense": 0.5582127903826956,
+                    "lexical": 0.33333334
+                },
+                "ranks": {
+                    "query_0": 7,
+                    "query_1": 7,
+                    "query_3": 8
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "What is the annual home office equipment reimbursement cap?",
+        "latency_ms": 1572.4601249676198,
+        "retrieved_chunk_ids": [
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "1559485e-2774-4f42-8bca-935c61e18fb7",
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "353910f5-9956-4bd8-8044-8d34ec909d79"
+        ],
+        "results": [
+            {
+                "chunk_id": "5441b7b9-6416-4d4d-8304-6399b72756c5",
+                "source": "learning.txt",
+                "rrf_score": 0.06329899003253049,
+                "rerank_score": -2.3191652297973633,
+                "retrieval_scores": {
+                    "dense": 0.6749721512381338,
+                    "lexical": 0.4117647
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 2,
+                    "query_2": 6,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "1559485e-2774-4f42-8bca-935c61e18fb7",
+                "source": "learning.txt",
+                "rrf_score": 0.06158851361057244,
+                "rerank_score": -2.759035587310791,
+                "retrieval_scores": {
+                    "dense": 0.7150973164803278,
+                    "lexical": 0.23076923
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 5,
+                    "query_2": 4,
+                    "query_3": 8
+                }
+            },
+            {
+                "chunk_id": "3c53643c-60a6-46a1-a1de-974b1236b130",
+                "source": "travel_reimbursement.txt",
+                "rrf_score": 0.06332086388835957,
+                "rerank_score": -3.875258445739746,
+                "retrieval_scores": {
+                    "dense": 0.695488017528546,
+                    "lexical": 0.47368422
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 3,
+                    "query_2": 1,
+                    "query_3": 7
+                }
+            },
+            {
+                "chunk_id": "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+                "source": "learning.txt",
+                "rrf_score": 0.06206402077700826,
+                "rerank_score": -3.9093594551086426,
+                "retrieval_scores": {
+                    "dense": 0.644476940881285,
+                    "lexical": 0.44444445
+                },
+                "ranks": {
+                    "query_0": 5,
+                    "query_1": 4,
+                    "query_2": 7,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "353910f5-9956-4bd8-8044-8d34ec909d79",
+                "source": "travel_reimbursement.txt",
+                "rrf_score": 0.061822920031875256,
+                "rerank_score": -5.041680335998535,
+                "retrieval_scores": {
+                    "dense": 0.6877999381303614,
+                    "lexical": 0.23076923
+                },
+                "ranks": {
+                    "query_0": 6,
+                    "query_1": 7,
+                    "query_2": 3,
+                    "query_3": 3
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "How much family health insurance coverage is provided per policy year?",
+        "latency_ms": 1648.3951249392703,
+        "retrieved_chunk_ids": [
+            "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+            "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+            "e9eff8bc-4497-4f60-b645-1fe5a1734dff",
+            "353910f5-9956-4bd8-8044-8d34ec909d79",
+            "1559485e-2774-4f42-8bca-935c61e18fb7"
+        ],
+        "results": [
+            {
+                "chunk_id": "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+                "source": "health_benefits.txt",
+                "rrf_score": 0.06402049075403121,
+                "rerank_score": 7.608857154846191,
+                "retrieval_scores": {
+                    "dense": 0.8335558871296245,
+                    "lexical": 0.6296296
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 2,
+                    "query_2": 4,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+                "source": "health_benefits.txt",
+                "rrf_score": 0.06453291699193339,
+                "rerank_score": 5.871845245361328,
+                "retrieval_scores": {
+                    "dense": 0.7842180986144927,
+                    "lexical": 0.7777778
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 3,
+                    "query_2": 1,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "e9eff8bc-4497-4f60-b645-1fe5a1734dff",
+                "source": "health_benefits.txt",
+                "rrf_score": 0.06478053939714437,
+                "rerank_score": 5.185985565185547,
+                "retrieval_scores": {
+                    "dense": 0.7291364769284835,
+                    "lexical": 0.77272725
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 1,
+                    "query_2": 2,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "353910f5-9956-4bd8-8044-8d34ec909d79",
+                "source": "travel_reimbursement.txt",
+                "rrf_score": 0.05701379997154645,
+                "rerank_score": -7.3245110511779785,
+                "retrieval_scores": {
+                    "dense": 0.6530801057816294
+                },
+                "ranks": {
+                    "query_0": 11,
+                    "query_1": 6,
+                    "query_2": 12,
+                    "query_3": 12
+                }
+            },
+            {
+                "chunk_id": "1559485e-2774-4f42-8bca-935c61e18fb7",
+                "source": "learning.txt",
+                "rrf_score": 0.05642323107054246,
+                "rerank_score": -8.480034828186035,
+                "retrieval_scores": {
+                    "dense": 0.6389902449256047,
+                    "lexical": 0.09090909
+                },
+                "ranks": {
+                    "query_0": 13,
+                    "query_1": 10,
+                    "query_2": 14,
+                    "query_3": 7
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "What purchase amount triggers finance director approval?",
+        "latency_ms": 1520.1885000569746,
+        "retrieved_chunk_ids": [
+            "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+            "7660433e-d4fb-48d9-96fe-c370e9f64765",
+            "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5"
+        ],
+        "results": [
+            {
+                "chunk_id": "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+                "source": "procurement.txt",
+                "rrf_score": 0.06021015371322658,
+                "rerank_score": 1.2290973663330078,
+                "retrieval_scores": {
+                    "dense": 0.6566784408657317,
+                    "lexical": 0.375
+                },
+                "ranks": {
+                    "query_0": 7,
+                    "query_1": 8,
+                    "query_2": 3,
+                    "query_3": 8
+                }
+            },
+            {
+                "chunk_id": "7660433e-d4fb-48d9-96fe-c370e9f64765",
+                "source": "procurement.txt",
+                "rrf_score": 0.06530936012691697,
+                "rerank_score": -0.6272377371788025,
+                "retrieval_scores": {
+                    "dense": 0.6718347677889098,
+                    "lexical": 0.54545456
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 2,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+                "source": "procurement.txt",
+                "rrf_score": 0.0594576248175678,
+                "rerank_score": -2.482339382171631,
+                "retrieval_scores": {
+                    "dense": 0.5869483040756134,
+                    "lexical": 0.44444445
+                },
+                "ranks": {
+                    "query_0": 10,
+                    "query_1": 9,
+                    "query_2": 1,
+                    "query_3": 10
+                }
+            },
+            {
+                "chunk_id": "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+                "source": "data_retention.txt",
+                "rrf_score": 0.0604687186776739,
+                "rerank_score": -9.833011627197266,
+                "retrieval_scores": {
+                    "dense": 0.6103367410886065,
+                    "lexical": 0.4117647
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 10,
+                    "query_2": 5,
+                    "query_3": 7
+                }
+            },
+            {
+                "chunk_id": "5441b7b9-6416-4d4d-8304-6399b72756c5",
+                "source": "learning.txt",
+                "rrf_score": 0.06401209677419355,
+                "rerank_score": -9.857280731201172,
+                "retrieval_scores": {
+                    "dense": 0.6309752279668092,
+                    "lexical": 0.44444445
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 2,
+                    "query_2": 4,
+                    "query_3": 2
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "How many calendar days after returning do I have to submit travel expense claims?",
+        "latency_ms": 1524.70433304552,
+        "retrieved_chunk_ids": [
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c"
+        ],
+        "results": [
+            {
+                "chunk_id": "3c53643c-60a6-46a1-a1de-974b1236b130",
+                "source": "travel_reimbursement.txt",
+                "rrf_score": 0.06478893337698202,
+                "rerank_score": 0.01565280184149742,
+                "retrieval_scores": {
+                    "dense": 0.7354392882396077,
+                    "lexical": 0.5652174
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 3,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+                "source": "offboarding.txt",
+                "rrf_score": 0.06172882408736455,
+                "rerank_score": -4.439023971557617,
+                "retrieval_scores": {
+                    "dense": 0.7081615280142309,
+                    "lexical": 0.54545456
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 2,
+                    "query_2": 15,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "bad3fc79-83f4-4266-826a-fd230f68c882",
+                "source": "onboarding.txt",
+                "rrf_score": 0.04390451832907076,
+                "rerank_score": -5.41269588470459,
+                "retrieval_scores": {
+                    "dense": 0.6882384105652449,
+                    "lexical": 0.5
+                },
+                "ranks": {
+                    "query_0": 9,
+                    "query_1": 8,
+                    "query_3": 8
+                }
+            },
+            {
+                "chunk_id": "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.05909288325578585,
+                "rerank_score": -5.413186073303223,
+                "retrieval_scores": {
+                    "dense": 0.7092552108904657,
+                    "lexical": 0.5
+                },
+                "ranks": {
+                    "query_0": 7,
+                    "query_1": 4,
+                    "query_2": 16,
+                    "query_3": 5
+                }
+            },
+            {
+                "chunk_id": "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.058508158508158506,
+                "rerank_score": -5.52642822265625,
+                "retrieval_scores": {
+                    "dense": 0.7073179759627766,
+                    "lexical": 0.5
+                },
+                "ranks": {
+                    "query_0": 6,
+                    "query_1": 5,
+                    "query_2": 18,
+                    "query_3": 6
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "How many paid annual leave days and carry-forward days are allowed in 2026?",
+        "latency_ms": 1939.7120419889688,
+        "retrieved_chunk_ids": [
+            "0ee2305c-0aca-4c86-95ee-36eea8545242",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+        ],
+        "results": [
+            {
+                "chunk_id": "0ee2305c-0aca-4c86-95ee-36eea8545242",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.06452452301209573,
+                "rerank_score": 8.018457412719727,
+                "retrieval_scores": {
+                    "dense": 0.8182875514723713,
+                    "lexical": 0.5833333
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 1,
+                    "query_2": 2,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.06453291699193339,
+                "rerank_score": 7.773542404174805,
+                "retrieval_scores": {
+                    "dense": 0.773896225125735,
+                    "lexical": 0.7368421
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 3,
+                    "query_2": 3,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.06132688828584351,
+                "rerank_score": 7.484514236450195,
+                "retrieval_scores": {
+                    "dense": 0.8137067667422394,
+                    "lexical": 0.54545456
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 4,
+                    "query_2": 6,
+                    "query_3": 7
+                }
+            },
+            {
+                "chunk_id": "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.06110011312217195,
+                "rerank_score": 7.32822322845459,
+                "retrieval_scores": {
+                    "dense": 0.7689564641196239,
+                    "lexical": 0.7058824
+                },
+                "ranks": {
+                    "query_0": 5,
+                    "query_1": 5,
+                    "query_2": 8,
+                    "query_3": 4
+                }
+            },
+            {
+                "chunk_id": "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.06452452301209573,
+                "rerank_score": 7.219574928283691,
+                "retrieval_scores": {
+                    "dense": 0.7691688125079644,
+                    "lexical": 0.76744187
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 2,
+                    "query_2": 1,
+                    "query_3": 2
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "How many paid annual leave days and carry-forward days are allowed in 2027?",
+        "latency_ms": 2078.0240419553593,
+        "retrieved_chunk_ids": [
+            "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "0ee2305c-0aca-4c86-95ee-36eea8545242",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c"
+        ],
+        "results": [
+            {
+                "chunk_id": "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.06426850662704708,
+                "rerank_score": 8.169925689697266,
+                "retrieval_scores": {
+                    "dense": 0.8167580803018354,
+                    "lexical": 0.5833333
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 1,
+                    "query_2": 2,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.06478893337698204,
+                "rerank_score": 7.824404239654541,
+                "retrieval_scores": {
+                    "dense": 0.7725103090721935,
+                    "lexical": 0.7368421
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 2,
+                    "query_2": 3,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "0d5e421f-59c4-430f-af92-1481c3241db4",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.06452452301209573,
+                "rerank_score": 7.2850565910339355,
+                "retrieval_scores": {
+                    "dense": 0.7635209560395155,
+                    "lexical": 0.76744187
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 3,
+                    "query_2": 1,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "0ee2305c-0aca-4c86-95ee-36eea8545242",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.0625,
+                "rerank_score": 7.103083610534668,
+                "retrieval_scores": {
+                    "dense": 0.8150260162477803,
+                    "lexical": 0.54545456
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 4,
+                    "query_2": 4,
+                    "query_3": 4
+                }
+            },
+            {
+                "chunk_id": "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.06130536130536131,
+                "rerank_score": 6.856189727783203,
+                "retrieval_scores": {
+                    "dense": 0.7718713743610133,
+                    "lexical": 0.7058824
+                },
+                "ranks": {
+                    "query_0": 5,
+                    "query_1": 5,
+                    "query_2": 6,
+                    "query_3": 5
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "What is the sick leave allowance and medical certification threshold in 2027?",
+        "latency_ms": 1941.8625420657918,
+        "retrieved_chunk_ids": [
+            "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+            "0ee2305c-0aca-4c86-95ee-36eea8545242",
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+        ],
+        "results": [
+            {
+                "chunk_id": "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.06478053939714437,
+                "rerank_score": 2.7882370948791504,
+                "retrieval_scores": {
+                    "dense": 0.7331556480195288,
+                    "lexical": 0.44444445
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 2,
+                    "query_2": 1,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "0ee2305c-0aca-4c86-95ee-36eea8545242",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.0625,
+                "rerank_score": 1.6846108436584473,
+                "retrieval_scores": {
+                    "dense": 0.729542461579269,
+                    "lexical": 0.375
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 4,
+                    "query_2": 4,
+                    "query_3": 4
+                }
+            },
+            {
+                "chunk_id": "0d5e421f-59c4-430f-af92-1481c3241db4",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.06505334374186833,
+                "rerank_score": 1.4916696548461914,
+                "retrieval_scores": {
+                    "dense": 0.7038232154530388,
+                    "lexical": 0.6666667
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 3,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.06374807987711213,
+                "rerank_score": 0.6859397292137146,
+                "retrieval_scores": {
+                    "dense": 0.6919401884079028,
+                    "lexical": 0.6
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 3,
+                    "query_2": 2,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.06060606060606061,
+                "rerank_score": -0.105888731777668,
+                "retrieval_scores": {
+                    "dense": 0.6803977286697138,
+                    "lexical": 0.5833333
+                },
+                "ranks": {
+                    "query_0": 6,
+                    "query_1": 6,
+                    "query_2": 6,
+                    "query_3": 6
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "How many weeks of parental leave are available to eligible primary caregivers in 2026?",
+        "latency_ms": 2021.7071250081062,
+        "retrieved_chunk_ids": [
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "79a27206-5255-4917-a4d6-15f257690e43"
+        ],
+        "results": [
+            {
+                "chunk_id": "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.06426011264720942,
+                "rerank_score": 2.343564987182617,
+                "retrieval_scores": {
+                    "dense": 0.6927730577533157,
+                    "lexical": 0.6296296
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 2,
+                    "query_2": 2,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.06131264568764569,
+                "rerank_score": 1.204777717590332,
+                "retrieval_scores": {
+                    "dense": 0.6908280025925829,
+                    "lexical": 0.5652174
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 6,
+                    "query_2": 6,
+                    "query_3": 5
+                }
+            },
+            {
+                "chunk_id": "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.06557377049180328,
+                "rerank_score": 0.6124289035797119,
+                "retrieval_scores": {
+                    "dense": 0.7055627599339614,
+                    "lexical": 0.71428573
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 1,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "0d5e421f-59c4-430f-af92-1481c3241db4",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.06374807987711213,
+                "rerank_score": -0.789344847202301,
+                "retrieval_scores": {
+                    "dense": 0.695833879957664,
+                    "lexical": 0.6551724
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 3,
+                    "query_2": 3,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "79a27206-5255-4917-a4d6-15f257690e43",
+                "source": "remote_work.txt",
+                "rrf_score": 0.0414166012045038,
+                "rerank_score": -2.1901464462280273,
+                "retrieval_scores": {
+                    "dense": 0.6124197267618445,
+                    "lexical": 0.5
+                },
+                "ranks": {
+                    "query_0": 7,
+                    "query_1": 15,
+                    "query_3": 16
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "Compare annual leave and carry-forward limits in 2026 and 2027.",
+        "latency_ms": 2191.087417071685,
+        "retrieved_chunk_ids": [
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+            "0ee2305c-0aca-4c86-95ee-36eea8545242",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+        ],
+        "results": [
+            {
+                "chunk_id": "0d5e421f-59c4-430f-af92-1481c3241db4",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.06557377049180328,
+                "rerank_score": 6.082523345947266,
+                "retrieval_scores": {
+                    "dense": 0.7325854000085894,
+                    "lexical": 0.8
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 1,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.06069486069486069,
+                "rerank_score": 5.827047348022461,
+                "retrieval_scores": {
+                    "dense": 0.7910792827608225,
+                    "lexical": 0.61538464
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 5,
+                    "query_2": 10,
+                    "query_3": 6
+                }
+            },
+            {
+                "chunk_id": "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.06301166351569577,
+                "rerank_score": 5.741433620452881,
+                "retrieval_scores": {
+                    "dense": 0.7280648298418233,
+                    "lexical": 0.8
+                },
+                "ranks": {
+                    "query_0": 5,
+                    "query_1": 3,
+                    "query_2": 2,
+                    "query_3": 4
+                }
+            },
+            {
+                "chunk_id": "0ee2305c-0aca-4c86-95ee-36eea8545242",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.060653884159318945,
+                "rerank_score": 5.489420413970947,
+                "retrieval_scores": {
+                    "dense": 0.7899489092461414,
+                    "lexical": 0.61538464
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 6,
+                    "query_2": 9,
+                    "query_3": 5
+                }
+            },
+            {
+                "chunk_id": "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.062274531024531024,
+                "rerank_score": 5.4288554191589355,
+                "retrieval_scores": {
+                    "dense": 0.7514950860576646,
+                    "lexical": 0.77272725
+                },
+                "ranks": {
+                    "query_0": 6,
+                    "query_1": 4,
+                    "query_2": 4,
+                    "query_3": 3
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "When are salary reviews and performance reviews conducted?",
+        "latency_ms": 1487.3964580474421,
+        "retrieved_chunk_ids": [
+            "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+            "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+            "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+            "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+            "f150c0d4-1c0d-467d-af20-ad1529ba5bb7"
+        ],
+        "results": [
+            {
+                "chunk_id": "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+                "source": "performance.txt",
+                "rrf_score": 0.04793840039741679,
+                "rerank_score": 3.582766056060791,
+                "retrieval_scores": {
+                    "dense": 0.7596365545880515,
+                    "lexical": 0.6
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_3": 6
+                }
+            },
+            {
+                "chunk_id": "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+                "source": "performance.txt",
+                "rrf_score": 0.04195902633402633,
+                "rerank_score": 3.436924457550049,
+                "retrieval_scores": {
+                    "dense": 0.7663410634676515,
+                    "lexical": 0.23076923
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 14,
+                    "query_3": 18
+                }
+            },
+            {
+                "chunk_id": "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+                "source": "compensation.txt",
+                "rrf_score": 0.06354700590554636,
+                "rerank_score": 2.7633609771728516,
+                "retrieval_scores": {
+                    "dense": 0.7587251890228902,
+                    "lexical": 0.54545456
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 2,
+                    "query_2": 6,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+                "source": "compensation.txt",
+                "rrf_score": 0.05669134464909113,
+                "rerank_score": 2.399754524230957,
+                "retrieval_scores": {
+                    "dense": 0.7531103708812386,
+                    "lexical": 0.2857143
+                },
+                "ranks": {
+                    "query_0": 5,
+                    "query_1": 12,
+                    "query_2": 11,
+                    "query_3": 15
+                }
+            },
+            {
+                "chunk_id": "f150c0d4-1c0d-467d-af20-ad1529ba5bb7",
+                "source": "performance.txt",
+                "rrf_score": 0.045890937019969276,
+                "rerank_score": 2.241910934448242,
+                "retrieval_scores": {
+                    "dense": 0.7340816002658371,
+                    "lexical": 0.64285713
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 3,
+                    "query_3": 12
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "When is corporate access revoked after departure and how long are financial records retained?",
+        "latency_ms": 1867.2662080498412,
+        "retrieved_chunk_ids": [
+            "0ac686d1-a1e0-412e-a3b8-6317181a7c53",
+            "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+            "18fc17c8-c809-4ede-a6c6-525218926079",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+        ],
+        "results": [
+            {
+                "chunk_id": "0ac686d1-a1e0-412e-a3b8-6317181a7c53",
+                "source": "data_retention.txt",
+                "rrf_score": 0.04595669465311533,
+                "rerank_score": 3.045598030090332,
+                "retrieval_scores": {
+                    "dense": 0.7209782482652658,
+                    "lexical": 0.74358976
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 2,
+                    "query_3": 13
+                }
+            },
+            {
+                "chunk_id": "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+                "source": "data_retention.txt",
+                "rrf_score": 0.02782608695652174,
+                "rerank_score": 2.740311861038208,
+                "retrieval_scores": {
+                    "dense": 0.7512556605007341,
+                    "lexical": 0.33333334
+                },
+                "ranks": {
+                    "query_0": 9,
+                    "query_1": 15
+                }
+            },
+            {
+                "chunk_id": "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+                "source": "data_retention.txt",
+                "rrf_score": 0.059293485522993725,
+                "rerank_score": 2.2908682823181152,
+                "retrieval_scores": {
+                    "dense": 0.7725046765781991,
+                    "lexical": 0.74358976
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 3,
+                    "query_2": 14,
+                    "query_3": 14
+                }
+            },
+            {
+                "chunk_id": "18fc17c8-c809-4ede-a6c6-525218926079",
+                "source": "offboarding.txt",
+                "rrf_score": 0.05229875387770125,
+                "rerank_score": 1.905687689781189,
+                "retrieval_scores": {
+                    "dense": 0.6747543782874234
+                },
+                "ranks": {
+                    "query_0": 16,
+                    "query_1": 17,
+                    "query_2": 15,
+                    "query_3": 18
+                }
+            },
+            {
+                "chunk_id": "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+                "source": "offboarding.txt",
+                "rrf_score": 0.06381141627043267,
+                "rerank_score": -0.9702324867248535,
+                "retrieval_scores": {
+                    "dense": 0.6972990052109975,
+                    "lexical": 0.75609756
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 1,
+                    "query_2": 6,
+                    "query_3": 1
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "How many paid learning days and 2026 annual leave days are available?",
+        "latency_ms": 1732.6956250471994,
+        "retrieved_chunk_ids": [
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+            "0ee2305c-0aca-4c86-95ee-36eea8545242",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+        ],
+        "results": [
+            {
+                "chunk_id": "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.06253817866721093,
+                "rerank_score": 3.4072961807250977,
+                "retrieval_scores": {
+                    "dense": 0.7299504488854379,
+                    "lexical": 0.6875
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 6,
+                    "query_2": 3,
+                    "query_3": 5
+                }
+            },
+            {
+                "chunk_id": "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.06402049075403121,
+                "rerank_score": 3.3334908485412598,
+                "retrieval_scores": {
+                    "dense": 0.7503510340316196,
+                    "lexical": 0.7297297
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 4,
+                    "query_2": 2,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "0ee2305c-0aca-4c86-95ee-36eea8545242",
+                "source": "employee_leave_2026.txt",
+                "rrf_score": 0.06054442165325922,
+                "rerank_score": 3.296027421951294,
+                "retrieval_scores": {
+                    "dense": 0.7698567235300386,
+                    "lexical": 0.54545456
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 2,
+                    "query_2": 8,
+                    "query_3": 11
+                }
+            },
+            {
+                "chunk_id": "5441b7b9-6416-4d4d-8304-6399b72756c5",
+                "source": "learning.txt",
+                "rrf_score": 0.060472532149909636,
+                "rerank_score": 3.158808708190918,
+                "retrieval_scores": {
+                    "dense": 0.6974403998753121,
+                    "lexical": 0.64285713
+                },
+                "ranks": {
+                    "query_0": 7,
+                    "query_1": 9,
+                    "query_2": 7,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.04501587087188492,
+                "rerank_score": 2.6168556213378906,
+                "retrieval_scores": {
+                    "dense": 0.7243547932467556,
+                    "lexical": 0.6875
+                },
+                "ranks": {
+                    "query_0": 8,
+                    "query_1": 7,
+                    "query_2": 5
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "What is the deadline for new hire security training and for reporting suspected phishing?",
+        "latency_ms": 2041.1609170259908,
+        "retrieved_chunk_ids": [
+            "8a6ee49b-7df4-460e-a112-42697fe6b45d",
+            "31b0de72-d976-4353-a026-a087f439518f",
+            "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+            "3198dedc-00fd-422b-bf75-39494cc36e24",
+            "bad3fc79-83f4-4266-826a-fd230f68c882"
+        ],
+        "results": [
+            {
+                "chunk_id": "8a6ee49b-7df4-460e-a112-42697fe6b45d",
+                "source": "information_security.txt",
+                "rrf_score": 0.06505334374186833,
+                "rerank_score": 3.7803890705108643,
+                "retrieval_scores": {
+                    "dense": 0.7448133546781517,
+                    "lexical": 0.6551724
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 3,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "31b0de72-d976-4353-a026-a087f439518f",
+                "source": "information_security.txt",
+                "rrf_score": 0.06377171215880893,
+                "rerank_score": 3.4566078186035156,
+                "retrieval_scores": {
+                    "dense": 0.7901449049038758,
+                    "lexical": 0.64285713
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 2,
+                    "query_2": 5,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+                "source": "information_security.txt",
+                "rrf_score": 0.06028840526821057,
+                "rerank_score": 2.6109085083007812,
+                "retrieval_scores": {
+                    "dense": 0.8002044201568641,
+                    "lexical": 0.375
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 4,
+                    "query_2": 11,
+                    "query_3": 8
+                }
+            },
+            {
+                "chunk_id": "3198dedc-00fd-422b-bf75-39494cc36e24",
+                "source": "onboarding.txt",
+                "rrf_score": 0.05914953102453102,
+                "rerank_score": 2.5551156997680664,
+                "retrieval_scores": {
+                    "dense": 0.7634184046484996,
+                    "lexical": 0.375
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 3,
+                    "query_2": 6,
+                    "query_3": 20
+                }
+            },
+            {
+                "chunk_id": "bad3fc79-83f4-4266-826a-fd230f68c882",
+                "source": "onboarding.txt",
+                "rrf_score": 0.04643206256109482,
+                "rerank_score": 2.128617763519287,
+                "retrieval_scores": {
+                    "dense": 0.7338871857355841,
+                    "lexical": 0.6
+                },
+                "ranks": {
+                    "query_0": 6,
+                    "query_1": 6,
+                    "query_2": 2
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "What is the RPO for critical payment services?",
+        "latency_ms": 1578.9379581110552,
+        "retrieved_chunk_ids": [
+            "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+            "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+            "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "3c53643c-60a6-46a1-a1de-974b1236b130"
+        ],
+        "results": [
+            {
+                "chunk_id": "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+                "source": "business_continuity.txt",
+                "rrf_score": 0.06426850662704708,
+                "rerank_score": 0.04075296223163605,
+                "retrieval_scores": {
+                    "dense": 0.7498583197594542,
+                    "lexical": 0.4117647
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 2,
+                    "query_2": 3,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+                "source": "business_continuity.txt",
+                "rrf_score": 0.06452452301209573,
+                "rerank_score": -0.04394058883190155,
+                "retrieval_scores": {
+                    "dense": 0.7438599009264937,
+                    "lexical": 0.5833333
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 1,
+                    "query_2": 2,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+                "source": "business_continuity.txt",
+                "rrf_score": 0.06478893337698204,
+                "rerank_score": -1.2212326526641846,
+                "retrieval_scores": {
+                    "dense": 0.7200403761828533,
+                    "lexical": 0.6296296
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 3,
+                    "query_2": 1,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "b6231967-19da-4c73-934d-34dcb3d419a4",
+                "source": "it_support.txt",
+                "rrf_score": 0.060388513513513514,
+                "rerank_score": -11.037169456481934,
+                "retrieval_scores": {
+                    "dense": 0.6052784198190708,
+                    "lexical": 0.375
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 4,
+                    "query_2": 14,
+                    "query_3": 4
+                }
+            },
+            {
+                "chunk_id": "3c53643c-60a6-46a1-a1de-974b1236b130",
+                "source": "travel_reimbursement.txt",
+                "rrf_score": 0.05721500838171008,
+                "rerank_score": -11.168920516967773,
+                "retrieval_scores": {
+                    "dense": 0.6058273533008199,
+                    "lexical": 0.375
+                },
+                "ranks": {
+                    "query_0": 11,
+                    "query_1": 7,
+                    "query_2": 5,
+                    "query_3": 18
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "What is the RTO for critical payment services?",
+        "latency_ms": 1737.8803750034422,
+        "retrieved_chunk_ids": [
+            "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+            "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+            "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "1fa0c274-1144-42c9-a9b0-90251e64903a"
+        ],
+        "results": [
+            {
+                "chunk_id": "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+                "source": "business_continuity.txt",
+                "rrf_score": 0.06452452301209573,
+                "rerank_score": 0.7115844488143921,
+                "retrieval_scores": {
+                    "dense": 0.8276472174070065,
+                    "lexical": 0.5
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 2,
+                    "query_2": 1,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+                "source": "business_continuity.txt",
+                "rrf_score": 0.06478893337698204,
+                "rerank_score": 0.5214636921882629,
+                "retrieval_scores": {
+                    "dense": 0.787267941125892,
+                    "lexical": 0.6551724
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 1,
+                    "query_2": 3,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+                "source": "business_continuity.txt",
+                "rrf_score": 0.06426850662704708,
+                "rerank_score": -1.0200769901275635,
+                "retrieval_scores": {
+                    "dense": 0.7399010258647652,
+                    "lexical": 0.67741936
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 3,
+                    "query_2": 2,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "b6231967-19da-4c73-934d-34dcb3d419a4",
+                "source": "it_support.txt",
+                "rrf_score": 0.06201923076923077,
+                "rerank_score": -10.979659080505371,
+                "retrieval_scores": {
+                    "dense": 0.6449215027736825,
+                    "lexical": 0.375
+                },
+                "ranks": {
+                    "query_0": 5,
+                    "query_1": 4,
+                    "query_2": 4,
+                    "query_3": 5
+                }
+            },
+            {
+                "chunk_id": "1fa0c274-1144-42c9-a9b0-90251e64903a",
+                "source": "it_support.txt",
+                "rrf_score": 0.061559988518943745,
+                "rerank_score": -11.201739311218262,
+                "retrieval_scores": {
+                    "dense": 0.6254343206141968,
+                    "lexical": 0.47368422
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 5,
+                    "query_2": 7,
+                    "query_3": 4
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "What are the P1 incident acknowledgement and restoration SLA targets?",
+        "latency_ms": 1754.4267079792917,
+        "retrieved_chunk_ids": [
+            "cdd011af-7466-485e-92b3-240213c5f23c",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "1fa0c274-1144-42c9-a9b0-90251e64903a",
+            "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+            "0ac686d1-a1e0-412e-a3b8-6317181a7c53"
+        ],
+        "results": [
+            {
+                "chunk_id": "cdd011af-7466-485e-92b3-240213c5f23c",
+                "source": "it_support.txt",
+                "rrf_score": 0.06451612903225806,
+                "rerank_score": 6.5588154792785645,
+                "retrieval_scores": {
+                    "dense": 0.763754262700587,
+                    "lexical": 0.47368422
+                },
+                "ranks": {
+                    "query_0": 2,
+                    "query_1": 2,
+                    "query_2": 2,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "b6231967-19da-4c73-934d-34dcb3d419a4",
+                "source": "it_support.txt",
+                "rrf_score": 0.06401249024199844,
+                "rerank_score": 5.889320373535156,
+                "retrieval_scores": {
+                    "dense": 0.7367484632738021,
+                    "lexical": 0.6
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 3,
+                    "query_2": 1,
+                    "query_3": 3
+                }
+            },
+            {
+                "chunk_id": "1fa0c274-1144-42c9-a9b0-90251e64903a",
+                "source": "it_support.txt",
+                "rrf_score": 0.06505334374186833,
+                "rerank_score": 5.6717634201049805,
+                "retrieval_scores": {
+                    "dense": 0.6906097921548978,
+                    "lexical": 0.64285713
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 3,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+                "source": "business_continuity.txt",
+                "rrf_score": 0.060208333333333336,
+                "rerank_score": -8.853681564331055,
+                "retrieval_scores": {
+                    "dense": 0.6087487987803288,
+                    "lexical": 0.33333334
+                },
+                "ranks": {
+                    "query_0": 4,
+                    "query_1": 4,
+                    "query_2": 4,
+                    "query_3": 15
+                }
+            },
+            {
+                "chunk_id": "0ac686d1-a1e0-412e-a3b8-6317181a7c53",
+                "source": "data_retention.txt",
+                "rrf_score": 0.0428743961352657,
+                "rerank_score": -9.931706428527832,
+                "retrieval_scores": {
+                    "lexical": 0.2857143
+                },
+                "ranks": {
+                    "query_0": 9,
+                    "query_1": 9,
+                    "query_2": 12
+                }
+            }
+        ]
+    },
+    {
+        "original_query": "How many WFH days per week are permitted with manager approval?",
+        "latency_ms": 1662.5783330528066,
+        "retrieved_chunk_ids": [
+            "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+            "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+            "79a27206-5255-4917-a4d6-15f257690e43",
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+        ],
+        "results": [
+            {
+                "chunk_id": "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+                "source": "remote_work.txt",
+                "rrf_score": 0.06557377049180328,
+                "rerank_score": 4.620560646057129,
+                "retrieval_scores": {
+                    "dense": 0.8157703837190021,
+                    "lexical": 0.7916667
+                },
+                "ranks": {
+                    "query_0": 1,
+                    "query_1": 1,
+                    "query_2": 1,
+                    "query_3": 1
+                }
+            },
+            {
+                "chunk_id": "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+                "source": "remote_work.txt",
+                "rrf_score": 0.05548228052820827,
+                "rerank_score": 3.6536149978637695,
+                "retrieval_scores": {
+                    "dense": 0.7645165991396088,
+                    "lexical": 0.61538464
+                },
+                "ranks": {
+                    "query_0": 11,
+                    "query_1": 18,
+                    "query_2": 9,
+                    "query_3": 11
+                }
+            },
+            {
+                "chunk_id": "79a27206-5255-4917-a4d6-15f257690e43",
+                "source": "remote_work.txt",
+                "rrf_score": 0.059470208166628846,
+                "rerank_score": 2.3731369972229004,
+                "retrieval_scores": {
+                    "lexical": 0.8,
+                    "dense": 0.7512358863033214
+                },
+                "ranks": {
+                    "query_0": 14,
+                    "query_1": 13,
+                    "query_2": 2,
+                    "query_3": 2
+                }
+            },
+            {
+                "chunk_id": "bad3fc79-83f4-4266-826a-fd230f68c882",
+                "source": "onboarding.txt",
+                "rrf_score": 0.06042964449461377,
+                "rerank_score": -2.843648672103882,
+                "retrieval_scores": {
+                    "dense": 0.685089406057166,
+                    "lexical": 0.6551724
+                },
+                "ranks": {
+                    "query_0": 3,
+                    "query_1": 7,
+                    "query_2": 7,
+                    "query_3": 8
+                }
+            },
+            {
+                "chunk_id": "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+                "source": "employee_leave_2027.txt",
+                "rrf_score": 0.05731929006493914,
+                "rerank_score": -3.0156166553497314,
+                "retrieval_scores": {
+                    "dense": 0.6315841298351311,
+                    "lexical": 0.67741936
+                },
+                "ranks": {
+                    "query_0": 7,
+                    "query_1": 16,
+                    "query_2": 11,
+                    "query_3": 6
+                }
+            }
+        ]
+    }
+]
