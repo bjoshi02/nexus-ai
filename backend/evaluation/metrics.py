@@ -115,3 +115,62 @@ def subquestion_coverage_at_k(
     )
 
     return covered / len(relevant_groups)
+
+def token_reduction(
+    original_tokens: int,
+    optimized_tokens: int,
+) -> float:
+
+    if original_tokens == 0:
+        return 0.0
+
+    return (
+        original_tokens - optimized_tokens
+    ) / original_tokens
+
+
+def compression_ratio(
+    original_tokens: int,
+    optimized_tokens: int,
+) -> float:
+
+    if original_tokens == 0:
+        return 0.0
+
+    return optimized_tokens / original_tokens
+
+
+def chunk_retention_rate(
+    original_count: int,
+    optimized_count: int,
+) -> float:
+
+    if original_count == 0:
+        return 0.0
+
+    return optimized_count / original_count
+
+
+def evidence_retention_rate(
+    original_ids: list[str],
+    optimized_ids: list[str],
+    relevant_ids: list[str],
+) -> float | None:
+
+    relevant = set(relevant_ids)
+
+    original_evidence = (
+        set(original_ids) & relevant
+    )
+
+    optimized_evidence = (
+        set(optimized_ids) & original_evidence
+    )
+
+    if not original_evidence:
+        return None
+
+    return (
+        len(optimized_evidence)
+        / len(original_evidence)
+    )

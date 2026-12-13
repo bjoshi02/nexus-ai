@@ -119,7 +119,35 @@ class Settings:
     RAG_QUERY_TRANSFORM_TEMPERATURE: float = 0.0
 
     RAG_QUERY_REWRITE_MAX_TOKENS: int = 128
-    
+
     RAG_QUERY_EXPANSION_MAX_TOKENS: int = 256
+
+    RAG_CONTEXT_OPTIMIZATION_ENABLED: bool = (
+        os.getenv(
+            "RAG_CONTEXT_OPTIMIZATION_ENABLED",
+            "true",
+        ).lower() == "true"
+    )
+
+    RAG_CONTEXT_DEDUP_ENABLED: bool = (
+        os.getenv(
+            "RAG_CONTEXT_DEDUP_ENABLED",
+            "true",
+        ).lower() == "true"
+    )
+
+    RAG_CONTEXT_COMPRESSION_ENABLED: bool = (
+        os.getenv(
+            "RAG_CONTEXT_COMPRESSION_ENABLED",
+            "false",
+        ).lower() == "true"
+    )
+
+    RAG_CONTEXT_MAX_TOKENS: int = int(
+        os.getenv(
+            "RAG_CONTEXT_MAX_TOKENS",
+            "2048",
+        )
+    )
 
 settings = Settings()

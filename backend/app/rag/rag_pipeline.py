@@ -1,3 +1,15 @@
+from backend.app.rag.context_optimizer import (
+    ContextOptimizer,
+)
+
+from backend.app.rag.context_compressor import (
+    ContextCompressor,
+)
+
+from backend.app.rag.token_counter import (
+    token_counter,
+)
+
 from backend.app.services.query_transformer import (
     QueryTransformer,
 )
@@ -86,10 +98,12 @@ class RAGPipeline:
         vector_store: DocumentVectorStore,
         retriever: RerankingRetriever,
         query_transformer: QueryTransformer,
+        context_optimizer: ContextOptimizer | None = None,
     ):
         self.vector_store = vector_store
         self.retriever = retriever
         self.query_transformer = query_transformer
+        self.context_optimizer = context_optimizer
 
     SYSTEM_PROMPT = """
     You are NexusAI, a document-based question
@@ -269,6 +283,21 @@ class RAGPipeline:
         if not results:
             return self._empty_response(question)
 
+        # Step 2: Optimize retrieved context.
+
+        if (
+            settings.RAG_CONTEXT_OPTIMIZATION_ENABLED
+            and self.context_optimizer is not None
+        ):
+
+            results = self.context_optimizer.optimize(
+                results=results,
+                query=question,
+            )
+
+        if not results:
+            return self._empty_response(question)
+
         # Step 3: Construct source references.
 
         sources = [
@@ -425,9 +454,26 @@ multi_query_reranking_retriever = RerankingRetriever(
     candidate_k=20,
 )
 
+context_compressor = ContextCompressor(
+    max_sentences=3,
+    neighbor_window=1,
+    min_sentences_to_compress=4,
+)
+
+context_optimizer = ContextOptimizer(
+    token_counter=token_counter,
+    max_context_tokens=settings.RAG_CONTEXT_MAX_TOKENS,
+    dedup_enabled=settings.RAG_CONTEXT_DEDUP_ENABLED,
+    compressor=context_compressor,
+    compression_enabled=(
+        settings.RAG_CONTEXT_COMPRESSION_ENABLED
+    ),
+)
+
 
 rag_pipeline = RAGPipeline(
     vector_store=vector_store,
     retriever=multi_query_reranking_retriever,
     query_transformer=query_transformer,
+    context_optimizer=context_optimizer,
 )
