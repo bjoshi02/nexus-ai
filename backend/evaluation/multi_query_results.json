@@ -1,7 +1,7 @@
 [
     {
         "original_query": "What is the domestic hotel reimbursement cap?",
-        "latency_ms": 1410.4903329862282,
+        "latency_ms": 1469.813583069481,
         "retrieved_chunk_ids": [
             "353910f5-9956-4bd8-8044-8d34ec909d79",
             "3c53643c-60a6-46a1-a1de-974b1236b130",
@@ -92,7 +92,7 @@
     },
     {
         "original_query": "What is the minimum password length and MFA requirement?",
-        "latency_ms": 1879.121958045289,
+        "latency_ms": 1951.297958032228,
         "retrieved_chunk_ids": [
             "7902e9ec-f80b-44e7-b2f4-58218826b06d",
             "8a6ee49b-7df4-460e-a112-42697fe6b45d",
@@ -183,7 +183,7 @@
     },
     {
         "original_query": "When do performance reviews occur?",
-        "latency_ms": 1462.6770410686731,
+        "latency_ms": 1504.199874936603,
         "retrieved_chunk_ids": [
             "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
             "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
@@ -275,7 +275,7 @@
     },
     {
         "original_query": "What is the standard notice period for permanent employees?",
-        "latency_ms": 1556.7321659764275,
+        "latency_ms": 1599.5008749887347,
         "retrieved_chunk_ids": [
             "18fc17c8-c809-4ede-a6c6-525218926079",
             "850bb885-a438-49b7-bbe2-d0cb4d842be3",
@@ -368,7 +368,7 @@
     },
     {
         "original_query": "What is the standard laptop replacement cycle?",
-        "latency_ms": 1486.068084021099,
+        "latency_ms": 1523.4898750204593,
         "retrieved_chunk_ids": [
             "1fa0c274-1144-42c9-a9b0-90251e64903a",
             "b6231967-19da-4c73-934d-34dcb3d419a4",
@@ -459,7 +459,7 @@
     },
     {
         "original_query": "When must vendor security assessments be renewed?",
-        "latency_ms": 1537.039083079435,
+        "latency_ms": 1631.171750021167,
         "retrieved_chunk_ids": [
             "f6e5d87c-d265-4c96-b0d3-29538dacb266",
             "7660433e-d4fb-48d9-96fe-c370e9f64765",
@@ -551,7 +551,7 @@
     },
     {
         "original_query": "How long after a hiring process ends must applicant records be kept?",
-        "latency_ms": 1767.2924579819664,
+        "latency_ms": 1825.3844579448923,
         "retrieved_chunk_ids": [
             "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
             "5aac4c09-2665-4d31-a58c-c2572b83b5db",
@@ -643,7 +643,7 @@
     },
     {
         "original_query": "Can I get my money back for a professional exam if I pass it?",
-        "latency_ms": 1620.0557498959824,
+        "latency_ms": 1671.8028750037774,
         "retrieved_chunk_ids": [
             "1559485e-2774-4f42-8bca-935c61e18fb7",
             "5441b7b9-6416-4d4d-8304-6399b72756c5",
@@ -732,7 +732,7 @@
     },
     {
         "original_query": "How often can I speak privately with a counselor at company expense?",
-        "latency_ms": 1608.7830000324175,
+        "latency_ms": 1653.1772919697687,
         "retrieved_chunk_ids": [
             "3c53643c-60a6-46a1-a1de-974b1236b130",
             "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
@@ -821,7 +821,7 @@
     },
     {
         "original_query": "How far in advance should a new starter’s computer be requested?",
-        "latency_ms": 1622.2273749299347,
+        "latency_ms": 1695.1359580270946,
         "retrieved_chunk_ids": [
             "bad3fc79-83f4-4266-826a-fd230f68c882",
             "31b0de72-d976-4353-a026-a087f439518f",
@@ -913,7 +913,7 @@
     },
     {
         "original_query": "How soon must I alert the cyber team about a suspicious email?",
-        "latency_ms": 1478.8743749959394,
+        "latency_ms": 1553.7705409806222,
         "retrieved_chunk_ids": [
             "31b0de72-d976-4353-a026-a087f439518f",
             "7902e9ec-f80b-44e7-b2f4-58218826b06d",
@@ -1006,7 +1006,7 @@
     },
     {
         "original_query": "When will my company login stop working after I leave?",
-        "latency_ms": 1618.2307919953018,
+        "latency_ms": 1716.6192079894245,
         "retrieved_chunk_ids": [
             "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
             "242f20ec-04bf-4798-b008-34e44d7e9b3c",
@@ -1095,7 +1095,7 @@
     },
     {
         "original_query": "What is the target annual bonus percentage for grade G5?",
-        "latency_ms": 1662.7632500603795,
+        "latency_ms": 1697.1879589837044,
         "retrieved_chunk_ids": [
             "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
             "f2a487d8-13ff-4042-bb7d-98214f1329c8",
@@ -1187,7 +1187,7 @@
     },
     {
         "original_query": "What is the annual home office equipment reimbursement cap?",
-        "latency_ms": 1572.4601249676198,
+        "latency_ms": 1635.276332963258,
         "retrieved_chunk_ids": [
             "5441b7b9-6416-4d4d-8304-6399b72756c5",
             "1559485e-2774-4f42-8bca-935c61e18fb7",
@@ -1280,7 +1280,7 @@
     },
     {
         "original_query": "How much family health insurance coverage is provided per policy year?",
-        "latency_ms": 1648.3951249392703,
+        "latency_ms": 1673.127582995221,
         "retrieved_chunk_ids": [
             "c877a97f-80a6-475b-9e7b-6c053a58ca44",
             "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
@@ -1372,7 +1372,7 @@
     },
     {
         "original_query": "What purchase amount triggers finance director approval?",
-        "latency_ms": 1520.1885000569746,
+        "latency_ms": 1540.953875053674,
         "retrieved_chunk_ids": [
             "45a1dd6b-3179-48b2-8bde-178344cce0cd",
             "7660433e-d4fb-48d9-96fe-c370e9f64765",
@@ -1465,7 +1465,7 @@
     },
     {
         "original_query": "How many calendar days after returning do I have to submit travel expense claims?",
-        "latency_ms": 1524.70433304552,
+        "latency_ms": 1609.1343750013039,
         "retrieved_chunk_ids": [
             "3c53643c-60a6-46a1-a1de-974b1236b130",
             "850bb885-a438-49b7-bbe2-d0cb4d842be3",
@@ -1557,7 +1557,7 @@
     },
     {
         "original_query": "How many paid annual leave days and carry-forward days are allowed in 2026?",
-        "latency_ms": 1939.7120419889688,
+        "latency_ms": 2032.92791696731,
         "retrieved_chunk_ids": [
             "0ee2305c-0aca-4c86-95ee-36eea8545242",
             "242f20ec-04bf-4798-b008-34e44d7e9b3c",
@@ -1650,7 +1650,7 @@
     },
     {
         "original_query": "How many paid annual leave days and carry-forward days are allowed in 2027?",
-        "latency_ms": 2078.0240419553593,
+        "latency_ms": 2148.5022079432383,
         "retrieved_chunk_ids": [
             "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
             "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
@@ -1743,7 +1743,7 @@
     },
     {
         "original_query": "What is the sick leave allowance and medical certification threshold in 2027?",
-        "latency_ms": 1941.8625420657918,
+        "latency_ms": 2030.6494591059163,
         "retrieved_chunk_ids": [
             "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
             "0ee2305c-0aca-4c86-95ee-36eea8545242",
@@ -1836,7 +1836,7 @@
     },
     {
         "original_query": "How many weeks of parental leave are available to eligible primary caregivers in 2026?",
-        "latency_ms": 2021.7071250081062,
+        "latency_ms": 2119.1957079572603,
         "retrieved_chunk_ids": [
             "242f20ec-04bf-4798-b008-34e44d7e9b3c",
             "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
@@ -1928,7 +1928,7 @@
     },
     {
         "original_query": "Compare annual leave and carry-forward limits in 2026 and 2027.",
-        "latency_ms": 2191.087417071685,
+        "latency_ms": 2246.352166053839,
         "retrieved_chunk_ids": [
             "0d5e421f-59c4-430f-af92-1481c3241db4",
             "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
@@ -2021,7 +2021,7 @@
     },
     {
         "original_query": "When are salary reviews and performance reviews conducted?",
-        "latency_ms": 1487.3964580474421,
+        "latency_ms": 1619.1259999759495,
         "retrieved_chunk_ids": [
             "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
             "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
@@ -2111,7 +2111,7 @@
     },
     {
         "original_query": "When is corporate access revoked after departure and how long are financial records retained?",
-        "latency_ms": 1867.2662080498412,
+        "latency_ms": 1998.0387499090284,
         "retrieved_chunk_ids": [
             "0ac686d1-a1e0-412e-a3b8-6317181a7c53",
             "5aac4c09-2665-4d31-a58c-c2572b83b5db",
@@ -2200,7 +2200,7 @@
     },
     {
         "original_query": "How many paid learning days and 2026 annual leave days are available?",
-        "latency_ms": 1732.6956250471994,
+        "latency_ms": 1821.469083079137,
         "retrieved_chunk_ids": [
             "242f20ec-04bf-4798-b008-34e44d7e9b3c",
             "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
@@ -2292,7 +2292,7 @@
     },
     {
         "original_query": "What is the deadline for new hire security training and for reporting suspected phishing?",
-        "latency_ms": 2041.1609170259908,
+        "latency_ms": 2190.2664159424603,
         "retrieved_chunk_ids": [
             "8a6ee49b-7df4-460e-a112-42697fe6b45d",
             "31b0de72-d976-4353-a026-a087f439518f",
@@ -2384,7 +2384,7 @@
     },
     {
         "original_query": "What is the RPO for critical payment services?",
-        "latency_ms": 1578.9379581110552,
+        "latency_ms": 1669.6857910137624,
         "retrieved_chunk_ids": [
             "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
             "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
@@ -2477,7 +2477,7 @@
     },
     {
         "original_query": "What is the RTO for critical payment services?",
-        "latency_ms": 1737.8803750034422,
+        "latency_ms": 1762.0103330118582,
         "retrieved_chunk_ids": [
             "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
             "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
@@ -2570,7 +2570,7 @@
     },
     {
         "original_query": "What are the P1 incident acknowledgement and restoration SLA targets?",
-        "latency_ms": 1754.4267079792917,
+        "latency_ms": 1717.0389579841867,
         "retrieved_chunk_ids": [
             "cdd011af-7466-485e-92b3-240213c5f23c",
             "b6231967-19da-4c73-934d-34dcb3d419a4",
@@ -2661,7 +2661,7 @@
     },
     {
         "original_query": "How many WFH days per week are permitted with manager approval?",
-        "latency_ms": 1662.5783330528066,
+        "latency_ms": 1635.1264159893617,
         "retrieved_chunk_ids": [
             "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
             "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",

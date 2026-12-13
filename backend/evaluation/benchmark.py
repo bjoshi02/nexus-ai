@@ -13,6 +13,14 @@ from backend.app.rag.rag_pipeline import (
     multi_query_reranking_retriever,
 )
 
+from backend.app.rag.query_decomposer import (
+    QueryDecomposer,
+)
+
+from backend.app.rag.decomposition_retriever import (
+    DecompositionRetriever,
+)
+
 from backend.app.database.connection import database
 
 from backend.app.rag.rag_pipeline import query_transformer
@@ -36,6 +44,18 @@ rewritten_retrieval_latencies: list[float] = []
 rewrite_records: list[dict] = []
 multi_query_latencies: list[float] = []
 multi_query_records: list[dict] = []
+
+query_decomposer = QueryDecomposer(
+    llm_service=llm_service,
+    max_subqueries=4,
+)
+
+decomposition_retriever = DecompositionRetriever(
+    retriever=reranking_retriever,
+    query_decomposer=query_decomposer,
+    candidate_k=5,
+    max_concurrency=2,
+)
 
 # ----------------------------------------
 # Retrieval adapters
@@ -97,6 +117,26 @@ async def reranked_adapter(
 ) -> list[str]:
 
     results = await reranking_retriever.search(
+        query=query,
+        top_k=k,
+        threshold=settings.RAG_SIMILARITY_THRESHOLD,
+    )
+
+    return [
+        str(result.chunk.id)
+        for result in results
+    ]
+
+# ----------------------------------------
+# Query decomposition retrieval adapter
+# ----------------------------------------
+
+async def decomposition_adapter(
+    query: str,
+    k: int,
+) -> list[str]:
+
+    results = await decomposition_retriever.search(
         query=query,
         top_k=k,
         threshold=settings.RAG_SIMILARITY_THRESHOLD,
@@ -471,6 +511,7 @@ async def main():
                 "Reranked": reranked_adapter,
                 "Rewritten": rewritten_search,
                 "MultiQuery": multi_query_adapter,
+                "Decomposed": decomposition_adapter,
             },
             k=5,
         )

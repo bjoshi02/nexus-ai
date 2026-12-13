@@ -86,3 +86,32 @@ def ndcg_at_k(
     )
 
     return dcg / idcg
+
+
+def subquestion_coverage_at_k(
+    retrieved_ids: list[str],
+    relevant_groups: list[list[str]],
+    k: int = 5,
+) -> float:
+
+    if k <= 0:
+        raise ValueError("k must be positive")
+
+    if not relevant_groups:
+        raise ValueError(
+            "Relevant groups cannot be empty"
+        )
+
+    if any(not group for group in relevant_groups):
+        raise ValueError(
+            "Each subquestion must have relevant chunks"
+        )
+
+    retrieved = set(retrieved_ids[:k])
+
+    covered = sum(
+        bool(retrieved.intersection(group))
+        for group in relevant_groups
+    )
+
+    return covered / len(relevant_groups)
