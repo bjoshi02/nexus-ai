@@ -38,6 +38,14 @@ class SearchResult(BaseModel):
     chunk: DocumentChunk
     score: float
 
+    @property
+    def chunk_id(self) -> str:
+        return self.chunk.id
+
+    @property
+    def content(self) -> str:
+        return self.chunk.content
+
 class DocumentMetadata(BaseModel):
 
     id: str = Field(

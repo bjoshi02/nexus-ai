@@ -5,6 +5,15 @@ from pathlib import Path
 
 from time import perf_counter
 
+from backend.app.rag.query_router import (
+    QueryRouter,
+    RetrievalStrategy,
+)
+
+from backend.app.rag.routing_retriever import (
+    RoutingRetriever,
+)
+
 from backend.app.rag.rag_pipeline import (
     dense_retriever,
     fts_retriever,
@@ -55,6 +64,20 @@ decomposition_retriever = DecompositionRetriever(
     query_decomposer=query_decomposer,
     candidate_k=5,
     max_concurrency=2,
+)
+
+query_router = QueryRouter()
+
+routing_retriever = RoutingRetriever(
+    router=query_router,
+    retrievers={
+        RetrievalStrategy.SPARSE: fts_retriever,
+        RetrievalStrategy.DENSE: dense_retriever,
+        RetrievalStrategy.HYBRID: hybrid_retriever,
+        RetrievalStrategy.RERANKED: reranking_retriever,
+        RetrievalStrategy.MULTI_QUERY: multi_query_reranking_retriever,
+    },
+    fallback_strategy=RetrievalStrategy.RERANKED,
 )
 
 # ----------------------------------------
@@ -246,6 +269,26 @@ async def multi_query_adapter(
     return chunk_ids
 
 # ----------------------------------------
+# Intelligent routing retrieval adapter
+# ----------------------------------------
+
+async def routed_adapter(
+    query: str,
+    k: int,
+) -> list[str]:
+
+    results = await routing_retriever.search(
+        query=query,
+        top_k=k,
+        threshold=settings.RAG_SIMILARITY_THRESHOLD,
+    )
+
+    return [
+        str(result.chunk_id)
+        for result in results
+    ]
+
+# ----------------------------------------
 # Benchmark runner
 # ----------------------------------------
 
@@ -289,6 +332,9 @@ async def run_benchmark(
             multi_query_latencies.clear()
             multi_query_records.clear()
 
+        if name == "Routed":
+            routing_retriever.reset_stats()
+
         print(f"Evaluating {name} retriever...")
 
         result = await evaluator.evaluate(
@@ -304,6 +350,90 @@ async def run_benchmark(
 # ----------------------------------------
 # Print benchmark report
 # ----------------------------------------
+
+
+def print_routing_report():
+
+    stats = routing_retriever.get_stats()
+
+    total = stats["total_queries"]
+
+    if not total:
+        return
+
+    width = 70
+
+    print("\n" + "=" * width)
+    print("NEXUSAI ROUTING STATISTICS")
+    print("=" * width)
+
+    print(f"\nTotal queries evaluated: {total}")
+
+    print("\nROUTE DISTRIBUTION")
+    print("-" * width)
+
+    print(
+        f"{'Strategy':<25}"
+        f"{'Count':>10}"
+        f"{'Percentage':>15}"
+    )
+
+    print("-" * width)
+
+    for strategy, count in sorted(
+        stats["route_counts"].items()
+    ):
+
+        percentage = count / total * 100
+
+        print(
+            f"{strategy:<25}"
+            f"{count:>10}"
+            f"{percentage:>14.2f}%"
+        )
+
+    print("\nRETRIEVER EXECUTIONS")
+    print("-" * width)
+
+    for strategy, count in sorted(
+        stats["execution_counts"].items()
+    ):
+        print(
+            f"{strategy:<25}"
+            f"{count:>10}"
+        )
+
+    total_executions = sum(
+        stats["execution_counts"].values()
+    )
+
+    print("-" * width)
+
+    print(
+        f"{'Total executions:':<25}"
+        f"{total_executions:>10}"
+    )
+
+    print(
+        f"{'Executions per query:':<25}"
+        f"{total_executions / total:>10.2f}"
+    )
+
+    print("\nFALLBACK STATISTICS")
+    print("-" * width)
+
+    print(
+        f"{'Fallback count:':<25}"
+        f"{stats['fallback_count']:>10}"
+    )
+
+    print(
+        f"{'Fallback rate:':<25}"
+        f"{stats['fallback_rate']:>10.2%}"
+    )
+
+    print("=" * width)
+
 
 def print_multi_query_report():
 
@@ -500,7 +630,6 @@ def save_multi_query_records():
 async def main():
 
     try:
-
         await database.connect()
 
         report = await run_benchmark(
@@ -512,12 +641,17 @@ async def main():
                 "Rewritten": rewritten_search,
                 "MultiQuery": multi_query_adapter,
                 "Decomposed": decomposition_adapter,
+                "Routed": routed_adapter,
             },
             k=5,
         )
 
         print_report(report)
+        
         print_rewrite_report()
+        print_multi_query_report()
+        print_routing_report()
+
         save_rewrite_records()
         save_multi_query_records()
 
