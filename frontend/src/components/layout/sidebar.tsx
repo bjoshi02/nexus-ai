@@ -64,7 +64,7 @@ export function Sidebar({
       label: "Evaluation",
       href: "/evaluation",
       icon: ChartNoAxesCombined,
-      enabled: false,
+      enabled: true,
     },
     {
       label: "Settings",

@@ -230,3 +230,46 @@ select {
     animation: none;
   }
 }
+
+/* Accessible keyboard focus */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Consistent disabled controls */
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Text selection */
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* Recharts integration */
+
+.recharts-wrapper {
+  font-family: inherit;
+}
+
+.recharts-legend-item-text {
+  color: var(--muted) !important;
+}
+
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.recharts-default-tooltip {
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
