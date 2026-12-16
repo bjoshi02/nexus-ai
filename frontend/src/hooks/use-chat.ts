@@ -68,14 +68,48 @@ export function useChat() {
         saved = [];
         }
 
-        const initialConversations =
+        const params = new URLSearchParams(
+        window.location.search,
+        );
+
+        const fileId = params.get("file_id");
+        const source = params.get("source");
+        const createNew = params.get("new") === "1";
+
+        let initialConversations =
         saved.length > 0
             ? saved
             : [createConversation()];
 
+        if (fileId || createNew) {
+        const conversation = createConversation();
+
+        initialConversations = [
+            conversation,
+            ...saved,
+        ];
+        }
+
+        if (fileId) {
+        setMode("rag");
+
+        setSettings({
+            file_id: fileId,
+            source: source || undefined,
+        });
+        }
+
         setConversations(initialConversations);
         setActiveId(initialConversations[0].id);
         setReady(true);
+
+        if (fileId || createNew) {
+        window.history.replaceState(
+            window.history.state,
+            "",
+            window.location.pathname,
+        );
+        }
     }, 0);
 
     return () => window.clearTimeout(timeoutId);
@@ -104,20 +138,27 @@ export function useChat() {
     const conversation = createConversation();
 
     setConversations((previous) => [
-      conversation,
-      ...previous,
+        conversation,
+        ...previous,
     ]);
 
     setActiveId(conversation.id);
+    setSettings({});
   }
 
   function selectConversation(id: string) {
     if (controller.current) return;
+
     setActiveId(id);
-  }
+    setSettings({});
+ }
 
   function deleteConversation(id: string) {
     if (controller.current) return;
+
+    if (activeId === id) {
+        setSettings({});
+    }
 
     const remaining = conversations.filter(
       (conversation) => conversation.id !== id,

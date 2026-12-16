@@ -9,6 +9,8 @@ import {
   Brain,
   SlidersHorizontal,
   ChevronDown,
+  FileText,
+  X,
 } from "lucide-react";
 
 import type {
@@ -66,6 +68,39 @@ export function ChatInput({
 
   return (
     <div className="mx-auto w-full max-w-3xl">
+        {mode === "rag" && settings.file_id && (
+        <div className="animate-enter mb-3 flex items-center gap-3 rounded-xl border border-accent/30 bg-accent-soft px-4 py-3">
+            <FileText
+            size={18}
+            className="shrink-0 text-accent-text"
+            />
+
+            <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-medium text-accent-text">
+                DOCUMENT-SCOPED RETRIEVAL
+            </p>
+
+            <p className="mt-1 truncate text-xs font-medium">
+                {settings.source || settings.file_id}
+            </p>
+            </div>
+
+            <button
+            disabled={loading}
+            aria-label="Remove document filter"
+            onClick={() =>
+                setSettings({
+                ...settings,
+                file_id: undefined,
+                source: undefined,
+                })
+            }
+            className="rounded-lg p-2 text-accent-text hover:bg-surface-hover"
+            >
+            <X size={16} />
+            </button>
+        </div>
+        )}
       {showSettings && mode === "rag" && (
         <div className="animate-enter mb-3 rounded-xl border border-border bg-surface p-4">
           <div className="mb-4 flex items-center justify-between">
@@ -154,15 +189,16 @@ export function ChatInput({
               <input
                 placeholder="All documents"
                 maxLength={255}
+                disabled={Boolean(settings.file_id)}
                 value={settings.source ?? ""}
                 onChange={(event) =>
-                  setSettings({
+                    setSettings({
                     ...settings,
                     source: event.target.value || undefined,
-                  })
+                    })
                 }
-                className="w-full rounded-lg border border-border bg-background p-2.5"
-              />
+                className="w-full rounded-lg border border-border bg-background p-2.5 disabled:opacity-50"
+                />
             </label>
 
             <label className="space-y-2 text-xs">
