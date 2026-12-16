@@ -1,6 +1,12 @@
-
 from openai import AsyncOpenAI
 from backend.app.core.config import settings
+import logging
+
+from typing import Any
+from openai import AsyncOpenAI
+from backend.app.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 
 class LLMService:
@@ -44,7 +50,8 @@ class LLMService:
         system_prompt: str | None = None,
         temperature: float | None = None,
         max_tokens: int | None = None,
-    ) -> str | None:
+        response_format: dict[str, Any] | None = None,
+    ) -> str:
 
         if system_prompt is None:
             system_prompt = (
@@ -53,9 +60,9 @@ class LLMService:
                 "something, acknowledge your uncertainty."
             )
 
-        response = await self.client.chat.completions.create(
-            model=self.model,
-            messages=[
+        request_params = {
+            "model": self.model,
+            "messages": [
                 {
                     "role": "system",
                     "content": system_prompt,
@@ -65,19 +72,56 @@ class LLMService:
                     "content": prompt,
                 },
             ],
-            temperature=(
+            "temperature": (
                 temperature
                 if temperature is not None
                 else settings.LLM_TEMPERATURE
             ),
-            max_tokens=(
+            "max_tokens": (
                 max_tokens
                 if max_tokens is not None
                 else settings.LLM_MAX_TOKENS
             ),
+        }
+
+        if response_format is not None:
+            request_params["response_format"] = (
+                response_format
+            )
+
+        response = await self.client.chat.completions.create(
+            **request_params
         )
 
-        return response.choices[0].message.content
+        if not response.choices:
+            raise RuntimeError(
+                "LLM returned no completion choices"
+            )
+
+        choice = response.choices[0]
+
+        logger.debug(
+            "LLM generation completed | "
+            "Provider: %s | Model: %s | Finish reason: %s",
+            self.provider,
+            self.model,
+            choice.finish_reason,
+        )
+
+        if choice.finish_reason == "length":
+            raise RuntimeError(
+                "LLM response truncated. "
+                "Increase max_tokens."
+            )
+
+        content = choice.message.content
+
+        if not content or not content.strip():
+            raise RuntimeError(
+                "LLM returned empty content"
+            )
+
+        return content.strip()
 
 
 llm_service = LLMService()

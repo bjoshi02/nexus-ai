@@ -6,6 +6,104 @@ from backend.app.services.query_transformer import (
     QueryTransformer,
 )
 
+import pytest
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "response",
+    [
+        '{"query": "Annual leave policy"}',
+        '```json\n{"query": "Annual leave policy"}\n```',
+        '```\n{"query": "Annual leave policy"}\n```',
+    ],
+)
+async def test_rewrite_json_formats(response):
+
+    llm = AsyncMock()
+
+    llm.generate_response.return_value = response
+
+    transformer = QueryTransformer(llm)
+
+    result = await transformer.rewrite(
+        "How many leaves?"
+    )
+
+    assert result == "Annual leave policy"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "response",
+    [
+        "",
+        "Invalid JSON",
+        '{"query":',
+        '{"query": ""}',
+        '{"query": 123}',
+        '{"invalid": "value"}',
+        '["Invalid structure"]',
+    ],
+)
+async def test_rewrite_invalid_response(response):
+
+    llm = AsyncMock()
+
+    llm.generate_response.return_value = response
+
+    transformer = QueryTransformer(llm)
+
+    original_query = "How many leaves?"
+
+    result = await transformer.rewrite(
+        original_query
+    )
+
+    assert result == original_query
+
+
+@pytest.mark.asyncio
+async def test_expand_markdown_json():
+
+    llm = AsyncMock()
+
+    llm.generate_response.return_value = (
+        '```json\n'
+        '["Annual leave policy", "Paid leave entitlement"]'
+        '\n```'
+    )
+
+    transformer = QueryTransformer(llm)
+
+    result = await transformer.expand(
+        "How many leaves?"
+    )
+
+    assert result == [
+        "How many leaves?",
+        "Annual leave policy",
+        "Paid leave entitlement",
+    ]
+
+
+@pytest.mark.asyncio
+async def test_expand_invalid_response():
+
+    llm = AsyncMock()
+
+    llm.generate_response.return_value = (
+        "Invalid JSON"
+    )
+
+    transformer = QueryTransformer(llm)
+
+    result = await transformer.expand(
+        "How many leaves?"
+    )
+
+    assert result == ["How many leaves?"]
+
 
 def test_query_rewriting():
 

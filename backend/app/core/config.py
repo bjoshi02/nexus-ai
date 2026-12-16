@@ -150,4 +150,14 @@ class Settings:
         )
     )
 
+    RAG_CITATION_VALIDATION_ENABLED: bool = True
+
+    RAG_REQUIRE_CITATIONS: bool = True
+
+    RAG_CITATION_RETRY_ENABLED: bool = True
+
+    RAG_QUERY_DECOMPOSITION_ENABLED: bool = True
+
+    RAG_DECOMPOSITION_PER_QUERY_K: int = 5
+
 settings = Settings()

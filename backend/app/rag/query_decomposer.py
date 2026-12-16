@@ -28,6 +28,15 @@ Rules:
 9. If the question requires dependent,
    sequential reasoning, return the original
    question without decomposition.
+10. For comparison questions, generate a separate
+    subquestion for each comparison target.
+11. Each subquestion must explicitly include
+    its corresponding year, date or entity.
+12. Do not include other comparison targets
+    in an individual subquestion.
+13. Preserve the exact attribute being compared.
+14. Do not replace explicitly requested years
+    with the current year.
 
 Example input:
 Compare annual leave entitlements in 2026
@@ -47,6 +56,27 @@ the key "subqueries".
 
 
 class QueryDecomposer:
+
+    DECOMPOSITION_RESPONSE_FORMAT = {
+        "type": "json_schema",
+        "json_schema": {
+            "name": "query_decomposition",
+            "strict": True,
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "subqueries": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                    }
+                },
+                "required": ["subqueries"],
+                "additionalProperties": False,
+            },
+        },
+    }
 
     def __init__(
         self,
@@ -142,6 +172,9 @@ class QueryDecomposer:
                 system_prompt=DECOMPOSITION_PROMPT,
                 temperature=0.0,
                 max_tokens=512,
+                response_format=(
+                    self.DECOMPOSITION_RESPONSE_FORMAT
+                ),
             )
 
             return self._parse_response(

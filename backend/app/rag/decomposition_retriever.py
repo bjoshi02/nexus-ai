@@ -1,7 +1,8 @@
-import asyncio
+import logging
+import re
 
-from collections import deque
-from typing import Sequence
+from collections.abc import Sequence
+from typing import TypeVar
 
 from backend.app.rag.query_decomposer import (
     QueryDecomposer,
@@ -11,81 +12,117 @@ from backend.app.rag.reranking_retriever import (
     RerankingRetriever,
 )
 
-from backend.app.rag.reranker import (
-    RerankedResult,
+from backend.app.rag.hybrid_retriever import (
+    RetrievalResult,
+)
+
+
+logger = logging.getLogger(__name__)
+
+ResultT = TypeVar(
+    "ResultT",
+    bound=RetrievalResult,
 )
 
 
 class DecompositionRetriever:
 
+    YEAR_PATTERN = re.compile(
+        r"(?<!\d)(?:19|20)\d{2}(?!\d)"
+    )
+
     def __init__(
         self,
         retriever: RerankingRetriever,
         query_decomposer: QueryDecomposer,
-        candidate_k: int = 5,
-        max_concurrency: int = 2,
+        per_query_k: int = 3,
     ):
-        if candidate_k <= 0:
-            raise ValueError(
-                "candidate_k must be positive"
-            )
 
-        if max_concurrency <= 0:
+        if per_query_k <= 0:
             raise ValueError(
-                "max_concurrency must be positive"
+                "per_query_k must be positive"
             )
 
         self.retriever = retriever
         self.query_decomposer = query_decomposer
-        self.candidate_k = candidate_k
-
-        self.semaphore = asyncio.Semaphore(
-            max_concurrency
-        )
+        self.per_query_k = per_query_k
 
     @staticmethod
     def _merge_results(
-        result_lists: Sequence[
-            Sequence[RerankedResult]
-        ],
+        result_lists: Sequence[Sequence[ResultT]],
         top_k: int,
-    ) -> list[RerankedResult]:
+    ) -> list[ResultT]:
 
-        queues = [
-            deque(results)
-            for results in result_lists
-        ]
+        if top_k <= 0:
+            raise ValueError(
+                "top_k must be positive"
+            )
 
-        merged_results = []
-        seen = set()
+        merged: list[ResultT] = []
+        seen: set[str] = set()
 
-        while len(merged_results) < top_k:
+        max_length = max(
+            (len(results) for results in result_lists),
+            default=0,
+        )
 
-            added = False
+        for rank in range(max_length):
 
-            for queue in queues:
+            for results in result_lists:
 
-                while queue:
+                if rank >= len(results):
+                    continue
 
-                    result = queue.popleft()
-                    chunk_id = str(result.chunk_id)
+                result = results[rank]
 
-                    if chunk_id in seen:
-                        continue
+                chunk_id = str(result.chunk.id)
 
-                    seen.add(chunk_id)
-                    merged_results.append(result)
+                if chunk_id in seen:
+                    continue
 
-                    added = True
-                    break
+                seen.add(chunk_id)
+                merged.append(result)
 
-                if len(merged_results) >= top_k:
-                    break
+                if len(merged) >= top_k:
+                    return merged
 
-            if not added:
-                break
+        return merged
 
-        return merged_results
+    @classmethod
+    def _prioritize_year_matches(
+        cls,
+        query: str,
+        results: list[ResultT],
+    ) -> list[ResultT]:
+
+        years = set(
+            cls.YEAR_PATTERN.findall(query)
+        )
+
+        # Only apply this heuristic when the
+        # subquery targets exactly one year.
+        if len(years) != 1:
+            return results
+
+        year = next(iter(years))
+
+        matching = []
+        remaining = []
+
+        for result in results:
+
+            source_years = set(
+                cls.YEAR_PATTERN.findall(
+                    result.chunk.source or ""
+                )
+            )
+
+            if source_years == {year}:
+                matching.append(result)
+            else:
+                remaining.append(result)
+
+        return matching + remaining
 
     async def search(
         self,
@@ -95,7 +132,7 @@ class DecompositionRetriever:
         file_id: str | None = None,
         page_number: int | None = None,
         threshold: float = -1.0,
-    ) -> list[RerankedResult]:
+    ) -> list:
 
         if top_k <= 0:
             raise ValueError(
@@ -107,21 +144,42 @@ class DecompositionRetriever:
                 "threshold must be between -1 and 1"
             )
 
-        if not query.strip():
+        query = query.strip()
+
+        if not query:
             return []
 
-        subqueries = await self.query_decomposer.decompose(
-            query
+        subqueries = (
+            await self.query_decomposer.decompose(
+                query
+            )
         )
 
-        if not subqueries:
-            return []
+        original_years = set(
+            self.YEAR_PATTERN.findall(query)
+        )
 
-        # Avoid additional retrieval overhead
-        # when decomposition is unnecessary.
-        if len(subqueries) == 1:
+        decomposed_years = set(
+            self.YEAR_PATTERN.findall(
+                " ".join(subqueries)
+            )
+        )
+
+        # Prevent decomposition from silently
+        # dropping or introducing policy years.
+        valid_years = (
+            original_years == decomposed_years
+        )
+
+        if len(subqueries) <= 1 or not valid_years:
+
+            logger.info(
+                "Decomposition unavailable. "
+                "Using original query."
+            )
+
             return await self.retriever.search(
-                query=subqueries[0],
+                query=query,
                 top_k=top_k,
                 source=source,
                 file_id=file_id,
@@ -129,34 +187,75 @@ class DecompositionRetriever:
                 threshold=threshold,
             )
 
-        candidate_k = max(
-            self.candidate_k,
-            top_k,
+        logger.info(
+            "Decomposed query into %d subqueries",
+            len(subqueries),
         )
 
-        async def retrieve_subquery(
-            subquery: str,
-        ) -> list[RerankedResult]:
+        result_lists = []
 
-            async with self.semaphore:
+        for index, subquery in enumerate(
+            subqueries,
+            start=1,
+        ):
 
-                return await self.retriever.search(
+            logger.info(
+                "Subquery %d: %s",
+                index,
+                subquery,
+            )
+
+            results = await self.retriever.search(
+                query=subquery,
+                top_k=max(
+                    self.per_query_k,
+                    top_k,
+                ),
+                source=source,
+                file_id=file_id,
+                page_number=page_number,
+                threshold=threshold,
+            )
+
+            results = (
+                self._prioritize_year_matches(
                     query=subquery,
-                    top_k=candidate_k,
-                    source=source,
-                    file_id=file_id,
-                    page_number=page_number,
-                    threshold=threshold,
+                    results=list(results),
                 )
+            )
 
-        result_lists = await asyncio.gather(
-            *[
-                retrieve_subquery(subquery)
-                for subquery in subqueries
-            ]
-        )
+            logger.info(
+                "Subquery %d retrieved %d chunks",
+                index,
+                len(results),
+            )
 
-        return self._merge_results(
+            result_lists.append(results)
+
+        merged = self._merge_results(
             result_lists=result_lists,
             top_k=top_k,
         )
+
+        if not merged:
+
+            logger.info(
+                "Decomposition returned no results. "
+                "Using original query."
+            )
+
+            return await self.retriever.search(
+                query=query,
+                top_k=top_k,
+                source=source,
+                file_id=file_id,
+                page_number=page_number,
+                threshold=threshold,
+            )
+
+        logger.info(
+            "Decomposition merged %d unique chunks",
+            len(merged),
+        )
+
+        return merged
