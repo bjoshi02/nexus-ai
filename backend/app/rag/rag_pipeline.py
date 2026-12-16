@@ -90,6 +90,10 @@ from backend.app.repositories.base import (
     DocumentVectorStore
 )
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 class RAGPipeline:
 
@@ -268,16 +272,47 @@ class RAGPipeline:
         if await self.vector_store.count() == 0:
             return self._empty_response(question)
 
-        # Step 1: Perform multi-query retrieval
-        # and cross-encoder reranking.
+        # Step 1: Rewrite the query for better retrieval.
+
+        retrieval_query = question
+
+        if settings.RAG_QUERY_REWRITE_ENABLED:
+
+            rewritten_query = (
+                await self.query_transformer.rewrite(
+                    question
+                )
+            )
+
+            logger.debug(
+                "Original query: %s",
+                question,
+            )
+
+            logger.debug(
+                "Retrieval query: %s",
+                retrieval_query,
+            )
+
+            if rewritten_query and rewritten_query.strip():
+                retrieval_query = rewritten_query.strip()
+
+        # Step 2: Perform hybrid retrieval and
+        # cross-encoder reranking.
 
         results = await self.retriever.search(
-            query=question,
+            query=retrieval_query,
             top_k=top_k,
             threshold=threshold,
             source=source,
             file_id=file_id,
             page_number=page_number,
+        )
+
+        logger.info(
+            "Retriever: %s | Retrieved chunks: %d",
+            type(self.retriever).__name__,
+            len(results),
         )
 
         if not results:
@@ -290,9 +325,17 @@ class RAGPipeline:
             and self.context_optimizer is not None
         ):
 
+            original_count = len(results)
+
             results = self.context_optimizer.optimize(
                 results=results,
                 query=question,
+            )
+
+            logger.info(
+                "Context optimization: %d -> %d chunks",
+                original_count,
+                len(results),
             )
 
         if not results:
@@ -473,7 +516,7 @@ context_optimizer = ContextOptimizer(
 
 rag_pipeline = RAGPipeline(
     vector_store=vector_store,
-    retriever=multi_query_reranking_retriever,
+    retriever=reranking_retriever,
     query_transformer=query_transformer,
     context_optimizer=context_optimizer,
 )
