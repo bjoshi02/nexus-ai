@@ -4,19 +4,25 @@ from backend.app.agents.agent import (
     Agent,
     DEFAULT_AGENT_SYSTEM_PROMPT,
 )
+
 from backend.app.agents.execution_guard import (
     DocumentCalculationGuard,
 )
+
 from backend.app.agents.state import AgentConfig
 from backend.app.agents.tool_registry import ToolRegistry
+
 from backend.app.agents.tools.calculator import (
     CalculatorTool,
 )
+
 from backend.app.agents.tools.rag_tool import RAGTool
+
 from backend.app.services.llm_service import (
     LLMService,
     llm_service,
 )
+
 
 if TYPE_CHECKING:
     from backend.app.rag.rag_pipeline import RAGPipeline
@@ -178,6 +184,7 @@ def create_agent(
             max_iterations=12,
             max_tool_calls=15,
             max_correction_retries=5,
+            max_consecutive_correction_retries=2,
             temperature=0.0,
         ),
         system_prompt=AGENTIC_RAG_SYSTEM_PROMPT,

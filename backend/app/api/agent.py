@@ -1,10 +1,15 @@
 import logging
-import re
 
 from fastapi import APIRouter, HTTPException
 
 from backend.app.agents.agent_factory import create_agent
+
+from backend.app.agents.final_answer_validator import (
+    FinalAnswerValidator,
+)
+
 from backend.app.agents.state import AgentResult
+
 from backend.app.models.agent import (
     AgentMemoryMetrics,
     AgentQueryRequest,
@@ -12,13 +17,16 @@ from backend.app.models.agent import (
     AgentSourceReference,
     AgentToolTrace,
 )
+
 from backend.app.models.conversation import (
     ConversationConflictError,
     ConversationNotFoundError,
 )
+
 from backend.app.services.conversation_service import (
     conversation_service,
 )
+
 from backend.app.services.llm_service import llm_service
 
 
@@ -31,12 +39,12 @@ router = APIRouter(
 )
 
 
-CITATION_PATTERN = re.compile(
-    r"\[([a-zA-Z0-9]+:\d+)\]"
+CITATION_PATTERN = (
+    FinalAnswerValidator.CITATION_PATTERN
 )
 
-LEGACY_CITATION_PATTERN = re.compile(
-    r"\[\d+\]"
+LEGACY_CITATION_PATTERN = (
+    FinalAnswerValidator.LEGACY_CITATION_PATTERN
 )
 
 
@@ -83,31 +91,15 @@ def validate_agent_citations(
     sources: list[AgentSourceReference],
 ) -> bool | None:
 
-    if not answer:
-        return None
-
-    cited_ids = set(
-        CITATION_PATTERN.findall(answer)
+    validation = FinalAnswerValidator.validate_citations(
+        answer=answer,
+        available_ids={
+            source.citation_id
+            for source in sources
+        },
     )
 
-    available_ids = {
-        source.citation_id
-        for source in sources
-    }
-
-    if LEGACY_CITATION_PATTERN.search(answer):
-        return False
-
-    if not cited_ids.issubset(available_ids):
-        return False
-
-    if sources and not cited_ids:
-        return False
-
-    if not sources and not cited_ids:
-        return None
-
-    return True
+    return validation.citation_valid
 
 
 def build_agent_response(
@@ -142,6 +134,7 @@ def build_agent_response(
         iterations=result.iterations,
         total_tool_calls=result.total_tool_calls,
         correction_retries=result.correction_retries,
+        reliability=result.reliability,
         duration_ms=result.duration_ms,
         llm_duration_ms=result.llm_duration_ms,
         tool_duration_ms=result.tool_duration_ms,

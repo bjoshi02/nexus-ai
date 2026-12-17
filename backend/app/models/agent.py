@@ -2,11 +2,13 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from backend.app.agents.state import AgentStatus
+from backend.app.agents.state import (
+    AgentReliabilityMetrics,
+    AgentStatus,
+)
 
 
 class AgentQueryRequest(BaseModel):
-
     model_config = ConfigDict(
         str_strip_whitespace=True,
         extra="forbid",
@@ -21,7 +23,6 @@ class AgentQueryRequest(BaseModel):
 
 
 class AgentSourceReference(BaseModel):
-
     citation_id: str
 
     file_id: str | None = None
@@ -36,7 +37,6 @@ class AgentSourceReference(BaseModel):
 
 
 class AgentToolTrace(BaseModel):
-
     iteration: int
 
     tool_name: str
@@ -47,27 +47,22 @@ class AgentToolTrace(BaseModel):
 
 
 class AgentMemoryMetrics(BaseModel):
-
     history_tokens: int = Field(
-        default=0,
-        ge=0,
+        default=0, ge=0
     )
 
     retained_turns: int = Field(
-        default=0,
-        ge=0,
+        default=0, ge=0
     )
 
     excluded_turns: int = Field(
-        default=0,
-        ge=0,
+        default=0, ge=0
     )
 
     persisted: bool = False
 
 
 class AgentQueryResponse(BaseModel):
-
     question: str
 
     answer: str | None = None
@@ -87,6 +82,10 @@ class AgentQueryResponse(BaseModel):
     total_tool_calls: int
 
     correction_retries: int
+
+    reliability: AgentReliabilityMetrics = Field(
+        default_factory=AgentReliabilityMetrics
+    )
 
     duration_ms: float
 

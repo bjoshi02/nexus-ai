@@ -10,7 +10,6 @@ from backend.app.agents.models import (
 
 
 class AgentStatus(str, Enum):
-
     RUNNING = "running"
     COMPLETED = "completed"
     MAX_ITERATIONS = "max_iterations"
@@ -20,34 +19,48 @@ class AgentStatus(str, Enum):
 
 
 class AgentConfig(BaseModel):
-
     max_iterations: int = Field(
-        default=8,
-        ge=1,
-        le=50,
+        default=8, ge=1, le=50
     )
 
     max_tool_calls: int = Field(
-        default=15,
-        ge=1,
-        le=100,
+        default=15, ge=1, le=100
     )
 
     max_correction_retries: int = Field(
-        default=2,
-        ge=0,
-        le=10,
+        default=2, ge=0, le=10
+    )
+
+    max_consecutive_correction_retries: int = Field(
+        default=2, ge=0, le=10
     )
 
     temperature: float = Field(
-        default=0.0,
-        ge=0.0,
-        le=2.0,
+        default=0.0, ge=0.0, le=2.0
     )
 
 
-class ToolExecutionTrace(BaseModel):
+class AgentReliabilityMetrics(BaseModel):
+    simulated_tool_call_failures: int = 0
 
+    invalid_final_answer_failures: int = 0
+
+    tool_call_correction_retries: int = 0
+
+    final_answer_correction_retries: int = 0
+
+    peak_consecutive_retries: int = 0
+
+    final_answer_attempts: int = 0
+
+    first_pass_citation_valid: bool | None = None
+
+    final_citation_valid: bool | None = None
+
+    retry_exhaustion_reason: str | None = None
+
+
+class ToolExecutionTrace(BaseModel):
     iteration: int
 
     tool_call: ToolCall
@@ -58,7 +71,6 @@ class ToolExecutionTrace(BaseModel):
 
 
 class AgentState(BaseModel):
-
     question: str
 
     conversation_history: list[dict[str, str]] = Field(
@@ -77,6 +89,10 @@ class AgentState(BaseModel):
 
     correction_retries: int = 0
 
+    reliability: AgentReliabilityMetrics = Field(
+        default_factory=AgentReliabilityMetrics
+    )
+
     traces: list[ToolExecutionTrace] = Field(
         default_factory=list
     )
@@ -89,7 +105,6 @@ class AgentState(BaseModel):
 
 
 class AgentResult(BaseModel):
-
     question: str
 
     answer: str | None = None
@@ -101,6 +116,10 @@ class AgentResult(BaseModel):
     total_tool_calls: int
 
     correction_retries: int = 0
+
+    reliability: AgentReliabilityMetrics = Field(
+        default_factory=AgentReliabilityMetrics
+    )
 
     traces: list[ToolExecutionTrace] = Field(
         default_factory=list
@@ -116,5 +135,4 @@ class AgentResult(BaseModel):
 
     @property
     def success(self) -> bool:
-
         return self.status == AgentStatus.COMPLETED
