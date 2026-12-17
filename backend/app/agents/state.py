@@ -1,0 +1,113 @@
+from enum import Enum
+from typing import Any
+
+from pydantic import BaseModel, Field
+
+from backend.app.agents.models import (
+    ToolCall,
+    ToolResult,
+)
+
+
+class AgentStatus(str, Enum):
+
+    RUNNING = "running"
+    COMPLETED = "completed"
+    MAX_ITERATIONS = "max_iterations"
+    MAX_TOOL_CALLS = "max_tool_calls"
+    INVALID_RESPONSE = "invalid_response"
+    FAILED = "failed"
+
+
+class AgentConfig(BaseModel):
+
+    max_iterations: int = Field(
+        default=8,
+        ge=1,
+        le=50,
+    )
+
+    max_tool_calls: int = Field(
+        default=15,
+        ge=1,
+        le=100,
+    )
+
+    max_correction_retries: int = Field(
+        default=2,
+        ge=0,
+        le=10,
+    )
+
+    temperature: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=2.0,
+    )
+
+
+class ToolExecutionTrace(BaseModel):
+
+    iteration: int
+    tool_call: ToolCall
+    tool_result: ToolResult
+    duration_ms: float
+
+
+class AgentState(BaseModel):
+
+    question: str
+
+    messages: list[dict[str, Any]] = Field(
+        default_factory=list
+    )
+
+    status: AgentStatus = AgentStatus.RUNNING
+
+    iterations: int = 0
+
+    total_tool_calls: int = 0
+
+    correction_retries: int = 0
+
+    traces: list[ToolExecutionTrace] = Field(
+        default_factory=list
+    )
+
+    final_answer: str | None = None
+
+    error: str | None = None
+
+    llm_duration_ms: float = 0.0
+
+
+class AgentResult(BaseModel):
+
+    question: str
+
+    answer: str | None = None
+
+    status: AgentStatus
+
+    iterations: int
+
+    total_tool_calls: int
+
+    correction_retries: int = 0
+
+    traces: list[ToolExecutionTrace] = Field(
+        default_factory=list
+    )
+
+    duration_ms: float
+
+    llm_duration_ms: float
+
+    tool_duration_ms: float
+
+    error: str | None = None
+
+    @property
+    def success(self) -> bool:
+
+        return self.status == AgentStatus.COMPLETED

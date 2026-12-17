@@ -1,7 +1,12 @@
 import math
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, FiniteFloat
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    FiniteFloat,
+)
 
 from backend.app.agents.tools.base import BaseTool
 
@@ -17,10 +22,31 @@ class CalculatorArguments(BaseModel):
         "divide",
         "power",
         "percentage_change",
-    ]
+        "percentage_of",
+    ] = Field(
+        description=(
+            "Mathematical operation. "
+            "Use percentage_of for X percent of a value. "
+            "Use percentage_change only for change "
+            "from an original value to a new value."
+        )
+    )
 
-    a: FiniteFloat
-    b: FiniteFloat
+    a: FiniteFloat = Field(
+        description=(
+            "First operand. For percentage_of, "
+            "this is the base value. For "
+            "percentage_change, this is the original value."
+        )
+    )
+
+    b: FiniteFloat = Field(
+        description=(
+            "Second operand. For percentage_of, "
+            "this is the percentage, such as 15 for 15%. "
+            "For percentage_change, this is the new value."
+        )
+    )
 
 
 class CalculatorTool(BaseTool):
@@ -29,10 +55,20 @@ class CalculatorTool(BaseTool):
 
     description = (
         "Perform accurate mathematical calculations. "
-        "Supports addition, subtraction, multiplication, "
-        "division, exponentiation and percentage change. "
-        "For percentage_change, a is the original value "
-        "and b is the new value."
+        "Supports add, subtract, multiply, divide, "
+        "power, percentage_change and percentage_of. "
+        "Each call performs exactly one operation. "
+        "For dependent calculations, execute one "
+        "operation and wait for its result before "
+        "calling the next operation. "
+        "For percentage_of, a is the base value "
+        "and b is the percentage. "
+        "Example: 15 percent of 160 uses "
+        "percentage_of with a=160 and b=15. "
+        "For percentage_change, a is the original "
+        "value and b is the new value. "
+        "Example: increase from 24 to 30 uses "
+        "percentage_change with a=24 and b=30."
     )
 
     args_schema = CalculatorArguments
@@ -79,6 +115,10 @@ class CalculatorTool(BaseTool):
                 )
 
             result = ((b - a) / a) * 100
+
+        elif operation == "percentage_of":
+
+            result = a * (b / 100)
 
         else:
             raise ValueError(
