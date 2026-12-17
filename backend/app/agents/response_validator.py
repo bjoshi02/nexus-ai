@@ -14,6 +14,13 @@ class AgentResponseValidator:
         re.IGNORECASE,
     )
 
+    PSEUDO_TOOLS = frozenset({
+        "text_response",
+        "final_response",
+        "final_answer",
+        "respond_to_user",
+    })
+
     @classmethod
     def contains_simulated_tool_call(
         cls,
@@ -21,13 +28,17 @@ class AgentResponseValidator:
         registered_tools: Collection[str],
     ) -> bool:
 
-        if not content or not registered_tools:
+        if not content:
             return False
 
         registered_names = {
             name.lower()
             for name in registered_tools
         }
+
+        recognized_names = (
+            registered_names | cls.PSEUDO_TOOLS
+        )
 
         mentioned_tools = {
             match.lower()
@@ -36,15 +47,12 @@ class AgentResponseValidator:
             )
         }
 
-        has_registered_tool = bool(
-            mentioned_tools & registered_names
+        has_tool_name = bool(
+            mentioned_tools & recognized_names
         )
 
         has_arguments = bool(
             cls.ARGUMENT_PATTERN.search(content)
         )
 
-        return (
-            has_registered_tool
-            and has_arguments
-        )
+        return has_tool_name and has_arguments

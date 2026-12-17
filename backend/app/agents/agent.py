@@ -1,6 +1,10 @@
 import logging
 from time import perf_counter
 
+from backend.app.agents.execution_guard import (
+    ExecutionGuard,
+)
+from backend.app.agents.models import ToolResult
 from backend.app.agents.response_validator import (
     AgentResponseValidator,
 )
@@ -20,6 +24,7 @@ from backend.app.agents.tool_registry import (
 from backend.app.services.llm_service import (
     LLMService,
 )
+
 
 logger = logging.getLogger(__name__)
 
@@ -89,6 +94,7 @@ Do not use placeholders for tool arguments.
 
 For dependent operations, invoke one operation
 and wait for its result before proceeding.
+
 If no tool is actually needed, provide the
 completed answer directly.
 """.strip()
@@ -103,12 +109,11 @@ class Agent:
         config: AgentConfig | None = None,
         system_prompt: str | None = None,
         tool_timeout: float = 30.0,
+        execution_guard: ExecutionGuard | None = None,
     ):
 
         self.llm_service = llm_service
-
         self.registry = registry
-
         self.config = config or AgentConfig()
 
         self.system_prompt = (
@@ -116,6 +121,8 @@ class Agent:
             if system_prompt is not None
             else DEFAULT_AGENT_SYSTEM_PROMPT
         )
+
+        self.execution_guard = execution_guard
 
         self.executor = ToolExecutor(
             registry=registry,
@@ -150,22 +157,17 @@ class Agent:
             ],
         )
 
-        logger.info(
-            "Agent execution started"
-        )
+        logger.info("Agent execution started")
 
         try:
-
             await self._execution_loop(state)
 
         except Exception:
-
             logger.exception(
                 "Agent execution failed"
             )
 
             state.status = AgentStatus.FAILED
-
             state.error = (
                 "Agent execution failed unexpectedly"
             )
@@ -229,7 +231,6 @@ class Agent:
             llm_start = perf_counter()
 
             try:
-
                 response = (
                     await self.llm_service.generate_with_tools(
                         messages=state.messages,
@@ -239,12 +240,10 @@ class Agent:
                 )
 
             finally:
-
                 state.llm_duration_ms += (
                     perf_counter() - llm_start
                 ) * 1000
 
-            # Case 1: No native tool calls.
             if not response.has_tool_calls:
 
                 if not response.content:
@@ -287,7 +286,6 @@ class Agent:
                         not correction_available
                         or not iteration_available
                     ):
-
                         state.status = (
                             AgentStatus.INVALID_RESPONSE
                         )
@@ -312,12 +310,10 @@ class Agent:
                     continue
 
                 state.final_answer = response.content
-
                 state.status = AgentStatus.COMPLETED
 
                 return
 
-            # Case 2: Native tool calls.
             requested_calls = len(
                 response.tool_calls
             )
@@ -347,9 +343,40 @@ class Agent:
 
                 tool_start = perf_counter()
 
-                result = await self.executor.execute(
-                    tool_call
-                )
+                rejection = None
+
+                if self.execution_guard is not None:
+
+                    rejection = (
+                        self.execution_guard.validate(
+                            tool_call=tool_call,
+                            state=state,
+                        )
+                    )
+
+                if rejection is not None:
+
+                    logger.warning(
+                        "Tool call rejected by guard | "
+                        "Iteration: %d | Tool: %s | "
+                        "Reason: %s",
+                        state.iterations,
+                        tool_call.name,
+                        rejection,
+                    )
+
+                    result = ToolResult(
+                        tool_call_id=tool_call.id,
+                        tool_name=tool_call.name,
+                        success=False,
+                        error=rejection,
+                    )
+
+                else:
+
+                    result = await self.executor.execute(
+                        tool_call
+                    )
 
                 duration_ms = (
                     perf_counter() - tool_start
