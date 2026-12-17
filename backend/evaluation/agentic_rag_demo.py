@@ -85,7 +85,11 @@ ABSTENTION_PATTERN = re.compile(
     r"no information|not provided|not available|"
     r"does not contain|not mentioned|"
     r"could not find|not specified|unknown|"
-    r"no relevant information",
+    r"no relevant information|"
+    r"unable to find|couldn't find|"
+    r"cannot find|can't find|"
+    r"did not find|could not locate|"
+    r"unable to locate|do not have an answer",
     re.IGNORECASE,
 )
 
