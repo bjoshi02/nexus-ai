@@ -1,10 +1,13 @@
-from openai import AsyncOpenAI
-from backend.app.core.config import settings
 import logging
-
 from typing import Any
+
 from openai import AsyncOpenAI
+
 from backend.app.core.config import settings
+from backend.app.agents.models import (
+    AgentLLMResponse,
+    ToolCall,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +24,7 @@ class LLMService:
                 base_url=settings.OLLAMA_BASE_URL,
                 api_key="ollama",
                 timeout=settings.LLM_TIMEOUT,
-                max_retries=0
+                max_retries=0,
             )
 
             self.model = settings.OLLAMA_MODEL
@@ -29,12 +32,14 @@ class LLMService:
         elif self.provider == "openai":
 
             if not settings.OPENAI_API_KEY:
-                raise ValueError("OpenAI API key is missing")
+                raise ValueError(
+                    "OpenAI API key is missing"
+                )
 
             self.client = AsyncOpenAI(
                 api_key=settings.OPENAI_API_KEY,
                 timeout=settings.LLM_TIMEOUT,
-                max_retries=0
+                max_retries=0,
             )
 
             self.model = settings.OPENAI_MODEL
@@ -89,8 +94,10 @@ class LLMService:
                 response_format
             )
 
-        response = await self.client.chat.completions.create(
-            **request_params
+        response = (
+            await self.client.chat.completions.create(
+                **request_params
+            )
         )
 
         if not response.choices:
@@ -122,6 +129,96 @@ class LLMService:
             )
 
         return content.strip()
+
+    async def generate_with_tools(
+        self,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]],
+        temperature: float = 0.0,
+        max_tokens: int | None = None,
+    ) -> AgentLLMResponse:
+
+        request_params = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": (
+                max_tokens
+                if max_tokens is not None
+                else settings.LLM_MAX_TOKENS
+            ),
+        }
+
+        if tools:
+            request_params["tools"] = tools
+
+        response = (
+            await self.client.chat.completions.create(
+                **request_params
+            )
+        )
+
+        if not response.choices:
+            raise RuntimeError(
+                "LLM returned no completion choices"
+            )
+
+        choice = response.choices[0]
+        message = choice.message
+
+        if choice.finish_reason == "length":
+            raise RuntimeError(
+                "Agent LLM response truncated"
+            )
+
+        if choice.finish_reason == "content_filter":
+            raise RuntimeError(
+                "Agent LLM response was filtered"
+            )
+
+        tool_calls = []
+
+        for call in message.tool_calls or []:
+
+            if call.type != "function":
+                raise RuntimeError(
+                    f"Unsupported tool call type: {call.type}"
+                )
+
+            tool_calls.append(
+                ToolCall(
+                    id=call.id,
+                    name=call.function.name,
+                    arguments=call.function.arguments,
+                )
+            )
+
+        content = (
+            message.content.strip()
+            if message.content
+            else None
+        )
+
+        if not content and not tool_calls:
+            raise RuntimeError(
+                "LLM returned neither content nor tool calls"
+            )
+
+        logger.debug(
+            "Agent LLM generation completed | "
+            "Provider: %s | Model: %s | "
+            "Tool calls: %d | Finish reason: %s",
+            self.provider,
+            self.model,
+            len(tool_calls),
+            choice.finish_reason,
+        )
+
+        return AgentLLMResponse(
+            content=content,
+            tool_calls=tool_calls,
+            finish_reason=choice.finish_reason,
+        )
 
 
 llm_service = LLMService()
