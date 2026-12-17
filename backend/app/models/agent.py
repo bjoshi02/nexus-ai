@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from backend.app.agents.state import AgentStatus
@@ -14,6 +16,8 @@ class AgentQueryRequest(BaseModel):
         min_length=1,
         max_length=5000,
     )
+
+    session_id: UUID | None = None
 
 
 class AgentSourceReference(BaseModel):
@@ -40,6 +44,26 @@ class AgentToolTrace(BaseModel):
     success: bool
 
     duration_ms: float
+
+
+class AgentMemoryMetrics(BaseModel):
+
+    history_tokens: int = Field(
+        default=0,
+        ge=0,
+    )
+
+    retained_turns: int = Field(
+        default=0,
+        ge=0,
+    )
+
+    excluded_turns: int = Field(
+        default=0,
+        ge=0,
+    )
+
+    persisted: bool = False
 
 
 class AgentQueryResponse(BaseModel):
@@ -77,3 +101,9 @@ class AgentQueryResponse(BaseModel):
     citation_valid: bool | None = None
 
     error: str | None = None
+
+    session_id: UUID | None = None
+
+    session_version: int | None = None
+
+    memory: AgentMemoryMetrics | None = None

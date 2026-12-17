@@ -4,16 +4,21 @@ import re
 from fastapi import APIRouter, HTTPException
 
 from backend.app.agents.agent_factory import create_agent
-
 from backend.app.agents.state import AgentResult
-
 from backend.app.models.agent import (
+    AgentMemoryMetrics,
     AgentQueryRequest,
     AgentQueryResponse,
     AgentSourceReference,
     AgentToolTrace,
 )
-
+from backend.app.models.conversation import (
+    ConversationConflictError,
+    ConversationNotFoundError,
+)
+from backend.app.services.conversation_service import (
+    conversation_service,
+)
 from backend.app.services.llm_service import llm_service
 
 
@@ -119,16 +124,13 @@ def build_agent_response(
     )
 
     traces = [
-
         AgentToolTrace(
             iteration=trace.iteration,
             tool_name=trace.tool_call.name,
             success=trace.tool_result.success,
             duration_ms=trace.duration_ms,
         )
-
         for trace in result.traces
-
     ]
 
     return AgentQueryResponse(
@@ -162,12 +164,14 @@ async def query_agent(
 
         agent = create_agent()
 
-        result = await agent.run(
-            request.question
+        execution = await conversation_service.execute(
+            agent=agent,
+            question=request.question,
+            session_id=request.session_id,
         )
 
         response = build_agent_response(
-            result=result,
+            result=execution.result,
             model=llm_service.model,
             provider=llm_service.provider,
         )
@@ -178,7 +182,57 @@ async def query_agent(
                 "Agent citation validation failed"
             )
 
+        updated_conversation = (
+            await conversation_service.persist(
+                execution=execution,
+                citation_valid=response.citation_valid,
+            )
+        )
+
+        response.session_id = (
+            execution.conversation.id
+        )
+
+        response.session_version = (
+            updated_conversation.version
+            if updated_conversation is not None
+            else execution.conversation.version
+        )
+
+        response.memory = AgentMemoryMetrics(
+            history_tokens=(
+                execution.memory_context.estimated_tokens
+            ),
+            retained_turns=(
+                execution.memory_context.retained_turns
+            ),
+            excluded_turns=(
+                execution.conversation.version
+                - execution.memory_context.retained_turns
+            ),
+            persisted=(
+                updated_conversation is not None
+            ),
+        )
+
         return response
+
+    except ConversationNotFoundError as exc:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Conversation not found",
+        ) from exc
+
+    except ConversationConflictError as exc:
+
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "Conversation changed during execution. "
+                "Retry the request."
+            ),
+        ) from exc
 
     except Exception:
 

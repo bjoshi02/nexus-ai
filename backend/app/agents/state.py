@@ -49,14 +49,21 @@ class AgentConfig(BaseModel):
 class ToolExecutionTrace(BaseModel):
 
     iteration: int
+
     tool_call: ToolCall
+
     tool_result: ToolResult
+
     duration_ms: float
 
 
 class AgentState(BaseModel):
 
     question: str
+
+    conversation_history: list[dict[str, str]] = Field(
+        default_factory=list
+    )
 
     messages: list[dict[str, Any]] = Field(
         default_factory=list

@@ -35,6 +35,53 @@ class DocumentCalculationGuard:
         re.IGNORECASE,
     )
 
+    CONTEXTUAL_REFERENCE_PATTERN = re.compile(
+        r"\b(?:it|that|them|those|these|their|"
+        r"previous|earlier|above|both|between|"
+        r"former|latter)\b",
+        re.IGNORECASE,
+    )
+
+    def _resolve_question(
+        self,
+        state: AgentState,
+    ) -> str:
+
+        question = state.question.lower()
+
+        if "annual leave" in question:
+            return question
+
+        if not self.CONTEXTUAL_REFERENCE_PATTERN.search(
+            question
+        ):
+            return question
+
+        for message in reversed(
+            state.conversation_history
+        ):
+
+            if message["role"] != "user":
+                continue
+
+            previous_question = (
+                message["content"].lower()
+            )
+
+            if "annual leave" in previous_question:
+
+                return (
+                    previous_question
+                    + "\n"
+                    + question
+                )
+
+            # Do not search arbitrarily far into
+            # unrelated conversation topics.
+            break
+
+        return question
+
     def validate(
         self,
         tool_call: ToolCall,
@@ -44,7 +91,7 @@ class DocumentCalculationGuard:
         if tool_call.name != "calculator":
             return None
 
-        question = state.question.lower()
+        question = self._resolve_question(state)
 
         years = sorted(set(
             self.YEAR_PATTERN.findall(question)
@@ -57,9 +104,11 @@ class DocumentCalculationGuard:
             return None
 
         try:
+
             arguments = json.loads(
                 tool_call.arguments
             )
+
         except json.JSONDecodeError:
             return None
 
@@ -80,6 +129,7 @@ class DocumentCalculationGuard:
         ]
 
         if missing_years:
+
             return (
                 "Calculation rejected: missing or "
                 "ambiguous annual leave evidence for "
@@ -100,9 +150,16 @@ class DocumentCalculationGuard:
         )
 
         try:
+
             a = float(arguments["a"])
             b = float(arguments["b"])
-        except (KeyError, TypeError, ValueError, OverflowError):
+
+        except (
+            KeyError,
+            TypeError,
+            ValueError,
+            OverflowError,
+        ):
             return None
 
         if not (
@@ -119,6 +176,7 @@ class DocumentCalculationGuard:
                 abs_tol=1e-9,
             )
         ):
+
             return (
                 "Calculation rejected: arguments "
                 "do not match retrieved policy "
@@ -140,8 +198,6 @@ class DocumentCalculationGuard:
 
         for trace in state.traces:
 
-            # The LLM must have received the result
-            # in a previous iteration.
             if trace.iteration >= state.iterations:
                 continue
 
@@ -188,7 +244,6 @@ class DocumentCalculationGuard:
                     )
                 )
 
-                # Reject ambiguous chunks.
                 if len(years) != 1:
                     continue
 
