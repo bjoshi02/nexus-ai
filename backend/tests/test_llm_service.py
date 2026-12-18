@@ -10,11 +10,12 @@ from backend.app.services.llm_service import (
 
 @pytest.fixture
 def service():
-
     service = LLMService.__new__(LLMService)
 
     service.provider = "ollama"
     service.model = "test-model"
+    service.max_tokens = 1024
+    service.timeout = 60.0
     service.client = AsyncMock()
 
     return service
