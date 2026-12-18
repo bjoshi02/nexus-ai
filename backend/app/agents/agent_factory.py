@@ -20,7 +20,7 @@ from backend.app.agents.tools.rag_tool import RAGTool
 
 from backend.app.services.llm_service import (
     LLMService,
-    llm_service,
+    agent_llm_service,
 )
 
 
@@ -165,7 +165,7 @@ def create_agent(
         pipeline = rag_pipeline
 
     if model_service is None:
-        model_service = llm_service
+        model_service = agent_llm_service
 
     registry = ToolRegistry()
 

@@ -1,3 +1,4 @@
+
 import logging
 from typing import Any
 
@@ -9,28 +10,45 @@ from backend.app.agents.models import (
     ToolCall,
 )
 
+
 logger = logging.getLogger(__name__)
 
 
 class LLMService:
 
-    def __init__(self):
-
+    def __init__(
+        self,
+        model: str | None = None,
+        max_tokens: int | None = None,
+        timeout: float | None = None,
+    ):
         self.provider = settings.LLM_PROVIDER
 
-        if self.provider == "ollama":
+        self.max_tokens = (
+            max_tokens
+            if max_tokens is not None
+            else settings.LLM_MAX_TOKENS
+        )
 
+        self.timeout = (
+            timeout
+            if timeout is not None
+            else settings.LLM_TIMEOUT
+        )
+
+        if self.provider == "ollama":
             self.client = AsyncOpenAI(
                 base_url=settings.OLLAMA_BASE_URL,
                 api_key="ollama",
-                timeout=settings.LLM_TIMEOUT,
+                timeout=self.timeout,
                 max_retries=0,
             )
 
-            self.model = settings.OLLAMA_MODEL
+            self.model = (
+                model or settings.OLLAMA_MODEL
+            )
 
         elif self.provider == "openai":
-
             if not settings.OPENAI_API_KEY:
                 raise ValueError(
                     "OpenAI API key is missing"
@@ -38,11 +56,13 @@ class LLMService:
 
             self.client = AsyncOpenAI(
                 api_key=settings.OPENAI_API_KEY,
-                timeout=settings.LLM_TIMEOUT,
+                timeout=self.timeout,
                 max_retries=0,
             )
 
-            self.model = settings.OPENAI_MODEL
+            self.model = (
+                model or settings.OPENAI_MODEL
+            )
 
         else:
             raise ValueError(
@@ -85,7 +105,7 @@ class LLMService:
             "max_tokens": (
                 max_tokens
                 if max_tokens is not None
-                else settings.LLM_MAX_TOKENS
+                else self.max_tokens
             ),
         }
 
@@ -145,7 +165,7 @@ class LLMService:
             "max_tokens": (
                 max_tokens
                 if max_tokens is not None
-                else settings.LLM_MAX_TOKENS
+                else self.max_tokens
             ),
         }
 
@@ -222,3 +242,14 @@ class LLMService:
 
 
 llm_service = LLMService()
+
+
+agent_llm_service = LLMService(
+    model=(
+        settings.AGENT_OLLAMA_MODEL
+        if settings.LLM_PROVIDER == "ollama"
+        else settings.AGENT_OPENAI_MODEL
+    ),
+    max_tokens=settings.AGENT_LLM_MAX_TOKENS,
+    timeout=settings.AGENT_LLM_TIMEOUT,
+)

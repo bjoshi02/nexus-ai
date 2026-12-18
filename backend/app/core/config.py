@@ -35,6 +35,24 @@ class Settings:
         os.getenv("LLM_TIMEOUT", "120")
     )
 
+    AGENT_OLLAMA_MODEL = os.getenv(
+        "AGENT_OLLAMA_MODEL",
+        OLLAMA_MODEL,
+    )
+
+    AGENT_OPENAI_MODEL = os.getenv(
+        "AGENT_OPENAI_MODEL",
+        OPENAI_MODEL,
+    )
+
+    AGENT_LLM_MAX_TOKENS = int(
+        os.getenv("AGENT_LLM_MAX_TOKENS", "4096")
+    )
+
+    AGENT_LLM_TIMEOUT = float(
+        os.getenv("AGENT_LLM_TIMEOUT", "180")
+    )
+
     EMBEDDING_MODEL = os.getenv(
         "EMBEDDING_MODEL", "nomic-embed-text"
     )
