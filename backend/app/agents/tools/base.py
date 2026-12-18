@@ -10,6 +10,8 @@ class BaseTool(ABC):
     description: ClassVar[str]
     args_schema: ClassVar[type[BaseModel]]
 
+    parallel_safe: ClassVar[bool] = False
+
     def get_schema(self) -> dict[str, Any]:
         return {
             "type": "function",

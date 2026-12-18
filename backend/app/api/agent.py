@@ -27,9 +27,6 @@ from backend.app.services.conversation_service import (
     conversation_service,
 )
 
-from backend.app.services.llm_service import llm_service
-
-
 logger = logging.getLogger(__name__)
 
 
@@ -165,8 +162,8 @@ async def query_agent(
 
         response = build_agent_response(
             result=execution.result,
-            model=llm_service.model,
-            provider=llm_service.provider,
+            model=agent.llm_service.model,
+            provider=agent.llm_service.provider,
         )
 
         if response.citation_valid is False:

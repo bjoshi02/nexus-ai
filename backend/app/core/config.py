@@ -53,6 +53,11 @@ class Settings:
         os.getenv("AGENT_LLM_TIMEOUT", "180")
     )
 
+    AGENT_ENGINE = os.getenv(
+        "AGENT_ENGINE",
+        "langgraph",
+    ).strip().lower()
+
     EMBEDDING_MODEL = os.getenv(
         "EMBEDDING_MODEL", "nomic-embed-text"
     )

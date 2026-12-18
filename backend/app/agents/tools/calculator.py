@@ -53,6 +53,8 @@ class CalculatorTool(BaseTool):
 
     name = "calculator"
 
+    parallel_safe = True
+
     description = (
         "Perform accurate mathematical calculations. "
         "Supports add, subtract, multiply, divide, "

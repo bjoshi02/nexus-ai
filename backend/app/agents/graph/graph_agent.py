@@ -1,4 +1,6 @@
 
+import logging
+
 from langgraph.graph import (
     StateGraph,
     START,
@@ -6,19 +8,28 @@ from langgraph.graph import (
 )
 
 from backend.app.agents.agent import Agent
-from backend.app.agents.state import AgentState
+
+from backend.app.agents.state import (
+    AgentState,
+    AgentStatus,
+)
 
 from backend.app.agents.graph.state import (
     AgentGraphState,
     initialize_graph_state,
 )
+
 from backend.app.agents.graph.nodes import (
     AgentGraphNodes,
 )
+
 from backend.app.agents.graph.routing import (
     route_after_reasoning,
     route_after_processing,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 class GraphAgent(Agent):
@@ -85,6 +96,24 @@ class GraphAgent(Agent):
 
         return builder.compile()
 
+    @staticmethod
+    def _synchronize_state(
+        state: AgentState,
+        graph_state: AgentGraphState,
+    ) -> None:
+
+        updated_state = AgentState.model_validate(
+            graph_state["agent"]
+        )
+
+        for field in AgentState.model_fields:
+
+            setattr(
+                state,
+                field,
+                getattr(updated_state, field),
+            )
+
     async def _execution_loop(
         self,
         state: AgentState,
@@ -94,23 +123,38 @@ class GraphAgent(Agent):
             state
         )
 
-        result = await self.graph.ainvoke(
-            initial_state,
-            config={
-                "recursion_limit": (
-                    2 * self.config.max_iterations + 5
-                ),
-            },
-        )
+        try:
 
-        final_state = AgentState.model_validate(
-            result["agent"]
-        )
+            async for snapshot in self.graph.astream(
+                initial_state,
+                config={
+                    "recursion_limit": (
+                        2 * self.config.max_iterations + 5
+                    ),
+                },
+                stream_mode="values",
+            ):
 
-        for field in AgentState.model_fields:
+                self._synchronize_state(
+                    state=state,
+                    graph_state=snapshot,
+                )
 
-            setattr(
-                state,
-                field,
-                getattr(final_state, field),
+            if state.status == AgentStatus.RUNNING:
+
+                state.status = AgentStatus.FAILED
+                state.final_answer = None
+                state.error = (
+                    "Graph terminated without a final status"
+                )
+
+        except Exception:
+
+            logger.exception(
+                "Graph execution failed | Iteration: %d",
+                state.iterations,
             )
+
+            state.status = AgentStatus.FAILED
+            state.final_answer = None
+            state.error = "Agent execution failed unexpectedly"

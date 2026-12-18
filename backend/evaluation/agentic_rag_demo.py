@@ -12,7 +12,12 @@ from backend.app.api.agent import build_agent_response
 from backend.app.database.connection import database
 from backend.app.models.agent import AgentQueryResponse
 from backend.app.services.embedding_service import embedding_service
-from backend.app.services.llm_service import llm_service
+from backend.app.core.config import settings
+
+from backend.app.services.llm_service import (
+    llm_service,
+    agent_llm_service,
+)
 
 
 RAG_TOOL = "search_knowledge_base"
@@ -772,9 +777,12 @@ async def main():
         print("NEXUSAI AGENTIC RAG BENCHMARK")
         print("=" * 100)
 
-        print(f"Provider: {llm_service.provider}")
-        print(f"Model: {llm_service.model}")
-        print(f"Tools: {agent.registry.list_tools()}")
+        print(f"Engine: {settings.AGENT_ENGINE}")
+        print(f"Implementation: {type(agent).__name__}")
+        print(f"Provider: {agent.llm_service.provider}")
+        print(f"Agent model: {agent.llm_service.model}")
+        print(f"RAG model: {llm_service.model}")
+        print(f"Parallel tools: {agent.config.enable_parallel_tools}")
 
         for index, scenario in enumerate(
             SCENARIOS,
@@ -798,8 +806,8 @@ async def main():
 
             response = build_agent_response(
                 result=result,
-                model=llm_service.model,
-                provider=llm_service.provider,
+                model=agent.llm_service.model,
+                provider=agent.llm_service.provider,
             )
 
             print_trace(result)
@@ -865,6 +873,19 @@ async def main():
                 f"Duration: {result.duration_ms:.2f} ms"
             )
 
+            print(
+                f"Tool wall duration: "
+                f"{result.tool_wall_duration_ms:.2f} ms"
+            )
+
+            print(
+                "\nReliability metrics: "
+                + json.dumps(
+                    result.reliability.model_dump(mode="json"),
+                    indent=2,
+                )
+            )
+
             summaries.append(evaluation)
 
         print_summary(summaries)
@@ -874,6 +895,7 @@ async def main():
         await database.close()
         await embedding_service.close()
         await llm_service.client.close()
+        await agent_llm_service.client.close()
 
 
 if __name__ == "__main__":

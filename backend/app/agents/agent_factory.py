@@ -1,5 +1,8 @@
 from typing import TYPE_CHECKING
 
+from backend.app.agents.graph.graph_agent import GraphAgent
+from backend.app.core.config import settings
+
 from backend.app.agents.agent import (
     Agent,
     DEFAULT_AGENT_SYSTEM_PROMPT,
@@ -155,9 +158,30 @@ def create_agent(
     pipeline: "RAGPipeline | None" = None,
     model_service: LLMService | None = None,
     config: AgentConfig | None = None,
+    engine: str | None = None,
 ) -> Agent:
 
+    selected_engine = (
+        engine
+        if engine is not None
+        else settings.AGENT_ENGINE
+    ).strip().lower()
+
+    implementations = {
+        "custom": Agent,
+        "langgraph": GraphAgent,
+    }
+
+    if selected_engine not in implementations:
+
+        raise ValueError(
+            f"Unsupported agent engine: {selected_engine}"
+        )
+
+    agent_class = implementations[selected_engine]
+
     if pipeline is None:
+
         from backend.app.rag.rag_pipeline import (
             rag_pipeline,
         )
@@ -165,6 +189,7 @@ def create_agent(
         pipeline = rag_pipeline
 
     if model_service is None:
+
         model_service = agent_llm_service
 
     registry = ToolRegistry()
@@ -177,7 +202,7 @@ def create_agent(
         CalculatorTool()
     )
 
-    return Agent(
+    return agent_class(
         llm_service=model_service,
         registry=registry,
         config=config or AgentConfig(

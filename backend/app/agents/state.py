@@ -39,11 +39,25 @@ class AgentConfig(BaseModel):
         default=0.0, ge=0.0, le=2.0
     )
 
+    enable_parallel_tools: bool = False
+
+    max_parallel_tools: int = Field(
+        default=3,
+        ge=1,
+        le=10,
+    )
+
 
 class AgentReliabilityMetrics(BaseModel):
     simulated_tool_call_failures: int = 0
 
     invalid_final_answer_failures: int = 0
+
+    tool_execution_contract_failures: int = 0
+
+    first_pass_tool_contract_valid: bool | None = None
+
+    final_tool_contract_valid: bool | None = None
 
     tool_call_correction_retries: int = 0
 
@@ -103,6 +117,8 @@ class AgentState(BaseModel):
 
     llm_duration_ms: float = 0.0
 
+    tool_wall_duration_ms: float = 0.0
+
 
 class AgentResult(BaseModel):
     question: str
@@ -130,6 +146,8 @@ class AgentResult(BaseModel):
     llm_duration_ms: float
 
     tool_duration_ms: float
+
+    tool_wall_duration_ms: float = 0.0
 
     error: str | None = None
 

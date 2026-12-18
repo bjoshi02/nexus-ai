@@ -1,4 +1,3 @@
-import json
 import logging
 
 from time import perf_counter
@@ -9,7 +8,13 @@ from backend.app.agents.final_answer_validator import (
     FinalAnswerValidator,
 )
 
-from backend.app.agents.models import ToolResult
+from backend.app.agents.tool_execution_validator import (
+    ToolExecutionValidator,
+)
+
+from backend.app.agents.tool_batch_executor import (
+    ToolBatchExecutor,
+)
 
 from backend.app.agents.response_validator import (
     AgentResponseValidator,
@@ -323,6 +328,7 @@ class Agent:
             duration_ms=duration_ms,
             llm_duration_ms=state.llm_duration_ms,
             tool_duration_ms=tool_duration_ms,
+            tool_wall_duration_ms=state.tool_wall_duration_ms,
             error=state.error,
         )
 
@@ -406,19 +412,131 @@ class Agent:
         arguments: str,
     ) -> tuple[str, str]:
 
-        try:
-            parsed = json.loads(arguments)
+        return ToolBatchExecutor.tool_signature(
+            name=name,
+            arguments=arguments,
+        )
 
-            normalized = json.dumps(
-                parsed,
-                sort_keys=True,
-                separators=(",", ":"),
+    def _create_batch_executor(
+        self,
+    ) -> ToolBatchExecutor:
+
+        return ToolBatchExecutor(
+            registry=self.registry,
+            executor=self.executor,
+            config=self.config,
+            execution_guard=self.execution_guard,
+        )
+
+    def _process_answer(
+        self,
+        state: AgentState,
+        response,
+        retry_manager: RetryManager,
+        registered_tools,
+    ) -> None:
+
+        if not response.content:
+
+            state.status = AgentStatus.FAILED
+
+            state.final_answer = None
+
+            state.error = "Agent received an empty response"
+
+            return
+
+        state.messages.append(
+            response.to_message()
+        )
+
+        if AgentResponseValidator.contains_simulated_tool_call(
+            content=response.content,
+            registered_tools=registered_tools,
+        ):
+
+            state.reliability.simulated_tool_call_failures += 1
+
+            self._request_correction(
+                state=state,
+                retry_manager=retry_manager,
+                correction_type=CorrectionType.SIMULATED_TOOL_CALL,
+                prompt=CORRECTIVE_TOOL_CALL_PROMPT,
+                terminal_error=(
+                    "Agent repeatedly generated simulated tool calls"
+                ),
             )
 
-        except (ValueError, TypeError):
-            normalized = arguments
+            return
 
-        return name, normalized
+        validation = FinalAnswerValidator.validate(
+            answer=response.content,
+            traces=state.traces,
+        )
+
+        tool_validation = ToolExecutionValidator.validate(
+            state=state
+        )
+
+        state.reliability.final_answer_attempts += 1
+
+        if state.reliability.final_answer_attempts == 1:
+
+            state.reliability.first_pass_citation_valid = (
+                validation.citation_valid
+            )
+
+            state.reliability.first_pass_tool_contract_valid = (
+                tool_validation.valid
+            )
+
+        state.reliability.final_citation_valid = (
+            validation.citation_valid
+        )
+
+        state.reliability.final_tool_contract_valid = (
+            tool_validation.valid
+        )
+
+        if not tool_validation.valid:
+
+            state.reliability.tool_execution_contract_failures += 1
+
+        if not validation.valid or not tool_validation.valid:
+
+            state.reliability.invalid_final_answer_failures += 1
+
+            corrective_prompts = []
+
+            if not validation.valid:
+
+                corrective_prompts.append(
+                    validation.corrective_prompt()
+                )
+
+            if not tool_validation.valid:
+
+                corrective_prompts.append(
+                    tool_validation.corrective_prompt()
+                )
+
+            self._request_correction(
+                state=state,
+                retry_manager=retry_manager,
+                correction_type=CorrectionType.INVALID_FINAL_ANSWER,
+                prompt="\n\n".join(corrective_prompts),
+                terminal_error=(
+                    "Agent failed final answer validation"
+                ),
+            )
+
+            return
+
+        retry_manager.record_progress()
+
+        state.final_answer = response.content
+
+        state.status = AgentStatus.COMPLETED
 
     async def _execution_loop(
         self,
@@ -472,211 +590,30 @@ class Agent:
 
             if not response.has_tool_calls:
 
-                if not response.content:
-                    raise RuntimeError(
-                        "Agent received an empty response"
-                    )
-
-                state.messages.append(
-                    response.to_message()
+                self._process_answer(
+                    state=state,
+                    response=response,
+                    retry_manager=retry_manager,
+                    registered_tools=registered_tools,
                 )
 
-                simulated_call = (
-                    AgentResponseValidator
-                    .contains_simulated_tool_call(
-                        content=response.content,
-                        registered_tools=registered_tools,
-                    )
+                if state.status != AgentStatus.RUNNING:
+                    return
+
+                continue
+
+            meaningful_progress = (
+                await self._create_batch_executor().execute(
+                    state=state,
+                    response=response,
+                    successful_signatures=(
+                        successful_signatures
+                    ),
                 )
+            )
 
-                if simulated_call:
-
-                    state.reliability.simulated_tool_call_failures += 1
-
-                    allowed = self._request_correction(
-                        state=state,
-                        retry_manager=retry_manager,
-                        correction_type=(
-                            CorrectionType.SIMULATED_TOOL_CALL
-                        ),
-                        prompt=CORRECTIVE_TOOL_CALL_PROMPT,
-                        terminal_error=(
-                            "Model repeatedly generated "
-                            "textual tool calls instead "
-                            "of native tool invocations"
-                        ),
-                    )
-
-                    if not allowed:
-                        return
-
-                    continue
-
-                validation = FinalAnswerValidator.validate(
-                    answer=response.content,
-                    traces=state.traces,
-                )
-
-                state.reliability.final_answer_attempts += 1
-
-                if (
-                    state.reliability.final_answer_attempts
-                    == 1
-                ):
-                    state.reliability.first_pass_citation_valid = (
-                        validation.citation_valid
-                    )
-
-                state.reliability.final_citation_valid = (
-                    validation.citation_valid
-                )
-
-                if not validation.valid:
-
-                    state.reliability.invalid_final_answer_failures += 1
-
-                    logger.warning(
-                        "Final answer rejected | Failures: %s",
-                        [
-                            failure.value
-                            for failure in validation.failures
-                        ],
-                    )
-
-                    allowed = self._request_correction(
-                        state=state,
-                        retry_manager=retry_manager,
-                        correction_type=(
-                            CorrectionType.INVALID_FINAL_ANSWER
-                        ),
-                        prompt=validation.corrective_prompt(),
-                        terminal_error=(
-                            "Final answer failed validation "
-                            "and could not be corrected"
-                        ),
-                    )
-
-                    if not allowed:
-                        return
-
-                    continue
-
-                retry_manager.record_progress()
-
-                state.final_answer = response.content
-
-                state.status = AgentStatus.COMPLETED
-
+            if state.status != AgentStatus.RUNNING:
                 return
-
-            requested_calls = len(
-                response.tool_calls
-            )
-
-            remaining_calls = (
-                self.config.max_tool_calls
-                - state.total_tool_calls
-            )
-
-            if requested_calls > remaining_calls:
-
-                state.status = (
-                    AgentStatus.MAX_TOOL_CALLS
-                )
-
-                state.error = (
-                    "Maximum tool call limit reached"
-                )
-
-                return
-
-            state.messages.append(
-                response.to_message()
-            )
-
-            meaningful_progress = False
-
-            for tool_call in response.tool_calls:
-
-                tool_start = perf_counter()
-
-                rejection = None
-
-                if self.execution_guard is not None:
-
-                    rejection = (
-                        self.execution_guard.validate(
-                            tool_call=tool_call,
-                            state=state,
-                        )
-                    )
-
-                if rejection is not None:
-
-                    logger.warning(
-                        "Tool call rejected by guard | "
-                        "Iteration: %d | Tool: %s | "
-                        "Reason: %s",
-                        state.iterations,
-                        tool_call.name,
-                        rejection,
-                    )
-
-                    result = ToolResult(
-                        tool_call_id=tool_call.id,
-                        tool_name=tool_call.name,
-                        success=False,
-                        error=rejection,
-                    )
-
-                else:
-
-                    result = await self.executor.execute(
-                        tool_call
-                    )
-
-                duration_ms = (
-                    perf_counter() - tool_start
-                ) * 1000
-
-                state.total_tool_calls += 1
-
-                state.traces.append(
-                    ToolExecutionTrace(
-                        iteration=state.iterations,
-                        tool_call=tool_call,
-                        tool_result=result,
-                        duration_ms=duration_ms,
-                    )
-                )
-
-                state.messages.append(
-                    result.to_message()
-                )
-
-                if result.success:
-
-                    signature = self._tool_signature(
-                        name=tool_call.name,
-                        arguments=tool_call.arguments,
-                    )
-
-                    if signature not in successful_signatures:
-
-                        successful_signatures.add(
-                            signature
-                        )
-
-                        meaningful_progress = True
-
-                logger.debug(
-                    "Agent tool completed | "
-                    "Iteration: %d | Tool: %s | "
-                    "Success: %s",
-                    state.iterations,
-                    tool_call.name,
-                    result.success,
-                )
 
             if meaningful_progress:
                 retry_manager.record_progress()

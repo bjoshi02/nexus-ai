@@ -26,6 +26,10 @@ from backend.app.agents.tools.calculator import (
     CalculatorTool,
 )
 
+import sys
+
+from backend.app.agents.graph.graph_agent import GraphAgent
+
 
 class MockRAGArguments(BaseModel):
     question: str
@@ -115,6 +119,18 @@ def simulated_response():
         })
     )
 
+@pytest.fixture(
+    autouse=True,
+    params=[Agent, GraphAgent],
+    ids=["custom", "langgraph"],
+)
+def agent_implementation(request, monkeypatch):
+
+    monkeypatch.setattr(
+        sys.modules[__name__],
+        "Agent",
+        request.param,
+    )
 
 def make_agent(
     responses,
