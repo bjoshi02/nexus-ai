@@ -106,3 +106,5 @@ class AgentQueryResponse(BaseModel):
     session_version: int | None = None
 
     memory: AgentMemoryMetrics | None = None
+
+    thread_id: str | None = None

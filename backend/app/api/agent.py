@@ -4,6 +4,16 @@ from fastapi import APIRouter, HTTPException
 
 from backend.app.agents.agent_factory import create_agent
 
+from backend.app.agents.graph.checkpoint import (
+    checkpoint_manager,
+)
+
+from backend.app.agents.graph.graph_agent import (
+    GraphAgentResult,
+)
+
+from backend.app.core.config import settings
+
 from backend.app.agents.final_answer_validator import (
     FinalAnswerValidator,
 )
@@ -139,6 +149,11 @@ def build_agent_response(
         provider=provider,
         citation_valid=citation_valid,
         error=result.error,
+        thread_id=(
+            result.thread_id
+            if isinstance(result, GraphAgentResult)
+            else None
+        ),
     )
 
 
@@ -152,7 +167,12 @@ async def query_agent(
 
     try:
 
-        agent = create_agent()
+        if settings.AGENT_ENGINE == "langgraph":
+            agent = create_agent(
+                checkpointer=checkpoint_manager.saver,
+            )
+        else:
+            agent = create_agent()
 
         execution = await conversation_service.execute(
             agent=agent,

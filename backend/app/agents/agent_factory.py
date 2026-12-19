@@ -1,5 +1,7 @@
 from typing import TYPE_CHECKING
 
+from langgraph.checkpoint.base import BaseCheckpointSaver
+
 from backend.app.agents.graph.graph_agent import GraphAgent
 from backend.app.core.config import settings
 
@@ -159,6 +161,7 @@ def create_agent(
     model_service: LLMService | None = None,
     config: AgentConfig | None = None,
     engine: str | None = None,
+    checkpointer: BaseCheckpointSaver | None = None,
 ) -> Agent:
 
     selected_engine = (
@@ -202,7 +205,17 @@ def create_agent(
         CalculatorTool()
     )
 
+    engine_kwargs = {}
+
+    if selected_engine == "langgraph":
+        engine_kwargs["checkpointer"] = checkpointer
+    elif checkpointer is not None:
+        raise ValueError(
+            "Checkpointing requires the LangGraph engine"
+        )
+
     return agent_class(
+        **engine_kwargs,
         llm_service=model_service,
         registry=registry,
         config=config or AgentConfig(
