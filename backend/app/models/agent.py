@@ -1,6 +1,16 @@
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    SecretStr,
+)
+
+from backend.app.agents.approval import (
+    ApprovalAction,
+    ApprovalRequest,
+)
 
 from backend.app.agents.state import (
     AgentReliabilityMetrics,
@@ -9,6 +19,7 @@ from backend.app.agents.state import (
 
 
 class AgentQueryRequest(BaseModel):
+
     model_config = ConfigDict(
         str_strip_whitespace=True,
         extra="forbid",
@@ -22,7 +33,34 @@ class AgentQueryRequest(BaseModel):
     session_id: UUID | None = None
 
 
+class AgentApprovalRequest(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    thread_id: UUID
+
+    session_id: UUID
+
+    approval_id: str = Field(
+        min_length=64,
+        max_length=64,
+    )
+
+    approval_token: SecretStr = Field(
+        min_length=32,
+        max_length=128,
+    )
+
+    action: ApprovalAction
+
+    reason: str | None = Field(
+        default=None,
+        max_length=1000,
+    )
+
+
 class AgentSourceReference(BaseModel):
+
     citation_id: str
 
     file_id: str | None = None
@@ -37,6 +75,7 @@ class AgentSourceReference(BaseModel):
 
 
 class AgentToolTrace(BaseModel):
+
     iteration: int
 
     tool_name: str
@@ -47,22 +86,27 @@ class AgentToolTrace(BaseModel):
 
 
 class AgentMemoryMetrics(BaseModel):
+
     history_tokens: int = Field(
-        default=0, ge=0
+        default=0,
+        ge=0,
     )
 
     retained_turns: int = Field(
-        default=0, ge=0
+        default=0,
+        ge=0,
     )
 
     excluded_turns: int = Field(
-        default=0, ge=0
+        default=0,
+        ge=0,
     )
 
     persisted: bool = False
 
 
 class AgentQueryResponse(BaseModel):
+
     question: str
 
     answer: str | None = None
@@ -108,3 +152,7 @@ class AgentQueryResponse(BaseModel):
     memory: AgentMemoryMetrics | None = None
 
     thread_id: str | None = None
+
+    approval_request: ApprovalRequest | None = None
+
+    approval_token: str | None = None

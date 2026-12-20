@@ -11,6 +11,8 @@ from backend.app.agents.models import (
 
 class AgentStatus(str, Enum):
     RUNNING = "running"
+    AWAITING_APPROVAL = "awaiting_approval"
+    REJECTED = "rejected"
     COMPLETED = "completed"
     MAX_ITERATIONS = "max_iterations"
     MAX_TOOL_CALLS = "max_tool_calls"

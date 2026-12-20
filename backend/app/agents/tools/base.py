@@ -7,12 +7,17 @@ from pydantic import BaseModel
 class BaseTool(ABC):
 
     name: ClassVar[str]
+
     description: ClassVar[str]
+
     args_schema: ClassVar[type[BaseModel]]
 
     parallel_safe: ClassVar[bool] = False
 
+    requires_approval: ClassVar[bool] = False
+
     def get_schema(self) -> dict[str, Any]:
+
         return {
             "type": "function",
             "function": {
@@ -38,4 +43,5 @@ class BaseTool(ABC):
         self,
         **kwargs: Any,
     ) -> Any:
+
         raise NotImplementedError

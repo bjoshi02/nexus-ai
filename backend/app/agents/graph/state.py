@@ -1,4 +1,3 @@
-
 from typing import Any, TypedDict
 
 from backend.app.agents.state import AgentState
@@ -14,6 +13,8 @@ class AgentGraphState(TypedDict):
 
     consecutive_retries: int
 
+    approval_decision: dict[str, Any] | None
+
 
 def initialize_graph_state(
     state: AgentState,
@@ -24,4 +25,5 @@ def initialize_graph_state(
         "response": None,
         "successful_signatures": [],
         "consecutive_retries": 0,
+        "approval_decision": None,
     }
