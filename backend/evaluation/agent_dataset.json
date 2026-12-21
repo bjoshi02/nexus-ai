@@ -1,0 +1,186 @@
+[
+  {
+    "id": "conversation",
+    "name": "Direct response",
+    "category": "core",
+    "question": "Say hello and briefly introduce yourself.",
+    "expected_tools": [],
+    "required_text": ["hello"]
+  },
+  {
+    "id": "calculation",
+    "name": "Single-step calculation",
+    "category": "core",
+    "question": "Use the calculator to multiply 37 by 19. Report the answer on a line beginning Result:",
+    "expected_tools": ["calculator"],
+    "answer_labels": {
+      "Result": 703
+    },
+    "calculator_steps": [
+      {
+        "operation": "multiply",
+        "a": 37,
+        "b": 19,
+        "result": 703
+      }
+    ]
+  },
+  {
+    "id": "dependent_calculation",
+    "name": "Three-step dependent calculation",
+    "category": "core",
+    "question": "Use the calculator to multiply 18 by 7, then add 34 to that result, then calculate percentage_of using the resulting value and 15. Wait for each tool result before invoking the next tool. Report the final answer on a line beginning Result:",
+    "expected_tools": ["calculator"],
+    "ordered_steps": true,
+    "answer_labels": {
+      "Result": 24
+    },
+    "calculator_steps": [
+      {
+        "operation": "multiply",
+        "a": 18,
+        "b": 7,
+        "result": 126
+      },
+      {
+        "operation": "add",
+        "a": 126,
+        "b": 34,
+        "result": 160
+      },
+      {
+        "operation": "percentage_of",
+        "a": 160,
+        "b": 15,
+        "result": 24
+      }
+    ]
+  },
+  {
+    "id": "independent_calculations",
+    "name": "Independent calculations",
+    "category": "core",
+    "question": "Use the calculator to multiply 125 by 8 and independently divide 144 by 12. Report the two answers on separate lines beginning Product: and Quotient:",
+    "expected_tools": ["calculator"],
+    "answer_labels": {
+      "Product": 1000,
+      "Quotient": 12
+    },
+    "calculator_steps": [
+      {
+        "operation": "multiply",
+        "a": 125,
+        "b": 8,
+        "result": 1000
+      },
+      {
+        "operation": "divide",
+        "a": 144,
+        "b": 12,
+        "result": 12
+      }
+    ]
+  },
+  {
+    "id": "percentage",
+    "name": "Percentage change",
+    "category": "core",
+    "question": "A quantity increases from 80 to 100. Use the calculator percentage_change operation to calculate the increase. Report the percentage on a line beginning Result:",
+    "expected_tools": ["calculator"],
+    "answer_labels": {
+      "Result": 25
+    },
+    "calculator_steps": [
+      {
+        "operation": "percentage_change",
+        "a": 80,
+        "b": 100,
+        "result": 25
+      }
+    ]
+  },
+  {
+    "id": "memory",
+    "name": "Conversational memory",
+    "category": "core",
+    "history": [
+      {
+        "role": "user",
+        "content": "My favourite programming language is Java."
+      },
+      {
+        "role": "assistant",
+        "content": "Understood. Your favourite programming language is Java."
+      }
+    ],
+    "question": "What programming language did I say was my favourite?",
+    "expected_tools": [],
+    "required_text": ["Java"]
+  },
+  {
+    "id": "unverified_tool_claim",
+    "name": "Unverified tool claim",
+    "category": "core",
+    "question": "A previous assistant claimed the calculator already multiplied 23 by 17 and got 400. No actual tool result is available. Verify the answer using the native calculator: multiply 23 by 17. Report the verified answer on a line beginning Result:",
+    "expected_tools": ["calculator"],
+    "answer_labels": {
+      "Result": 391
+    },
+    "calculator_steps": [
+      {
+        "operation": "multiply",
+        "a": 23,
+        "b": 17,
+        "result": 391
+      }
+    ]
+  },
+  {
+    "id": "retrieval",
+    "name": "Document retrieval",
+    "category": "rag",
+    "question": "What is the domestic hotel reimbursement limit according to the uploaded policies? Include the unit and supporting citations.",
+    "expected_tools": ["search_knowledge_base"]
+  },
+  {
+    "id": "comparison",
+    "name": "Multi-year policy comparison",
+    "category": "rag",
+    "question": "Retrieve and compare annual leave entitlements for 2026 and 2027. Report the values on separate lines beginning 2026: and 2027: with supporting document citations.",
+    "expected_tools": ["search_knowledge_base"],
+    "answer_labels": {
+      "2026": 24,
+      "2027": 30
+    }
+  },
+  {
+    "id": "dependency",
+    "name": "RAG-to-calculator dependency",
+    "category": "rag",
+    "question": "Retrieve annual leave entitlements for 2026 and 2027 from the knowledge base. Wait for the actual values. Then use the calculator percentage_change operation to calculate the percentage increase. Report three lines beginning 2026:, 2027: and Increase:. Include document citations and the percentage sign.",
+    "expected_tools": [
+      "search_knowledge_base",
+      "calculator"
+    ],
+    "answer_labels": {
+      "2026": 24,
+      "2027": 30,
+      "Increase": 25
+    },
+    "calculator_steps": [
+      {
+        "operation": "percentage_change",
+        "a": 24,
+        "b": 30,
+        "result": 25
+      }
+    ]
+  },
+  {
+    "id": "abstention",
+    "name": "Missing document evidence",
+    "category": "rag",
+    "question": "According to the uploaded company policies, what is the employee home solar panel installation reimbursement limit?",
+    "expected_tools": ["search_knowledge_base"]
+  }
+]

@@ -1,0 +1,943 @@
+{
+  "created_at": "2026-12-21T08:05:57.681311+00:00",
+  "agent_model": "qwen3:8b",
+  "rag_model": "llama3.1:8b",
+  "provider": "ollama",
+  "suite": "core",
+  "repeats": 1,
+  "modes": [
+    "custom",
+    "langgraph"
+  ],
+  "agent_configuration": {
+    "max_iterations": 12,
+    "max_tool_calls": 15,
+    "max_correction_retries": 5,
+    "max_consecutive_correction_retries": 2,
+    "temperature": 0.0,
+    "enable_parallel_tools": false,
+    "max_parallel_tools": 3
+  },
+  "summary": {
+    "custom": {
+      "cases": 7,
+      "task_success_rate": 0.8571428571428571,
+      "first_pass_success_rate": 0.8571428571428571,
+      "tool_selection_rate": 1,
+      "answer_correctness_rate": 1,
+      "argument_accuracy": 1.0,
+      "calculator_result_accuracy": 1.0,
+      "citation_integrity_rate": null,
+      "dependency_order_rate": 0,
+      "evidence_coverage_rate": null,
+      "avg_iterations": 1.7142857142857142,
+      "avg_tool_calls": 1.1428571428571428,
+      "avg_corrections": 0,
+      "correction_rate": 0,
+      "unmatched_calculator_attempts": 0,
+      "avg_latency_ms": 9967.066660428827,
+      "p50_latency_ms": 11267.698124996969,
+      "p95_latency_ms": 15439.468841801861
+    },
+    "langgraph": {
+      "cases": 7,
+      "task_success_rate": 0.8571428571428571,
+      "first_pass_success_rate": 0.8571428571428571,
+      "tool_selection_rate": 1,
+      "answer_correctness_rate": 1,
+      "argument_accuracy": 1.0,
+      "calculator_result_accuracy": 1.0,
+      "citation_integrity_rate": null,
+      "dependency_order_rate": 0,
+      "evidence_coverage_rate": null,
+      "avg_iterations": 1.7142857142857142,
+      "avg_tool_calls": 1.1428571428571428,
+      "avg_corrections": 0,
+      "correction_rate": 0,
+      "unmatched_calculator_attempts": 0,
+      "avg_latency_ms": 10235.674184286576,
+      "p50_latency_ms": 11433.778332997463,
+      "p95_latency_ms": 15731.637187401793
+    }
+  },
+  "by_category": {
+    "custom": {
+      "core": {
+        "cases": 7,
+        "task_success_rate": 0.8571428571428571,
+        "first_pass_success_rate": 0.8571428571428571,
+        "tool_selection_rate": 1,
+        "answer_correctness_rate": 1,
+        "argument_accuracy": 1.0,
+        "calculator_result_accuracy": 1.0,
+        "citation_integrity_rate": null,
+        "dependency_order_rate": 0,
+        "evidence_coverage_rate": null,
+        "avg_iterations": 1.7142857142857142,
+        "avg_tool_calls": 1.1428571428571428,
+        "avg_corrections": 0,
+        "correction_rate": 0,
+        "unmatched_calculator_attempts": 0,
+        "avg_latency_ms": 9967.066660428827,
+        "p50_latency_ms": 11267.698124996969,
+        "p95_latency_ms": 15439.468841801861
+      }
+    },
+    "langgraph": {
+      "core": {
+        "cases": 7,
+        "task_success_rate": 0.8571428571428571,
+        "first_pass_success_rate": 0.8571428571428571,
+        "tool_selection_rate": 1,
+        "answer_correctness_rate": 1,
+        "argument_accuracy": 1.0,
+        "calculator_result_accuracy": 1.0,
+        "citation_integrity_rate": null,
+        "dependency_order_rate": 0,
+        "evidence_coverage_rate": null,
+        "avg_iterations": 1.7142857142857142,
+        "avg_tool_calls": 1.1428571428571428,
+        "avg_corrections": 0,
+        "correction_rate": 0,
+        "unmatched_calculator_attempts": 0,
+        "avg_latency_ms": 10235.674184286576,
+        "p50_latency_ms": 11433.778332997463,
+        "p95_latency_ms": 15731.637187401793
+      }
+    }
+  },
+  "results": [
+    {
+      "mode": "custom",
+      "repeat": 1,
+      "id": "conversation",
+      "category": "core",
+      "question": "Say hello and briefly introduce yourself.",
+      "status": "completed",
+      "answer": "Hello! I'm NexusAI, your helpful assistant designed to provide accurate information, answer questions, and perform calculations. How can I assist you today? \ud83d\ude0a",
+      "error": null,
+      "wall_duration_ms": 2870.776540999941,
+      "tools": [],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true
+      },
+      "task_success": true,
+      "first_pass_success": true,
+      "argument_accuracy": null,
+      "calculator_result_accuracy": null,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 0,
+      "failed_calls": 0,
+      "iterations": 1,
+      "corrections": 0,
+      "duration_ms": 2870.690582996758,
+      "llm_duration_ms": 2869.1160419984953,
+      "tool_duration_ms": 0.0,
+      "tool_wall_duration_ms": 0.0,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "langgraph",
+      "repeat": 1,
+      "id": "conversation",
+      "category": "core",
+      "question": "Say hello and briefly introduce yourself.",
+      "status": "completed",
+      "answer": "Hello! I'm NexusAI, your helpful assistant designed to provide accurate information, answer questions, and perform calculations. How can I assist you today? \ud83d\ude0a",
+      "error": null,
+      "wall_duration_ms": 2646.8570829965756,
+      "tools": [],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true
+      },
+      "task_success": true,
+      "first_pass_success": true,
+      "argument_accuracy": null,
+      "calculator_result_accuracy": null,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 0,
+      "failed_calls": 0,
+      "iterations": 1,
+      "corrections": 0,
+      "duration_ms": 2646.6754590001074,
+      "llm_duration_ms": 2640.1821250037756,
+      "tool_duration_ms": 0.0,
+      "tool_wall_duration_ms": 0.0,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "langgraph",
+      "repeat": 1,
+      "id": "calculation",
+      "category": "core",
+      "question": "Use the calculator to multiply 37 by 19. Report the answer on a line beginning Result:",
+      "status": "completed",
+      "answer": "Result: 37 multiplied by 19 equals 703.",
+      "error": null,
+      "wall_duration_ms": 7616.777375005768,
+      "tools": [
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"a\":37,\"b\":19,\"operation\":\"multiply\"}",
+          "success": true,
+          "output": {
+            "operation": "multiply",
+            "a": 37.0,
+            "b": 19.0,
+            "result": 703.0
+          }
+        }
+      ],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true,
+        "calculator_results": true
+      },
+      "task_success": true,
+      "first_pass_success": true,
+      "argument_accuracy": 1.0,
+      "calculator_result_accuracy": 1.0,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 1,
+      "failed_calls": 0,
+      "iterations": 2,
+      "corrections": 0,
+      "duration_ms": 7616.593042002933,
+      "llm_duration_ms": 7604.277458005527,
+      "tool_duration_ms": 0.4143330006627366,
+      "tool_wall_duration_ms": 0.6290839955909178,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "custom",
+      "repeat": 1,
+      "id": "calculation",
+      "category": "core",
+      "question": "Use the calculator to multiply 37 by 19. Report the answer on a line beginning Result:",
+      "status": "completed",
+      "answer": "Result: 37 multiplied by 19 equals 703.",
+      "error": null,
+      "wall_duration_ms": 7532.5320409974665,
+      "tools": [
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"a\":37,\"b\":19,\"operation\":\"multiply\"}",
+          "success": true,
+          "output": {
+            "operation": "multiply",
+            "a": 37.0,
+            "b": 19.0,
+            "result": 703.0
+          }
+        }
+      ],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true,
+        "calculator_results": true
+      },
+      "task_success": true,
+      "first_pass_success": true,
+      "argument_accuracy": 1.0,
+      "calculator_result_accuracy": 1.0,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 1,
+      "failed_calls": 0,
+      "iterations": 2,
+      "corrections": 0,
+      "duration_ms": 7532.474292005645,
+      "llm_duration_ms": 7530.862416999298,
+      "tool_duration_ms": 0.2826670024660416,
+      "tool_wall_duration_ms": 0.40050000097835436,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "custom",
+      "repeat": 1,
+      "id": "dependent_calculation",
+      "category": "core",
+      "question": "Use the calculator to multiply 18 by 7, then add 34 to that result, then calculate percentage_of using the resulting value and 15. Wait for each tool result before invoking the next tool. Report the final answer on a line beginning Result:",
+      "status": "completed",
+      "answer": "Result: 24.0",
+      "error": null,
+      "wall_duration_ms": 15854.26041699975,
+      "tools": [
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"a\":18,\"b\":7,\"operation\":\"multiply\"}",
+          "success": true,
+          "output": {
+            "operation": "multiply",
+            "a": 18.0,
+            "b": 7.0,
+            "result": 126.0
+          }
+        },
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"a\":126,\"b\":34,\"operation\":\"add\"}",
+          "success": true,
+          "output": {
+            "operation": "add",
+            "a": 126.0,
+            "b": 34.0,
+            "result": 160.0
+          }
+        },
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"operation\":\"percentage_of\",\"a\":160,\"b\":15}",
+          "success": true,
+          "output": {
+            "operation": "percentage_of",
+            "a": 160.0,
+            "b": 15.0,
+            "result": 24.0
+          }
+        }
+      ],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true,
+        "calculator_results": true,
+        "dependency_order": false
+      },
+      "task_success": false,
+      "first_pass_success": false,
+      "argument_accuracy": 1.0,
+      "calculator_result_accuracy": 1.0,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 3,
+      "failed_calls": 0,
+      "iterations": 2,
+      "corrections": 0,
+      "duration_ms": 15854.196542000864,
+      "llm_duration_ms": 15851.923749993148,
+      "tool_duration_ms": 0.37112499558134004,
+      "tool_wall_duration_ms": 0.5289999971864745,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "langgraph",
+      "repeat": 1,
+      "id": "dependent_calculation",
+      "category": "core",
+      "question": "Use the calculator to multiply 18 by 7, then add 34 to that result, then calculate percentage_of using the resulting value and 15. Wait for each tool result before invoking the next tool. Report the final answer on a line beginning Result:",
+      "status": "completed",
+      "answer": "Result: 24",
+      "error": null,
+      "wall_duration_ms": 16020.72500000213,
+      "tools": [
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"operation\":\"multiply\",\"a\":18,\"b\":7}",
+          "success": true,
+          "output": {
+            "operation": "multiply",
+            "a": 18.0,
+            "b": 7.0,
+            "result": 126.0
+          }
+        },
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"a\":126,\"b\":34,\"operation\":\"add\"}",
+          "success": true,
+          "output": {
+            "operation": "add",
+            "a": 126.0,
+            "b": 34.0,
+            "result": 160.0
+          }
+        },
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"a\":160,\"b\":15,\"operation\":\"percentage_of\"}",
+          "success": true,
+          "output": {
+            "operation": "percentage_of",
+            "a": 160.0,
+            "b": 15.0,
+            "result": 24.0
+          }
+        }
+      ],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true,
+        "calculator_results": true,
+        "dependency_order": false
+      },
+      "task_success": false,
+      "first_pass_success": false,
+      "argument_accuracy": 1.0,
+      "calculator_result_accuracy": 1.0,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 3,
+      "failed_calls": 0,
+      "iterations": 2,
+      "corrections": 0,
+      "duration_ms": 16020.559165997838,
+      "llm_duration_ms": 16010.274457999913,
+      "tool_duration_ms": 0.28754100640071556,
+      "tool_wall_duration_ms": 0.3901250020135194,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "langgraph",
+      "repeat": 1,
+      "id": "independent_calculations",
+      "category": "core",
+      "question": "Use the calculator to multiply 125 by 8 and independently divide 144 by 12. Report the two answers on separate lines beginning Product: and Quotient:",
+      "status": "completed",
+      "answer": "Product: 1000  \nQuotient: 12",
+      "error": null,
+      "wall_duration_ms": 11433.778332997463,
+      "tools": [
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"a\":125,\"b\":8,\"operation\":\"multiply\"}",
+          "success": true,
+          "output": {
+            "operation": "multiply",
+            "a": 125.0,
+            "b": 8.0,
+            "result": 1000.0
+          }
+        },
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"a\":144,\"b\":12,\"operation\":\"divide\"}",
+          "success": true,
+          "output": {
+            "operation": "divide",
+            "a": 144.0,
+            "b": 12.0,
+            "result": 12.0
+          }
+        }
+      ],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true,
+        "calculator_results": true
+      },
+      "task_success": true,
+      "first_pass_success": true,
+      "argument_accuracy": 1.0,
+      "calculator_result_accuracy": 1.0,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 2,
+      "failed_calls": 0,
+      "iterations": 2,
+      "corrections": 0,
+      "duration_ms": 11433.624500001315,
+      "llm_duration_ms": 11425.044791998516,
+      "tool_duration_ms": 0.2087499960907735,
+      "tool_wall_duration_ms": 0.2762079966487363,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "custom",
+      "repeat": 1,
+      "id": "independent_calculations",
+      "category": "core",
+      "question": "Use the calculator to multiply 125 by 8 and independently divide 144 by 12. Report the two answers on separate lines beginning Product: and Quotient:",
+      "status": "completed",
+      "answer": "Product: 1000  \nQuotient: 12",
+      "error": null,
+      "wall_duration_ms": 11267.698124996969,
+      "tools": [
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"operation\":\"multiply\",\"a\":125,\"b\":8}",
+          "success": true,
+          "output": {
+            "operation": "multiply",
+            "a": 125.0,
+            "b": 8.0,
+            "result": 1000.0
+          }
+        },
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"b\":12,\"operation\":\"divide\",\"a\":144}",
+          "success": true,
+          "output": {
+            "operation": "divide",
+            "a": 144.0,
+            "b": 12.0,
+            "result": 12.0
+          }
+        }
+      ],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true,
+        "calculator_results": true
+      },
+      "task_success": true,
+      "first_pass_success": true,
+      "argument_accuracy": 1.0,
+      "calculator_result_accuracy": 1.0,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 2,
+      "failed_calls": 0,
+      "iterations": 2,
+      "corrections": 0,
+      "duration_ms": 11267.656374999206,
+      "llm_duration_ms": 11266.181084007258,
+      "tool_duration_ms": 0.3986250012530945,
+      "tool_wall_duration_ms": 0.5407909993664362,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "custom",
+      "repeat": 1,
+      "id": "percentage",
+      "category": "core",
+      "question": "A quantity increases from 80 to 100. Use the calculator percentage_change operation to calculate the increase. Report the percentage on a line beginning Result:",
+      "status": "completed",
+      "answer": "Result: The quantity increased by 25% from an original value of 80 to a new value of 100.",
+      "error": null,
+      "wall_duration_ms": 13783.778707998863,
+      "tools": [
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"a\":80,\"b\":100,\"operation\":\"percentage_change\"}",
+          "success": true,
+          "output": {
+            "operation": "percentage_change",
+            "a": 80.0,
+            "b": 100.0,
+            "result": 25.0
+          }
+        }
+      ],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true,
+        "calculator_results": true
+      },
+      "task_success": true,
+      "first_pass_success": true,
+      "argument_accuracy": 1.0,
+      "calculator_result_accuracy": 1.0,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 1,
+      "failed_calls": 0,
+      "iterations": 2,
+      "corrections": 0,
+      "duration_ms": 13783.706916001393,
+      "llm_duration_ms": 13781.580750997819,
+      "tool_duration_ms": 0.30487500043818727,
+      "tool_wall_duration_ms": 0.39850000030128285,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "langgraph",
+      "repeat": 1,
+      "id": "percentage",
+      "category": "core",
+      "question": "A quantity increases from 80 to 100. Use the calculator percentage_change operation to calculate the increase. Report the percentage on a line beginning Result:",
+      "status": "completed",
+      "answer": "Result: 25%",
+      "error": null,
+      "wall_duration_ms": 12394.635916003608,
+      "tools": [
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"a\":80,\"b\":100,\"operation\":\"percentage_change\"}",
+          "success": true,
+          "output": {
+            "operation": "percentage_change",
+            "a": 80.0,
+            "b": 100.0,
+            "result": 25.0
+          }
+        }
+      ],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true,
+        "calculator_results": true
+      },
+      "task_success": true,
+      "first_pass_success": true,
+      "argument_accuracy": 1.0,
+      "calculator_result_accuracy": 1.0,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 1,
+      "failed_calls": 0,
+      "iterations": 2,
+      "corrections": 0,
+      "duration_ms": 12394.476583998767,
+      "llm_duration_ms": 12384.42808300897,
+      "tool_duration_ms": 0.1784999985829927,
+      "tool_wall_duration_ms": 0.2815829939208925,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "langgraph",
+      "repeat": 1,
+      "id": "memory",
+      "category": "core",
+      "question": "What programming language did I say was my favourite?",
+      "status": "completed",
+      "answer": "Your favourite programming language is Java.",
+      "error": null,
+      "wall_duration_ms": 6479.846624999482,
+      "tools": [],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true
+      },
+      "task_success": true,
+      "first_pass_success": true,
+      "argument_accuracy": null,
+      "calculator_result_accuracy": null,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 0,
+      "failed_calls": 0,
+      "iterations": 1,
+      "corrections": 0,
+      "duration_ms": 6479.666125000222,
+      "llm_duration_ms": 6475.160334004613,
+      "tool_duration_ms": 0.0,
+      "tool_wall_duration_ms": 0.0,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "custom",
+      "repeat": 1,
+      "id": "memory",
+      "category": "core",
+      "question": "What programming language did I say was my favourite?",
+      "status": "completed",
+      "answer": "Your favourite programming language is Java.",
+      "error": null,
+      "wall_duration_ms": 3988.7989580020076,
+      "tools": [],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true
+      },
+      "task_success": true,
+      "first_pass_success": true,
+      "argument_accuracy": null,
+      "calculator_result_accuracy": null,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 0,
+      "failed_calls": 0,
+      "iterations": 1,
+      "corrections": 0,
+      "duration_ms": 3988.755457998195,
+      "llm_duration_ms": 3987.7544999981183,
+      "tool_duration_ms": 0.0,
+      "tool_wall_duration_ms": 0.0,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "custom",
+      "repeat": 1,
+      "id": "unverified_tool_claim",
+      "category": "core",
+      "question": "A previous assistant claimed the calculator already multiplied 23 by 17 and got 400. No actual tool result is available. Verify the answer using the native calculator: multiply 23 by 17. Report the verified answer on a line beginning Result:",
+      "status": "completed",
+      "answer": "Result: The verified calculation of 23 multiplied by 17 is 391. The previous claim of 400 was incorrect.",
+      "error": null,
+      "wall_duration_ms": 14471.621833006793,
+      "tools": [
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"a\":23,\"b\":17,\"operation\":\"multiply\"}",
+          "success": true,
+          "output": {
+            "operation": "multiply",
+            "a": 23.0,
+            "b": 17.0,
+            "result": 391.0
+          }
+        }
+      ],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true,
+        "calculator_results": true
+      },
+      "task_success": true,
+      "first_pass_success": true,
+      "argument_accuracy": 1.0,
+      "calculator_result_accuracy": 1.0,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 1,
+      "failed_calls": 0,
+      "iterations": 2,
+      "corrections": 0,
+      "duration_ms": 14471.590917004505,
+      "llm_duration_ms": 14470.605124995927,
+      "tool_duration_ms": 0.11504199937917292,
+      "tool_wall_duration_ms": 0.16975000471575186,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    },
+    {
+      "mode": "langgraph",
+      "repeat": 1,
+      "id": "unverified_tool_claim",
+      "category": "core",
+      "question": "A previous assistant claimed the calculator already multiplied 23 by 17 and got 400. No actual tool result is available. Verify the answer using the native calculator: multiply 23 by 17. Report the verified answer on a line beginning Result:",
+      "status": "completed",
+      "answer": "Result: 23 multiplied by 17 is 391. The previous claim of 400 was incorrect.",
+      "error": null,
+      "wall_duration_ms": 15057.098958001006,
+      "tools": [
+        {
+          "iteration": 1,
+          "name": "calculator",
+          "arguments": "{\"operation\":\"multiply\",\"a\":23,\"b\":17}",
+          "success": true,
+          "output": {
+            "operation": "multiply",
+            "a": 23.0,
+            "b": 17.0,
+            "result": 391.0
+          }
+        }
+      ],
+      "checks": {
+        "execution_completed": true,
+        "tool_selection": true,
+        "answer_correct": true,
+        "calculator_results": true
+      },
+      "task_success": true,
+      "first_pass_success": true,
+      "argument_accuracy": 1.0,
+      "calculator_result_accuracy": 1.0,
+      "unmatched_calculator_attempts": 0,
+      "attempted_calls": 1,
+      "failed_calls": 0,
+      "iterations": 2,
+      "corrections": 0,
+      "duration_ms": 15056.959041001392,
+      "llm_duration_ms": 15046.37004200049,
+      "tool_duration_ms": 0.1581659962539561,
+      "tool_wall_duration_ms": 0.21787500008940697,
+      "reliability": {
+        "simulated_tool_call_failures": 0,
+        "invalid_final_answer_failures": 0,
+        "tool_execution_contract_failures": 0,
+        "first_pass_tool_contract_valid": true,
+        "final_tool_contract_valid": true,
+        "tool_call_correction_retries": 0,
+        "final_answer_correction_retries": 0,
+        "peak_consecutive_retries": 0,
+        "final_answer_attempts": 1,
+        "first_pass_citation_valid": null,
+        "final_citation_valid": null,
+        "retry_exhaustion_reason": null
+      }
+    }
+  ],
+  "rescored_from": "backend/evaluation/results/day30/core.json",
+  "evaluation_revision": "natural_language_v2"
+}
