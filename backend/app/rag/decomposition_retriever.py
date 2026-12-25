@@ -1,3 +1,5 @@
+from datetime import date
+from backend.app.rag.evidence_plan import EvidenceBatch, build_evidence_batch
 from backend.app.rag.metadata_filters import MetadataFilters
 import logging
 import re
@@ -39,29 +41,8 @@ class DecompositionRetriever:
         result_lists: Sequence[Sequence[ResultT]],
         top_k: int,
     ) -> list[ResultT]:
-        if top_k <= 0:
-            raise ValueError(
-                "top_k must be positive"
-            )
-        merged: list[ResultT] = []
-        seen: set[str] = set()
-        max_length = max(
-            (len(results) for results in result_lists),
-            default=0,
-        )
-        for rank in range(max_length):
-            for results in result_lists:
-                if rank >= len(results):
-                    continue
-                result = results[rank]
-                chunk_id = str(result.chunk.id)
-                if chunk_id in seen:
-                    continue
-                seen.add(chunk_id)
-                merged.append(result)
-                if len(merged) >= top_k:
-                    return merged
-        return merged
+        return build_evidence_batch(result_lists, top_k)
+
     @classmethod
     def _prioritize_year_matches(
         cls,
@@ -75,19 +56,24 @@ class DecompositionRetriever:
         # subquery targets exactly one year.
         if len(years) != 1:
             return results
-        year = next(iter(years))
+        year = int(next(iter(years)))
+        start = date(year, 1, 1)
+        end = date(year + 1, 1, 1)
         matching = []
         remaining = []
         for result in results:
-            source_years = set(
-                cls.YEAR_PATTERN.findall(
-                    result.chunk.source or ""
-                )
+            # Explicit metadata only. A filename containing a year is not
+            # proof of validity. Unknown metadata remains in retrieval order.
+            effective_from = getattr(result.chunk, "effective_from", None)
+            effective_to = getattr(result.chunk, "effective_to", None)
+            eligible = (
+                isinstance(effective_from, date)
+                and effective_from < end
+                and (effective_to is None or (
+                    isinstance(effective_to, date) and effective_to > start
+                ))
             )
-            if source_years == {year}:
-                matching.append(result)
-            else:
-                remaining.append(result)
+            (matching if eligible else remaining).append(result)
         return matching + remaining
     async def search(
         self,
@@ -180,16 +166,17 @@ class DecompositionRetriever:
                 len(results),
             )
             result_lists.append(results)
-        merged = self._merge_results(
+        merged = build_evidence_batch(
             result_lists=result_lists,
             top_k=top_k,
+            labels=subqueries,
         )
         if not merged:
             logger.info(
                 "Decomposition returned no results. "
                 "Using original query."
             )
-            return await self.retriever.search(
+            fallback = await self.retriever.search(
                 query=query,
                 top_k=top_k,
                 source=source,
@@ -197,6 +184,12 @@ class DecompositionRetriever:
                 page_number=page_number,
                 threshold=threshold,
                 **({"filters": filters} if filters is not None else {}),
+            )
+            # Preserve compatibility for direct search callers, but do not
+            # mislabel this unverified fallback as subquery coverage.
+            fallback = list(fallback)
+            return EvidenceBatch(
+                fallback[:top_k], fallback, merged.groups, top_k,
             )
         logger.info(
             "Decomposition merged %d unique chunks",

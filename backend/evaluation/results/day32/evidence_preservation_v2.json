@@ -1,0 +1,2408 @@
+{
+  "top_k": 5,
+  "queries": 15,
+  "avg_shared_retrieval_ms": 1445.4387390015956,
+  "retrieval": [
+    {
+      "id": "dq01",
+      "query": "What is the domestic hotel reimbursement cap and the deadline for submitting travel expense claims after returning?",
+      "latency_ms": 3884.68808302423,
+      "candidate_count": 8,
+      "baseline_top_k_ids": [
+        "353910f5-9956-4bd8-8044-8d34ec909d79",
+        "3c53643c-60a6-46a1-a1de-974b1236b130",
+        "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6",
+        "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+        "5441b7b9-6416-4d4d-8304-6399b72756c5"
+      ],
+      "coverage_aware_top_k_ids": [
+        "353910f5-9956-4bd8-8044-8d34ec909d79",
+        "3c53643c-60a6-46a1-a1de-974b1236b130",
+        "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6",
+        "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+        "5441b7b9-6416-4d4d-8304-6399b72756c5"
+      ],
+      "required_groups": [
+        {
+          "label": "What is the domestic hotel reimbursement cap?",
+          "candidate_ids": [
+            "1559485e-2774-4f42-8bca-935c61e18fb7",
+            "353910f5-9956-4bd8-8044-8d34ec909d79",
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6"
+          ],
+          "ranked_candidate_ids": [
+            "353910f5-9956-4bd8-8044-8d34ec909d79",
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "1559485e-2774-4f42-8bca-935c61e18fb7"
+          ]
+        },
+        {
+          "label": "What is the deadline for submitting travel expense claims after returning?",
+          "candidate_ids": [
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+            "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+            "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6"
+          ],
+          "ranked_candidate_ids": [
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6",
+            "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq02",
+      "query": "When are performance reviews conducted and what is the standard notice period for permanent employees?",
+      "latency_ms": 1154.19987498899,
+      "candidate_count": 10,
+      "baseline_top_k_ids": [
+        "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+        "18fc17c8-c809-4ede-a6c6-525218926079",
+        "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+        "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+        "f150c0d4-1c0d-467d-af20-ad1529ba5bb7"
+      ],
+      "coverage_aware_top_k_ids": [
+        "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+        "18fc17c8-c809-4ede-a6c6-525218926079",
+        "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+        "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+        "f150c0d4-1c0d-467d-af20-ad1529ba5bb7"
+      ],
+      "required_groups": [
+        {
+          "label": "When are performance reviews conducted?",
+          "candidate_ids": [
+            "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+            "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+            "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+            "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+            "f150c0d4-1c0d-467d-af20-ad1529ba5bb7"
+          ],
+          "ranked_candidate_ids": [
+            "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+            "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+            "f150c0d4-1c0d-467d-af20-ad1529ba5bb7",
+            "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+            "e951f20c-c98c-43b2-81f1-e2c0d4e45484"
+          ]
+        },
+        {
+          "label": "What is the standard notice period for permanent employees?",
+          "candidate_ids": [
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "18fc17c8-c809-4ede-a6c6-525218926079",
+            "5456e1ab-6098-4bad-b837-df9e267979ac",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+          ],
+          "ranked_candidate_ids": [
+            "18fc17c8-c809-4ede-a6c6-525218926079",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "5456e1ab-6098-4bad-b837-df9e267979ac",
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq03",
+      "query": "What is the standard laptop replacement cycle and when must vendor security assessments be renewed?",
+      "latency_ms": 1139.8258749977686,
+      "candidate_count": 10,
+      "baseline_top_k_ids": [
+        "1fa0c274-1144-42c9-a9b0-90251e64903a",
+        "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+        "b6231967-19da-4c73-934d-34dcb3d419a4",
+        "7660433e-d4fb-48d9-96fe-c370e9f64765",
+        "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+      ],
+      "coverage_aware_top_k_ids": [
+        "1fa0c274-1144-42c9-a9b0-90251e64903a",
+        "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+        "b6231967-19da-4c73-934d-34dcb3d419a4",
+        "7660433e-d4fb-48d9-96fe-c370e9f64765",
+        "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+      ],
+      "required_groups": [
+        {
+          "label": "What is the standard laptop replacement cycle?",
+          "candidate_ids": [
+            "18fc17c8-c809-4ede-a6c6-525218926079",
+            "1fa0c274-1144-42c9-a9b0-90251e64903a",
+            "5456e1ab-6098-4bad-b837-df9e267979ac",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "b6231967-19da-4c73-934d-34dcb3d419a4"
+          ],
+          "ranked_candidate_ids": [
+            "1fa0c274-1144-42c9-a9b0-90251e64903a",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "5456e1ab-6098-4bad-b837-df9e267979ac",
+            "18fc17c8-c809-4ede-a6c6-525218926079"
+          ]
+        },
+        {
+          "label": "When must vendor security assessments be renewed?",
+          "candidate_ids": [
+            "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+            "7660433e-d4fb-48d9-96fe-c370e9f64765",
+            "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "f6e5d87c-d265-4c96-b0d3-29538dacb266"
+          ],
+          "ranked_candidate_ids": [
+            "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+            "7660433e-d4fb-48d9-96fe-c370e9f64765",
+            "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "7902e9ec-f80b-44e7-b2f4-58218826b06d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq04",
+      "query": "How long must applicant records be retained after hiring ends, and can employees get reimbursed for passing a professional exam?",
+      "latency_ms": 1305.1965000049677,
+      "candidate_count": 10,
+      "baseline_top_k_ids": [
+        "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+        "5441b7b9-6416-4d4d-8304-6399b72756c5",
+        "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+        "1559485e-2774-4f42-8bca-935c61e18fb7",
+        "0ac686d1-a1e0-412e-a3b8-6317181a7c53"
+      ],
+      "coverage_aware_top_k_ids": [
+        "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+        "5441b7b9-6416-4d4d-8304-6399b72756c5",
+        "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+        "1559485e-2774-4f42-8bca-935c61e18fb7",
+        "0ac686d1-a1e0-412e-a3b8-6317181a7c53"
+      ],
+      "required_groups": [
+        {
+          "label": "How long must applicant records be retained after hiring ends?",
+          "candidate_ids": [
+            "0ac686d1-a1e0-412e-a3b8-6317181a7c53",
+            "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+          ],
+          "ranked_candidate_ids": [
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+            "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+            "0ac686d1-a1e0-412e-a3b8-6317181a7c53",
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+          ]
+        },
+        {
+          "label": "Can employees get reimbursed for passing a professional exam?",
+          "candidate_ids": [
+            "1559485e-2774-4f42-8bca-935c61e18fb7",
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6"
+          ],
+          "ranked_candidate_ids": [
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "1559485e-2774-4f42-8bca-935c61e18fb7",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq05",
+      "query": "How often can employees access private counseling at company expense, and how far in advance must a new starter's computer be requested?",
+      "latency_ms": 1339.184624986956,
+      "candidate_count": 10,
+      "baseline_top_k_ids": [
+        "3c53643c-60a6-46a1-a1de-974b1236b130",
+        "bad3fc79-83f4-4266-826a-fd230f68c882",
+        "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+        "31b0de72-d976-4353-a026-a087f439518f",
+        "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+      ],
+      "coverage_aware_top_k_ids": [
+        "3c53643c-60a6-46a1-a1de-974b1236b130",
+        "bad3fc79-83f4-4266-826a-fd230f68c882",
+        "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+        "31b0de72-d976-4353-a026-a087f439518f",
+        "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+      ],
+      "required_groups": [
+        {
+          "label": "How often can employees access private counseling at company expense?",
+          "candidate_ids": [
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+          ],
+          "ranked_candidate_ids": [
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "892d36d7-e1c6-452b-84ff-7200ab08bb2b"
+          ]
+        },
+        {
+          "label": "How far in advance must a new starter's computer be requested?",
+          "candidate_ids": [
+            "3198dedc-00fd-422b-bf75-39494cc36e24",
+            "31b0de72-d976-4353-a026-a087f439518f",
+            "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+            "7c9cf917-0d7b-4d7f-a962-b1ee21020c72",
+            "bad3fc79-83f4-4266-826a-fd230f68c882"
+          ],
+          "ranked_candidate_ids": [
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "31b0de72-d976-4353-a026-a087f439518f",
+            "3198dedc-00fd-422b-bf75-39494cc36e24",
+            "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+            "7c9cf917-0d7b-4d7f-a962-b1ee21020c72"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq06",
+      "query": "How soon must suspicious emails be reported to the cyber team, and when is company login access revoked after an employee leaves?",
+      "latency_ms": 2474.3531249987427,
+      "candidate_count": 11,
+      "baseline_top_k_ids": [
+        "31b0de72-d976-4353-a026-a087f439518f",
+        "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+        "18fc17c8-c809-4ede-a6c6-525218926079",
+        "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+        "8a6ee49b-7df4-460e-a112-42697fe6b45d"
+      ],
+      "coverage_aware_top_k_ids": [
+        "31b0de72-d976-4353-a026-a087f439518f",
+        "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+        "18fc17c8-c809-4ede-a6c6-525218926079",
+        "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+        "8a6ee49b-7df4-460e-a112-42697fe6b45d"
+      ],
+      "required_groups": [
+        {
+          "label": "What is the company's policy on reporting suspicious emails to the cyber team?",
+          "candidate_ids": [
+            "31b0de72-d976-4353-a026-a087f439518f",
+            "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+            "8a6ee49b-7df4-460e-a112-42697fe6b45d",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "bad3fc79-83f4-4266-826a-fd230f68c882"
+          ],
+          "ranked_candidate_ids": [
+            "31b0de72-d976-4353-a026-a087f439518f",
+            "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+            "8a6ee49b-7df4-460e-a112-42697fe6b45d",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "bad3fc79-83f4-4266-826a-fd230f68c882"
+          ]
+        },
+        {
+          "label": "How soon must suspicious emails be reported to the cyber team?",
+          "candidate_ids": [
+            "31b0de72-d976-4353-a026-a087f439518f",
+            "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+            "8a6ee49b-7df4-460e-a112-42697fe6b45d",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "bad3fc79-83f4-4266-826a-fd230f68c882"
+          ],
+          "ranked_candidate_ids": [
+            "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+            "31b0de72-d976-4353-a026-a087f439518f",
+            "8a6ee49b-7df4-460e-a112-42697fe6b45d",
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "b6231967-19da-4c73-934d-34dcb3d419a4"
+          ]
+        },
+        {
+          "label": "What is the company's policy on revoking company login access after an employee leaves?",
+          "candidate_ids": [
+            "18fc17c8-c809-4ede-a6c6-525218926079",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+          ],
+          "ranked_candidate_ids": [
+            "18fc17c8-c809-4ede-a6c6-525218926079",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+          ]
+        },
+        {
+          "label": "When is company login access revoked after an employee leaves?",
+          "candidate_ids": [
+            "18fc17c8-c809-4ede-a6c6-525218926079",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "5456e1ab-6098-4bad-b837-df9e267979ac",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+          ],
+          "ranked_candidate_ids": [
+            "18fc17c8-c809-4ede-a6c6-525218926079",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "5456e1ab-6098-4bad-b837-df9e267979ac",
+            "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq07",
+      "query": "What is the target annual bonus percentage for grade G5 and the annual home office equipment reimbursement cap?",
+      "latency_ms": 1280.5315839941613,
+      "candidate_count": 9,
+      "baseline_top_k_ids": [
+        "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+        "5441b7b9-6416-4d4d-8304-6399b72756c5",
+        "f2a487d8-13ff-4042-bb7d-98214f1329c8",
+        "1559485e-2774-4f42-8bca-935c61e18fb7",
+        "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0"
+      ],
+      "coverage_aware_top_k_ids": [
+        "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+        "5441b7b9-6416-4d4d-8304-6399b72756c5",
+        "f2a487d8-13ff-4042-bb7d-98214f1329c8",
+        "1559485e-2774-4f42-8bca-935c61e18fb7",
+        "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0"
+      ],
+      "required_groups": [
+        {
+          "label": "What is the target annual bonus percentage for grade G5?",
+          "candidate_ids": [
+            "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+            "f2a487d8-13ff-4042-bb7d-98214f1329c8"
+          ],
+          "ranked_candidate_ids": [
+            "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+            "f2a487d8-13ff-4042-bb7d-98214f1329c8",
+            "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "b6231967-19da-4c73-934d-34dcb3d419a4"
+          ]
+        },
+        {
+          "label": "What is the annual home office equipment reimbursement cap?",
+          "candidate_ids": [
+            "1559485e-2774-4f42-8bca-935c61e18fb7",
+            "353910f5-9956-4bd8-8044-8d34ec909d79",
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5"
+          ],
+          "ranked_candidate_ids": [
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "1559485e-2774-4f42-8bca-935c61e18fb7",
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "353910f5-9956-4bd8-8044-8d34ec909d79"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq08",
+      "query": "How much family health insurance coverage is provided per policy year, and what purchase amount requires finance director approval?",
+      "latency_ms": 1362.847459007753,
+      "candidate_count": 10,
+      "baseline_top_k_ids": [
+        "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+        "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+        "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+        "7660433e-d4fb-48d9-96fe-c370e9f64765",
+        "e9eff8bc-4497-4f60-b645-1fe5a1734dff"
+      ],
+      "coverage_aware_top_k_ids": [
+        "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+        "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+        "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+        "7660433e-d4fb-48d9-96fe-c370e9f64765",
+        "e9eff8bc-4497-4f60-b645-1fe5a1734dff"
+      ],
+      "required_groups": [
+        {
+          "label": "What is the amount of family health insurance coverage provided per policy year?",
+          "candidate_ids": [
+            "1559485e-2774-4f42-8bca-935c61e18fb7",
+            "353910f5-9956-4bd8-8044-8d34ec909d79",
+            "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+            "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+            "e9eff8bc-4497-4f60-b645-1fe5a1734dff"
+          ],
+          "ranked_candidate_ids": [
+            "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+            "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+            "e9eff8bc-4497-4f60-b645-1fe5a1734dff",
+            "353910f5-9956-4bd8-8044-8d34ec909d79",
+            "1559485e-2774-4f42-8bca-935c61e18fb7"
+          ]
+        },
+        {
+          "label": "What is the purchase amount that requires finance director approval?",
+          "candidate_ids": [
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "7660433e-d4fb-48d9-96fe-c370e9f64765",
+            "f6e5d87c-d265-4c96-b0d3-29538dacb266"
+          ],
+          "ranked_candidate_ids": [
+            "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+            "7660433e-d4fb-48d9-96fe-c370e9f64765",
+            "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "3c53643c-60a6-46a1-a1de-974b1236b130"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq09",
+      "query": "Compare paid annual leave entitlements and carry-forward limits between 2026 and 2027.",
+      "latency_ms": 114.08683401532471,
+      "candidate_count": 6,
+      "baseline_top_k_ids": [
+        "0ee2305c-0aca-4c86-95ee-36eea8545242",
+        "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+        "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+        "0d5e421f-59c4-430f-af92-1481c3241db4",
+        "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+      ],
+      "coverage_aware_top_k_ids": [
+        "0ee2305c-0aca-4c86-95ee-36eea8545242",
+        "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+        "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+        "0d5e421f-59c4-430f-af92-1481c3241db4",
+        "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+      ],
+      "required_groups": [
+        {
+          "label": "Compare paid annual leave entitlements and carry-forward limits between 2026 and 2027. [leave_policy: 2026-01-01 to 2027-01-01]",
+          "candidate_ids": [
+            "0ee2305c-0aca-4c86-95ee-36eea8545242",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+          ],
+          "ranked_candidate_ids": [
+            "0ee2305c-0aca-4c86-95ee-36eea8545242",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+          ]
+        },
+        {
+          "label": "Compare paid annual leave entitlements and carry-forward limits between 2026 and 2027. [leave_policy: 2027-01-01 to 2028-01-01]",
+          "candidate_ids": [
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+          ],
+          "ranked_candidate_ids": [
+            "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq10",
+      "query": "What is the sick leave allowance and medical certification threshold in 2027, and how many weeks of parental leave are available to eligible primary caregivers in 2026?",
+      "latency_ms": 232.36999998334795,
+      "candidate_count": 6,
+      "baseline_top_k_ids": [
+        "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+        "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+        "0d5e421f-59c4-430f-af92-1481c3241db4",
+        "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+        "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+      ],
+      "coverage_aware_top_k_ids": [
+        "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+        "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+        "0d5e421f-59c4-430f-af92-1481c3241db4",
+        "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+        "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+      ],
+      "required_groups": [
+        {
+          "label": "What is the sick leave allowance and medical certification threshold in 2027 [leave_policy: 2027-01-01 to 2028-01-01]",
+          "candidate_ids": [
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+          ],
+          "ranked_candidate_ids": [
+            "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+          ]
+        },
+        {
+          "label": "how many weeks of parental leave are available to eligible primary caregivers in 2026? [leave_policy: 2026-01-01 to 2027-01-01]",
+          "candidate_ids": [
+            "0ee2305c-0aca-4c86-95ee-36eea8545242",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+          ],
+          "ranked_candidate_ids": [
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+            "0ee2305c-0aca-4c86-95ee-36eea8545242"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq11",
+      "query": "What is the RPO for critical payment services and what are the P1 incident acknowledgement and restoration SLA targets?",
+      "latency_ms": 2117.4327499757055,
+      "candidate_count": 6,
+      "baseline_top_k_ids": [
+        "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+        "cdd011af-7466-485e-92b3-240213c5f23c",
+        "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+        "b6231967-19da-4c73-934d-34dcb3d419a4",
+        "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+      ],
+      "coverage_aware_top_k_ids": [
+        "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+        "cdd011af-7466-485e-92b3-240213c5f23c",
+        "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+        "b6231967-19da-4c73-934d-34dcb3d419a4",
+        "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+      ],
+      "required_groups": [
+        {
+          "label": "What is the Recovery Point Objective (RPO) for critical payment services?",
+          "candidate_ids": [
+            "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+            "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+            "cdd011af-7466-485e-92b3-240213c5f23c"
+          ],
+          "ranked_candidate_ids": [
+            "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+            "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+            "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "cdd011af-7466-485e-92b3-240213c5f23c"
+          ]
+        },
+        {
+          "label": "What are the P1 incident acknowledgement targets for critical payment services?",
+          "candidate_ids": [
+            "1fa0c274-1144-42c9-a9b0-90251e64903a",
+            "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+            "cdd011af-7466-485e-92b3-240213c5f23c"
+          ],
+          "ranked_candidate_ids": [
+            "cdd011af-7466-485e-92b3-240213c5f23c",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "1fa0c274-1144-42c9-a9b0-90251e64903a",
+            "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+            "a25d5558-cd1a-475b-9f31-6f2c12b2ae53"
+          ]
+        },
+        {
+          "label": "What are the P1 incident restoration Service Level Agreement (SLA) targets for critical payment services?",
+          "candidate_ids": [
+            "1fa0c274-1144-42c9-a9b0-90251e64903a",
+            "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+            "cdd011af-7466-485e-92b3-240213c5f23c"
+          ],
+          "ranked_candidate_ids": [
+            "cdd011af-7466-485e-92b3-240213c5f23c",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "1fa0c274-1144-42c9-a9b0-90251e64903a",
+            "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+            "a25d5558-cd1a-475b-9f31-6f2c12b2ae53"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq12",
+      "query": "What is the RTO for critical payment services and how many WFH days per week are permitted with manager approval?",
+      "latency_ms": 1343.4662500221748,
+      "candidate_count": 10,
+      "baseline_top_k_ids": [
+        "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+        "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+        "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+        "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+        "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+      ],
+      "coverage_aware_top_k_ids": [
+        "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+        "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+        "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+        "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+        "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+      ],
+      "required_groups": [
+        {
+          "label": "What is the RTO for critical payment services?",
+          "candidate_ids": [
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+            "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+          ],
+          "ranked_candidate_ids": [
+            "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+            "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+            "c26b7b22-5b14-4915-85db-6ed4bd931d06",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "3c53643c-60a6-46a1-a1de-974b1236b130"
+          ]
+        },
+        {
+          "label": "How many WFH days per week are permitted with manager approval?",
+          "candidate_ids": [
+            "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+            "79a27206-5255-4917-a4d6-15f257690e43",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+            "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+            "bad3fc79-83f4-4266-826a-fd230f68c882"
+          ],
+          "ranked_candidate_ids": [
+            "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+            "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+            "79a27206-5255-4917-a4d6-15f257690e43",
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq13",
+      "query": "What are the domestic hotel reimbursement cap, grade G5 target annual bonus percentage and annual family health insurance coverage?",
+      "latency_ms": 1689.0570420073345,
+      "candidate_count": 15,
+      "baseline_top_k_ids": [
+        "353910f5-9956-4bd8-8044-8d34ec909d79",
+        "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+        "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+        "3c53643c-60a6-46a1-a1de-974b1236b130",
+        "f2a487d8-13ff-4042-bb7d-98214f1329c8"
+      ],
+      "coverage_aware_top_k_ids": [
+        "353910f5-9956-4bd8-8044-8d34ec909d79",
+        "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+        "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+        "3c53643c-60a6-46a1-a1de-974b1236b130",
+        "f2a487d8-13ff-4042-bb7d-98214f1329c8"
+      ],
+      "required_groups": [
+        {
+          "label": "What is the domestic hotel reimbursement cap?",
+          "candidate_ids": [
+            "1559485e-2774-4f42-8bca-935c61e18fb7",
+            "353910f5-9956-4bd8-8044-8d34ec909d79",
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6"
+          ],
+          "ranked_candidate_ids": [
+            "353910f5-9956-4bd8-8044-8d34ec909d79",
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "1559485e-2774-4f42-8bca-935c61e18fb7"
+          ]
+        },
+        {
+          "label": "What is the target annual bonus percentage for grade G5?",
+          "candidate_ids": [
+            "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+            "f2a487d8-13ff-4042-bb7d-98214f1329c8"
+          ],
+          "ranked_candidate_ids": [
+            "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+            "f2a487d8-13ff-4042-bb7d-98214f1329c8",
+            "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "b6231967-19da-4c73-934d-34dcb3d419a4"
+          ]
+        },
+        {
+          "label": "What is the annual family health insurance coverage?",
+          "candidate_ids": [
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+            "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+            "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+            "e9eff8bc-4497-4f60-b645-1fe5a1734dff"
+          ],
+          "ranked_candidate_ids": [
+            "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+            "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+            "e9eff8bc-4497-4f60-b645-1fe5a1734dff",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq14",
+      "query": "Explain when performance reviews occur, the standard notice period for permanent employees and the standard laptop replacement cycle.",
+      "latency_ms": 1763.4150410012808,
+      "candidate_count": 12,
+      "baseline_top_k_ids": [
+        "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+        "18fc17c8-c809-4ede-a6c6-525218926079",
+        "b6231967-19da-4c73-934d-34dcb3d419a4",
+        "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+        "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+      ],
+      "coverage_aware_top_k_ids": [
+        "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+        "18fc17c8-c809-4ede-a6c6-525218926079",
+        "b6231967-19da-4c73-934d-34dcb3d419a4",
+        "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+        "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+      ],
+      "required_groups": [
+        {
+          "label": "When do performance reviews typically occur for employees?",
+          "candidate_ids": [
+            "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+            "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+            "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+            "f150c0d4-1c0d-467d-af20-ad1529ba5bb7",
+            "f2a487d8-13ff-4042-bb7d-98214f1329c8"
+          ],
+          "ranked_candidate_ids": [
+            "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+            "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+            "f150c0d4-1c0d-467d-af20-ad1529ba5bb7",
+            "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0",
+            "f2a487d8-13ff-4042-bb7d-98214f1329c8"
+          ]
+        },
+        {
+          "label": "What is the standard notice period for permanent employees in this organization?",
+          "candidate_ids": [
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "18fc17c8-c809-4ede-a6c6-525218926079",
+            "5456e1ab-6098-4bad-b837-df9e267979ac",
+            "7c9cf917-0d7b-4d7f-a962-b1ee21020c72",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+          ],
+          "ranked_candidate_ids": [
+            "18fc17c8-c809-4ede-a6c6-525218926079",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "5456e1ab-6098-4bad-b837-df9e267979ac",
+            "7c9cf917-0d7b-4d7f-a962-b1ee21020c72",
+            "0d5e421f-59c4-430f-af92-1481c3241db4"
+          ]
+        },
+        {
+          "label": "What is the standard laptop replacement cycle for employees in this organization?",
+          "candidate_ids": [
+            "18fc17c8-c809-4ede-a6c6-525218926079",
+            "1fa0c274-1144-42c9-a9b0-90251e64903a",
+            "5456e1ab-6098-4bad-b837-df9e267979ac",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "b6231967-19da-4c73-934d-34dcb3d419a4"
+          ],
+          "ranked_candidate_ids": [
+            "b6231967-19da-4c73-934d-34dcb3d419a4",
+            "1fa0c274-1144-42c9-a9b0-90251e64903a",
+            "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+            "5456e1ab-6098-4bad-b837-df9e267979ac",
+            "18fc17c8-c809-4ede-a6c6-525218926079"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dq15",
+      "query": "Compare paid annual leave and carry-forward limits in 2026 and 2027, explain how many WFH days per week are permitted with manager approval, and whether employees can get reimbursed for passing a professional exam.",
+      "latency_ms": 480.9260420151986,
+      "candidate_count": 15,
+      "baseline_top_k_ids": [
+        "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+        "0d5e421f-59c4-430f-af92-1481c3241db4",
+        "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+        "5441b7b9-6416-4d4d-8304-6399b72756c5",
+        "0ee2305c-0aca-4c86-95ee-36eea8545242"
+      ],
+      "coverage_aware_top_k_ids": [
+        "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+        "0d5e421f-59c4-430f-af92-1481c3241db4",
+        "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+        "5441b7b9-6416-4d4d-8304-6399b72756c5",
+        "0ee2305c-0aca-4c86-95ee-36eea8545242"
+      ],
+      "required_groups": [
+        {
+          "label": "Compare paid annual leave and carry-forward limits in 2026 and 2027 [leave_policy: 2026-01-01 to 2027-01-01]",
+          "candidate_ids": [
+            "0ee2305c-0aca-4c86-95ee-36eea8545242",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+          ],
+          "ranked_candidate_ids": [
+            "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+            "0ee2305c-0aca-4c86-95ee-36eea8545242",
+            "242f20ec-04bf-4798-b008-34e44d7e9b3c"
+          ]
+        },
+        {
+          "label": "Compare paid annual leave and carry-forward limits in 2026 and 2027 [leave_policy: 2027-01-01 to 2028-01-01]",
+          "candidate_ids": [
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+          ],
+          "ranked_candidate_ids": [
+            "0d5e421f-59c4-430f-af92-1481c3241db4",
+            "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+          ]
+        },
+        {
+          "label": "explain how many WFH days per week are permitted with manager approval",
+          "candidate_ids": [
+            "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+            "79a27206-5255-4917-a4d6-15f257690e43",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608",
+            "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+            "bad3fc79-83f4-4266-826a-fd230f68c882"
+          ],
+          "ranked_candidate_ids": [
+            "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+            "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+            "79a27206-5255-4917-a4d6-15f257690e43",
+            "bad3fc79-83f4-4266-826a-fd230f68c882",
+            "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+          ]
+        },
+        {
+          "label": "whether employees can get reimbursed for passing a professional exam.",
+          "candidate_ids": [
+            "1559485e-2774-4f42-8bca-935c61e18fb7",
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6"
+          ],
+          "ranked_candidate_ids": [
+            "5441b7b9-6416-4d4d-8304-6399b72756c5",
+            "4b79f0c6-eec8-43bf-b52d-ae9b4c2ac935",
+            "1559485e-2774-4f42-8bca-935c61e18fb7",
+            "3c53643c-60a6-46a1-a1de-974b1236b130",
+            "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6"
+          ]
+        }
+      ]
+    }
+  ],
+  "budgets": {
+    "512": {
+      "baseline": {
+        "queries": 15,
+        "avg_ground_truth_coverage": 0.9166666666666666,
+        "full_ground_truth_rate": 0.8,
+        "tracked_queries": 15,
+        "avg_provenance_coverage": 0.9833333333333333,
+        "full_provenance_rate": 0.9333333333333333,
+        "avg_context_tokens": 450.4,
+        "empty_context_rate": 0,
+        "budget_violations": 0,
+        "avg_optimization_ms": 1.3443113246466964,
+        "records": [
+          {
+            "id": "dq01",
+            "query": "What is the domestic hotel reimbursement cap and the deadline for submitting travel expense claims after returning?",
+            "selected_chunk_ids": [
+              "353910f5-9956-4bd8-8044-8d34ec909d79",
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 454,
+            "budget_violation": false,
+            "optimization_ms": 2.3774579749442637
+          },
+          {
+            "id": "dq02",
+            "query": "When are performance reviews conducted and what is the standard notice period for permanent employees?",
+            "selected_chunk_ids": [
+              "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 400,
+            "budget_violation": false,
+            "optimization_ms": 1.21291697723791
+          },
+          {
+            "id": "dq03",
+            "query": "What is the standard laptop replacement cycle and when must vendor security assessments be renewed?",
+            "selected_chunk_ids": [
+              "1fa0c274-1144-42c9-a9b0-90251e64903a",
+              "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "7660433e-d4fb-48d9-96fe-c370e9f64765"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 448,
+            "budget_violation": false,
+            "optimization_ms": 1.411334000295028
+          },
+          {
+            "id": "dq04",
+            "query": "How long must applicant records be retained after hiring ends, and can employees get reimbursed for passing a professional exam?",
+            "selected_chunk_ids": [
+              "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+              "1559485e-2774-4f42-8bca-935c61e18fb7"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 441,
+            "budget_violation": false,
+            "optimization_ms": 1.2184589868411422
+          },
+          {
+            "id": "dq05",
+            "query": "How often can employees access private counseling at company expense, and how far in advance must a new starter's computer be requested?",
+            "selected_chunk_ids": [
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "bad3fc79-83f4-4266-826a-fd230f68c882",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "31b0de72-d976-4353-a026-a087f439518f"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 482,
+            "budget_violation": false,
+            "optimization_ms": 1.3988330028951168
+          },
+          {
+            "id": "dq06",
+            "query": "How soon must suspicious emails be reported to the cyber team, and when is company login access revoked after an employee leaves?",
+            "selected_chunk_ids": [
+              "31b0de72-d976-4353-a026-a087f439518f",
+              "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+              "18fc17c8-c809-4ede-a6c6-525218926079"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 406,
+            "budget_violation": false,
+            "optimization_ms": 1.2563749914988875
+          },
+          {
+            "id": "dq07",
+            "query": "What is the target annual bonus percentage for grade G5 and the annual home office equipment reimbursement cap?",
+            "selected_chunk_ids": [
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "f2a487d8-13ff-4042-bb7d-98214f1329c8",
+              "1559485e-2774-4f42-8bca-935c61e18fb7"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 445,
+            "budget_violation": false,
+            "optimization_ms": 1.203916996018961
+          },
+          {
+            "id": "dq08",
+            "query": "How much family health insurance coverage is provided per policy year, and what purchase amount requires finance director approval?",
+            "selected_chunk_ids": [
+              "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+              "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+              "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+              "7660433e-d4fb-48d9-96fe-c370e9f64765"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 511,
+            "budget_violation": false,
+            "optimization_ms": 1.189415983390063
+          },
+          {
+            "id": "dq09",
+            "query": "Compare paid annual leave entitlements and carry-forward limits between 2026 and 2027.",
+            "selected_chunk_ids": [
+              "0ee2305c-0aca-4c86-95ee-36eea8545242",
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+              "242f20ec-04bf-4798-b008-34e44d7e9b3c"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 464,
+            "budget_violation": false,
+            "optimization_ms": 1.2604589865077287
+          },
+          {
+            "id": "dq10",
+            "query": "What is the sick leave allowance and medical certification threshold in 2027, and how many weeks of parental leave are available to eligible primary caregivers in 2026?",
+            "selected_chunk_ids": [
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+              "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+              "0d5e421f-59c4-430f-af92-1481c3241db4"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 491,
+            "budget_violation": false,
+            "optimization_ms": 1.5297089994419366
+          },
+          {
+            "id": "dq11",
+            "query": "What is the RPO for critical payment services and what are the P1 incident acknowledgement and restoration SLA targets?",
+            "selected_chunk_ids": [
+              "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+              "cdd011af-7466-485e-92b3-240213c5f23c",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+              "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 484,
+            "budget_violation": false,
+            "optimization_ms": 1.2087080103810877
+          },
+          {
+            "id": "dq12",
+            "query": "What is the RTO for critical payment services and how many WFH days per week are permitted with manager approval?",
+            "selected_chunk_ids": [
+              "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 441,
+            "budget_violation": false,
+            "optimization_ms": 1.2549999810289592
+          },
+          {
+            "id": "dq13",
+            "query": "What are the domestic hotel reimbursement cap, grade G5 target annual bonus percentage and annual family health insurance coverage?",
+            "selected_chunk_ids": [
+              "353910f5-9956-4bd8-8044-8d34ec909d79",
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+              "c877a97f-80a6-475b-9e7b-6c053a58ca44"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 436,
+            "budget_violation": false,
+            "optimization_ms": 1.1515419755596668
+          },
+          {
+            "id": "dq14",
+            "query": "Explain when performance reviews occur, the standard notice period for permanent employees and the standard laptop replacement cycle.",
+            "selected_chunk_ids": [
+              "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "e859eee9-8b9c-48b7-8f3a-6113445ea91e"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 402,
+            "budget_violation": false,
+            "optimization_ms": 1.1255840072408319
+          },
+          {
+            "id": "dq15",
+            "query": "Compare paid annual leave and carry-forward limits in 2026 and 2027, explain how many WFH days per week are permitted with manager approval, and whether employees can get reimbursed for passing a professional exam.",
+            "selected_chunk_ids": [
+              "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+              "0d5e421f-59c4-430f-af92-1481c3241db4",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e"
+            ],
+            "ground_truth_coverage": 0.75,
+            "provenance_coverage": 0.75,
+            "context_tokens": 451,
+            "budget_violation": false,
+            "optimization_ms": 1.3649589964188635
+          }
+        ]
+      },
+      "coverage_aware": {
+        "queries": 15,
+        "avg_ground_truth_coverage": 0.7444444444444445,
+        "full_ground_truth_rate": 0.6,
+        "tracked_queries": 15,
+        "avg_provenance_coverage": 0.8666666666666667,
+        "full_provenance_rate": 0.8666666666666667,
+        "avg_context_tokens": 415.2,
+        "empty_context_rate": 0.13333333333333333,
+        "budget_violations": 0,
+        "avg_optimization_ms": 5.68900826619938,
+        "records": [
+          {
+            "id": "dq01",
+            "query": "What is the domestic hotel reimbursement cap and the deadline for submitting travel expense claims after returning?",
+            "selected_chunk_ids": [
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 512,
+            "budget_violation": false,
+            "optimization_ms": 2.0875829795841128
+          },
+          {
+            "id": "dq02",
+            "query": "When are performance reviews conducted and what is the standard notice period for permanent employees?",
+            "selected_chunk_ids": [
+              "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 512,
+            "budget_violation": false,
+            "optimization_ms": 2.2779170249123126
+          },
+          {
+            "id": "dq03",
+            "query": "What is the standard laptop replacement cycle and when must vendor security assessments be renewed?",
+            "selected_chunk_ids": [
+              "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "1fa0c274-1144-42c9-a9b0-90251e64903a"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 439,
+            "budget_violation": false,
+            "optimization_ms": 3.995040984591469
+          },
+          {
+            "id": "dq04",
+            "query": "How long must applicant records be retained after hiring ends, and can employees get reimbursed for passing a professional exam?",
+            "selected_chunk_ids": [
+              "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+              "1559485e-2774-4f42-8bca-935c61e18fb7",
+              "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 488,
+            "budget_violation": false,
+            "optimization_ms": 3.235667012631893
+          },
+          {
+            "id": "dq05",
+            "query": "How often can employees access private counseling at company expense, and how far in advance must a new starter's computer be requested?",
+            "selected_chunk_ids": [],
+            "ground_truth_coverage": 0.0,
+            "provenance_coverage": 0.0,
+            "context_tokens": 0,
+            "budget_violation": false,
+            "optimization_ms": 2.6567080058157444
+          },
+          {
+            "id": "dq06",
+            "query": "How soon must suspicious emails be reported to the cyber team, and when is company login access revoked after an employee leaves?",
+            "selected_chunk_ids": [
+              "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "31b0de72-d976-4353-a026-a087f439518f"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 510,
+            "budget_violation": false,
+            "optimization_ms": 4.274250008165836
+          },
+          {
+            "id": "dq07",
+            "query": "What is the target annual bonus percentage for grade G5 and the annual home office equipment reimbursement cap?",
+            "selected_chunk_ids": [
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+              "1559485e-2774-4f42-8bca-935c61e18fb7",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 489,
+            "budget_violation": false,
+            "optimization_ms": 2.128957974491641
+          },
+          {
+            "id": "dq08",
+            "query": "How much family health insurance coverage is provided per policy year, and what purchase amount requires finance director approval?",
+            "selected_chunk_ids": [
+              "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+              "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+              "892d36d7-e1c6-452b-84ff-7200ab08bb2b"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 494,
+            "budget_violation": false,
+            "optimization_ms": 2.220583992311731
+          },
+          {
+            "id": "dq09",
+            "query": "Compare paid annual leave entitlements and carry-forward limits between 2026 and 2027.",
+            "selected_chunk_ids": [
+              "0ee2305c-0aca-4c86-95ee-36eea8545242",
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 415,
+            "budget_violation": false,
+            "optimization_ms": 1.306667021708563
+          },
+          {
+            "id": "dq10",
+            "query": "What is the sick leave allowance and medical certification threshold in 2027, and how many weeks of parental leave are available to eligible primary caregivers in 2026?",
+            "selected_chunk_ids": [
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+              "0ee2305c-0aca-4c86-95ee-36eea8545242"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 415,
+            "budget_violation": false,
+            "optimization_ms": 1.8219579942524433
+          },
+          {
+            "id": "dq11",
+            "query": "What is the RPO for critical payment services and what are the P1 incident acknowledgement and restoration SLA targets?",
+            "selected_chunk_ids": [
+              "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+              "cdd011af-7466-485e-92b3-240213c5f23c",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 490,
+            "budget_violation": false,
+            "optimization_ms": 1.3939999917056412
+          },
+          {
+            "id": "dq12",
+            "query": "What is the RTO for critical payment services and how many WFH days per week are permitted with manager approval?",
+            "selected_chunk_ids": [
+              "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+              "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 497,
+            "budget_violation": false,
+            "optimization_ms": 2.7322499954607338
+          },
+          {
+            "id": "dq13",
+            "query": "What are the domestic hotel reimbursement cap, grade G5 target annual bonus percentage and annual family health insurance coverage?",
+            "selected_chunk_ids": [
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+              "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+              "1559485e-2774-4f42-8bca-935c61e18fb7"
+            ],
+            "ground_truth_coverage": 0.6666666666666666,
+            "provenance_coverage": 1.0,
+            "context_tokens": 510,
+            "budget_violation": false,
+            "optimization_ms": 4.9960830074269325
+          },
+          {
+            "id": "dq14",
+            "query": "Explain when performance reviews occur, the standard notice period for permanent employees and the standard laptop replacement cycle.",
+            "selected_chunk_ids": [
+              "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "b6231967-19da-4c73-934d-34dcb3d419a4"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 457,
+            "budget_violation": false,
+            "optimization_ms": 4.302957997424528
+          },
+          {
+            "id": "dq15",
+            "query": "Compare paid annual leave and carry-forward limits in 2026 and 2027, explain how many WFH days per week are permitted with manager approval, and whether employees can get reimbursed for passing a professional exam.",
+            "selected_chunk_ids": [],
+            "ground_truth_coverage": 0.0,
+            "provenance_coverage": 0.0,
+            "context_tokens": 0,
+            "budget_violation": false,
+            "optimization_ms": 45.90450000250712
+          }
+        ]
+      }
+    },
+    "1024": {
+      "baseline": {
+        "queries": 15,
+        "avg_ground_truth_coverage": 0.9333333333333333,
+        "full_ground_truth_rate": 0.8666666666666667,
+        "tracked_queries": 15,
+        "avg_provenance_coverage": 1.0,
+        "full_provenance_rate": 1,
+        "avg_context_tokens": 671.4,
+        "empty_context_rate": 0,
+        "budget_violations": 0,
+        "avg_optimization_ms": 1.0208471988638241,
+        "records": [
+          {
+            "id": "dq01",
+            "query": "What is the domestic hotel reimbursement cap and the deadline for submitting travel expense claims after returning?",
+            "selected_chunk_ids": [
+              "353910f5-9956-4bd8-8044-8d34ec909d79",
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 993,
+            "budget_violation": false,
+            "optimization_ms": 1.08879100298509
+          },
+          {
+            "id": "dq02",
+            "query": "When are performance reviews conducted and what is the standard notice period for permanent employees?",
+            "selected_chunk_ids": [
+              "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+              "f150c0d4-1c0d-467d-af20-ad1529ba5bb7"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 517,
+            "budget_violation": false,
+            "optimization_ms": 0.9033330134116113
+          },
+          {
+            "id": "dq03",
+            "query": "What is the standard laptop replacement cycle and when must vendor security assessments be renewed?",
+            "selected_chunk_ids": [
+              "1fa0c274-1144-42c9-a9b0-90251e64903a",
+              "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "7660433e-d4fb-48d9-96fe-c370e9f64765",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 569,
+            "budget_violation": false,
+            "optimization_ms": 1.0350829979870468
+          },
+          {
+            "id": "dq04",
+            "query": "How long must applicant records be retained after hiring ends, and can employees get reimbursed for passing a professional exam?",
+            "selected_chunk_ids": [
+              "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+              "1559485e-2774-4f42-8bca-935c61e18fb7",
+              "0ac686d1-a1e0-412e-a3b8-6317181a7c53"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 565,
+            "budget_violation": false,
+            "optimization_ms": 0.8845829870551825
+          },
+          {
+            "id": "dq05",
+            "query": "How often can employees access private counseling at company expense, and how far in advance must a new starter's computer be requested?",
+            "selected_chunk_ids": [
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "bad3fc79-83f4-4266-826a-fd230f68c882",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "31b0de72-d976-4353-a026-a087f439518f",
+              "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 607,
+            "budget_violation": false,
+            "optimization_ms": 1.14808400394395
+          },
+          {
+            "id": "dq06",
+            "query": "How soon must suspicious emails be reported to the cyber team, and when is company login access revoked after an employee leaves?",
+            "selected_chunk_ids": [
+              "31b0de72-d976-4353-a026-a087f439518f",
+              "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+              "8a6ee49b-7df4-460e-a112-42697fe6b45d"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 659,
+            "budget_violation": false,
+            "optimization_ms": 0.9904589969664812
+          },
+          {
+            "id": "dq07",
+            "query": "What is the target annual bonus percentage for grade G5 and the annual home office equipment reimbursement cap?",
+            "selected_chunk_ids": [
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "f2a487d8-13ff-4042-bb7d-98214f1329c8",
+              "1559485e-2774-4f42-8bca-935c61e18fb7",
+              "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 604,
+            "budget_violation": false,
+            "optimization_ms": 0.9363330027554184
+          },
+          {
+            "id": "dq08",
+            "query": "How much family health insurance coverage is provided per policy year, and what purchase amount requires finance director approval?",
+            "selected_chunk_ids": [
+              "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+              "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+              "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+              "7660433e-d4fb-48d9-96fe-c370e9f64765",
+              "e9eff8bc-4497-4f60-b645-1fe5a1734dff"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 636,
+            "budget_violation": false,
+            "optimization_ms": 0.9929579973686486
+          },
+          {
+            "id": "dq09",
+            "query": "Compare paid annual leave entitlements and carry-forward limits between 2026 and 2027.",
+            "selected_chunk_ids": [
+              "0ee2305c-0aca-4c86-95ee-36eea8545242",
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+              "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+              "0d5e421f-59c4-430f-af92-1481c3241db4",
+              "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 761,
+            "budget_violation": false,
+            "optimization_ms": 1.0575839842204005
+          },
+          {
+            "id": "dq10",
+            "query": "What is the sick leave allowance and medical certification threshold in 2027, and how many weeks of parental leave are available to eligible primary caregivers in 2026?",
+            "selected_chunk_ids": [
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+              "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+              "0d5e421f-59c4-430f-af92-1481c3241db4",
+              "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+              "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 840,
+            "budget_violation": false,
+            "optimization_ms": 1.2474170071072876
+          },
+          {
+            "id": "dq11",
+            "query": "What is the RPO for critical payment services and what are the P1 incident acknowledgement and restoration SLA targets?",
+            "selected_chunk_ids": [
+              "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+              "cdd011af-7466-485e-92b3-240213c5f23c",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 644,
+            "budget_violation": false,
+            "optimization_ms": 1.015208981698379
+          },
+          {
+            "id": "dq12",
+            "query": "What is the RTO for critical payment services and how many WFH days per week are permitted with manager approval?",
+            "selected_chunk_ids": [
+              "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+              "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+              "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 707,
+            "budget_violation": false,
+            "optimization_ms": 1.0281249997206032
+          },
+          {
+            "id": "dq13",
+            "query": "What are the domestic hotel reimbursement cap, grade G5 target annual bonus percentage and annual family health insurance coverage?",
+            "selected_chunk_ids": [
+              "353910f5-9956-4bd8-8044-8d34ec909d79",
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+              "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "f2a487d8-13ff-4042-bb7d-98214f1329c8"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 712,
+            "budget_violation": false,
+            "optimization_ms": 0.9133330022450536
+          },
+          {
+            "id": "dq14",
+            "query": "Explain when performance reviews occur, the standard notice period for permanent employees and the standard laptop replacement cycle.",
+            "selected_chunk_ids": [
+              "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 516,
+            "budget_violation": false,
+            "optimization_ms": 0.9318750235252082
+          },
+          {
+            "id": "dq15",
+            "query": "Compare paid annual leave and carry-forward limits in 2026 and 2027, explain how many WFH days per week are permitted with manager approval, and whether employees can get reimbursed for passing a professional exam.",
+            "selected_chunk_ids": [
+              "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+              "0d5e421f-59c4-430f-af92-1481c3241db4",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "0ee2305c-0aca-4c86-95ee-36eea8545242"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 741,
+            "budget_violation": false,
+            "optimization_ms": 1.1395409819670022
+          }
+        ]
+      },
+      "coverage_aware": {
+        "queries": 15,
+        "avg_ground_truth_coverage": 0.9333333333333333,
+        "full_ground_truth_rate": 0.8666666666666667,
+        "tracked_queries": 15,
+        "avg_provenance_coverage": 1.0,
+        "full_provenance_rate": 1,
+        "avg_context_tokens": 909.6,
+        "empty_context_rate": 0,
+        "budget_violations": 0,
+        "avg_optimization_ms": 2.609138935804367,
+        "records": [
+          {
+            "id": "dq01",
+            "query": "What is the domestic hotel reimbursement cap and the deadline for submitting travel expense claims after returning?",
+            "selected_chunk_ids": [
+              "353910f5-9956-4bd8-8044-8d34ec909d79",
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 977,
+            "budget_violation": false,
+            "optimization_ms": 1.433750003343448
+          },
+          {
+            "id": "dq02",
+            "query": "When are performance reviews conducted and what is the standard notice period for permanent employees?",
+            "selected_chunk_ids": [
+              "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+              "f150c0d4-1c0d-467d-af20-ad1529ba5bb7"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 680,
+            "budget_violation": false,
+            "optimization_ms": 0.9926670172717422
+          },
+          {
+            "id": "dq03",
+            "query": "What is the standard laptop replacement cycle and when must vendor security assessments be renewed?",
+            "selected_chunk_ids": [
+              "1fa0c274-1144-42c9-a9b0-90251e64903a",
+              "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "7660433e-d4fb-48d9-96fe-c370e9f64765"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 998,
+            "budget_violation": false,
+            "optimization_ms": 2.6262080064043403
+          },
+          {
+            "id": "dq04",
+            "query": "How long must applicant records be retained after hiring ends, and can employees get reimbursed for passing a professional exam?",
+            "selected_chunk_ids": [
+              "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+              "1559485e-2774-4f42-8bca-935c61e18fb7",
+              "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 1024,
+            "budget_violation": false,
+            "optimization_ms": 2.594999998109415
+          },
+          {
+            "id": "dq05",
+            "query": "How often can employees access private counseling at company expense, and how far in advance must a new starter's computer be requested?",
+            "selected_chunk_ids": [
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "bad3fc79-83f4-4266-826a-fd230f68c882",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "7c9cf917-0d7b-4d7f-a962-b1ee21020c72"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 1001,
+            "budget_violation": false,
+            "optimization_ms": 2.686083986191079
+          },
+          {
+            "id": "dq06",
+            "query": "How soon must suspicious emails be reported to the cyber team, and when is company login access revoked after an employee leaves?",
+            "selected_chunk_ids": [
+              "31b0de72-d976-4353-a026-a087f439518f",
+              "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+              "8a6ee49b-7df4-460e-a112-42697fe6b45d"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 990,
+            "budget_violation": false,
+            "optimization_ms": 1.413749996572733
+          },
+          {
+            "id": "dq07",
+            "query": "What is the target annual bonus percentage for grade G5 and the annual home office equipment reimbursement cap?",
+            "selected_chunk_ids": [
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "f2a487d8-13ff-4042-bb7d-98214f1329c8",
+              "1559485e-2774-4f42-8bca-935c61e18fb7",
+              "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 901,
+            "budget_violation": false,
+            "optimization_ms": 1.0187080188188702
+          },
+          {
+            "id": "dq08",
+            "query": "How much family health insurance coverage is provided per policy year, and what purchase amount requires finance director approval?",
+            "selected_chunk_ids": [
+              "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+              "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+              "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+              "7660433e-d4fb-48d9-96fe-c370e9f64765",
+              "e9eff8bc-4497-4f60-b645-1fe5a1734dff"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 769,
+            "budget_violation": false,
+            "optimization_ms": 1.0548749996814877
+          },
+          {
+            "id": "dq09",
+            "query": "Compare paid annual leave entitlements and carry-forward limits between 2026 and 2027.",
+            "selected_chunk_ids": [
+              "0ee2305c-0aca-4c86-95ee-36eea8545242",
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+              "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+              "0d5e421f-59c4-430f-af92-1481c3241db4",
+              "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 873,
+            "budget_violation": false,
+            "optimization_ms": 1.14712500362657
+          },
+          {
+            "id": "dq10",
+            "query": "What is the sick leave allowance and medical certification threshold in 2027, and how many weeks of parental leave are available to eligible primary caregivers in 2026?",
+            "selected_chunk_ids": [
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+              "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+              "0d5e421f-59c4-430f-af92-1481c3241db4",
+              "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 956,
+            "budget_violation": false,
+            "optimization_ms": 1.6221249825321138
+          },
+          {
+            "id": "dq11",
+            "query": "What is the RPO for critical payment services and what are the P1 incident acknowledgement and restoration SLA targets?",
+            "selected_chunk_ids": [
+              "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+              "cdd011af-7466-485e-92b3-240213c5f23c",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 778,
+            "budget_violation": false,
+            "optimization_ms": 1.132874982431531
+          },
+          {
+            "id": "dq12",
+            "query": "What is the RTO for critical payment services and how many WFH days per week are permitted with manager approval?",
+            "selected_chunk_ids": [
+              "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+              "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+              "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 979,
+            "budget_violation": false,
+            "optimization_ms": 1.1222080211155117
+          },
+          {
+            "id": "dq13",
+            "query": "What are the domestic hotel reimbursement cap, grade G5 target annual bonus percentage and annual family health insurance coverage?",
+            "selected_chunk_ids": [
+              "353910f5-9956-4bd8-8044-8d34ec909d79",
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+              "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "f2a487d8-13ff-4042-bb7d-98214f1329c8"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 798,
+            "budget_violation": false,
+            "optimization_ms": 0.935292016947642
+          },
+          {
+            "id": "dq14",
+            "query": "Explain when performance reviews occur, the standard notice period for permanent employees and the standard laptop replacement cycle.",
+            "selected_chunk_ids": [
+              "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 950,
+            "budget_violation": false,
+            "optimization_ms": 1.025042001856491
+          },
+          {
+            "id": "dq15",
+            "query": "Compare paid annual leave and carry-forward limits in 2026 and 2027, explain how many WFH days per week are permitted with manager approval, and whether employees can get reimbursed for passing a professional exam.",
+            "selected_chunk_ids": [
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "0ee2305c-0aca-4c86-95ee-36eea8545242",
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+              "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 970,
+            "budget_violation": false,
+            "optimization_ms": 18.33137500216253
+          }
+        ]
+      }
+    },
+    "2048": {
+      "baseline": {
+        "queries": 15,
+        "avg_ground_truth_coverage": 0.9333333333333333,
+        "full_ground_truth_rate": 0.8666666666666667,
+        "tracked_queries": 15,
+        "avg_provenance_coverage": 1.0,
+        "full_provenance_rate": 1,
+        "avg_context_tokens": 671.4,
+        "empty_context_rate": 0,
+        "budget_violations": 0,
+        "avg_optimization_ms": 1.0049472621176392,
+        "records": [
+          {
+            "id": "dq01",
+            "query": "What is the domestic hotel reimbursement cap and the deadline for submitting travel expense claims after returning?",
+            "selected_chunk_ids": [
+              "353910f5-9956-4bd8-8044-8d34ec909d79",
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 993,
+            "budget_violation": false,
+            "optimization_ms": 1.151709002442658
+          },
+          {
+            "id": "dq02",
+            "query": "When are performance reviews conducted and what is the standard notice period for permanent employees?",
+            "selected_chunk_ids": [
+              "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+              "f150c0d4-1c0d-467d-af20-ad1529ba5bb7"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 517,
+            "budget_violation": false,
+            "optimization_ms": 0.8067090238910168
+          },
+          {
+            "id": "dq03",
+            "query": "What is the standard laptop replacement cycle and when must vendor security assessments be renewed?",
+            "selected_chunk_ids": [
+              "1fa0c274-1144-42c9-a9b0-90251e64903a",
+              "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "7660433e-d4fb-48d9-96fe-c370e9f64765",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 569,
+            "budget_violation": false,
+            "optimization_ms": 1.0639999818522483
+          },
+          {
+            "id": "dq04",
+            "query": "How long must applicant records be retained after hiring ends, and can employees get reimbursed for passing a professional exam?",
+            "selected_chunk_ids": [
+              "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+              "1559485e-2774-4f42-8bca-935c61e18fb7",
+              "0ac686d1-a1e0-412e-a3b8-6317181a7c53"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 565,
+            "budget_violation": false,
+            "optimization_ms": 0.8929170144256204
+          },
+          {
+            "id": "dq05",
+            "query": "How often can employees access private counseling at company expense, and how far in advance must a new starter's computer be requested?",
+            "selected_chunk_ids": [
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "bad3fc79-83f4-4266-826a-fd230f68c882",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "31b0de72-d976-4353-a026-a087f439518f",
+              "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 607,
+            "budget_violation": false,
+            "optimization_ms": 1.094540988560766
+          },
+          {
+            "id": "dq06",
+            "query": "How soon must suspicious emails be reported to the cyber team, and when is company login access revoked after an employee leaves?",
+            "selected_chunk_ids": [
+              "31b0de72-d976-4353-a026-a087f439518f",
+              "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+              "8a6ee49b-7df4-460e-a112-42697fe6b45d"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 659,
+            "budget_violation": false,
+            "optimization_ms": 0.9842499857768416
+          },
+          {
+            "id": "dq07",
+            "query": "What is the target annual bonus percentage for grade G5 and the annual home office equipment reimbursement cap?",
+            "selected_chunk_ids": [
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "f2a487d8-13ff-4042-bb7d-98214f1329c8",
+              "1559485e-2774-4f42-8bca-935c61e18fb7",
+              "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 604,
+            "budget_violation": false,
+            "optimization_ms": 0.9191249846480787
+          },
+          {
+            "id": "dq08",
+            "query": "How much family health insurance coverage is provided per policy year, and what purchase amount requires finance director approval?",
+            "selected_chunk_ids": [
+              "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+              "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+              "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+              "7660433e-d4fb-48d9-96fe-c370e9f64765",
+              "e9eff8bc-4497-4f60-b645-1fe5a1734dff"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 636,
+            "budget_violation": false,
+            "optimization_ms": 0.9033749811351299
+          },
+          {
+            "id": "dq09",
+            "query": "Compare paid annual leave entitlements and carry-forward limits between 2026 and 2027.",
+            "selected_chunk_ids": [
+              "0ee2305c-0aca-4c86-95ee-36eea8545242",
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+              "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+              "0d5e421f-59c4-430f-af92-1481c3241db4",
+              "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 761,
+            "budget_violation": false,
+            "optimization_ms": 1.1283330095466226
+          },
+          {
+            "id": "dq10",
+            "query": "What is the sick leave allowance and medical certification threshold in 2027, and how many weeks of parental leave are available to eligible primary caregivers in 2026?",
+            "selected_chunk_ids": [
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+              "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+              "0d5e421f-59c4-430f-af92-1481c3241db4",
+              "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+              "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 840,
+            "budget_violation": false,
+            "optimization_ms": 1.2515419803094119
+          },
+          {
+            "id": "dq11",
+            "query": "What is the RPO for critical payment services and what are the P1 incident acknowledgement and restoration SLA targets?",
+            "selected_chunk_ids": [
+              "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+              "cdd011af-7466-485e-92b3-240213c5f23c",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 644,
+            "budget_violation": false,
+            "optimization_ms": 0.992832996416837
+          },
+          {
+            "id": "dq12",
+            "query": "What is the RTO for critical payment services and how many WFH days per week are permitted with manager approval?",
+            "selected_chunk_ids": [
+              "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+              "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+              "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 707,
+            "budget_violation": false,
+            "optimization_ms": 0.9937080030795187
+          },
+          {
+            "id": "dq13",
+            "query": "What are the domestic hotel reimbursement cap, grade G5 target annual bonus percentage and annual family health insurance coverage?",
+            "selected_chunk_ids": [
+              "353910f5-9956-4bd8-8044-8d34ec909d79",
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+              "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "f2a487d8-13ff-4042-bb7d-98214f1329c8"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 712,
+            "budget_violation": false,
+            "optimization_ms": 0.9135419968515635
+          },
+          {
+            "id": "dq14",
+            "query": "Explain when performance reviews occur, the standard notice period for permanent employees and the standard laptop replacement cycle.",
+            "selected_chunk_ids": [
+              "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 516,
+            "budget_violation": false,
+            "optimization_ms": 0.8742079953663051
+          },
+          {
+            "id": "dq15",
+            "query": "Compare paid annual leave and carry-forward limits in 2026 and 2027, explain how many WFH days per week are permitted with manager approval, and whether employees can get reimbursed for passing a professional exam.",
+            "selected_chunk_ids": [
+              "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+              "0d5e421f-59c4-430f-af92-1481c3241db4",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "0ee2305c-0aca-4c86-95ee-36eea8545242"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 741,
+            "budget_violation": false,
+            "optimization_ms": 1.1034169874619693
+          }
+        ]
+      },
+      "coverage_aware": {
+        "queries": 15,
+        "avg_ground_truth_coverage": 0.9333333333333333,
+        "full_ground_truth_rate": 0.8666666666666667,
+        "tracked_queries": 15,
+        "avg_provenance_coverage": 1.0,
+        "full_provenance_rate": 1,
+        "avg_context_tokens": 1017.3333333333334,
+        "empty_context_rate": 0,
+        "budget_violations": 0,
+        "avg_optimization_ms": 1.1373083340004086,
+        "records": [
+          {
+            "id": "dq01",
+            "query": "What is the domestic hotel reimbursement cap and the deadline for submitting travel expense claims after returning?",
+            "selected_chunk_ids": [
+              "353910f5-9956-4bd8-8044-8d34ec909d79",
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "fdf344f6-e965-4c4f-87e4-9f88cb95d4d6",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 1259,
+            "budget_violation": false,
+            "optimization_ms": 1.2813339999411255
+          },
+          {
+            "id": "dq02",
+            "query": "When are performance reviews conducted and what is the standard notice period for permanent employees?",
+            "selected_chunk_ids": [
+              "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+              "f150c0d4-1c0d-467d-af20-ad1529ba5bb7"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 680,
+            "budget_violation": false,
+            "optimization_ms": 0.9017499978654087
+          },
+          {
+            "id": "dq03",
+            "query": "What is the standard laptop replacement cycle and when must vendor security assessments be renewed?",
+            "selected_chunk_ids": [
+              "1fa0c274-1144-42c9-a9b0-90251e64903a",
+              "f6e5d87c-d265-4c96-b0d3-29538dacb266",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "7660433e-d4fb-48d9-96fe-c370e9f64765",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 1119,
+            "budget_violation": false,
+            "optimization_ms": 1.2596669839695096
+          },
+          {
+            "id": "dq04",
+            "query": "How long must applicant records be retained after hiring ends, and can employees get reimbursed for passing a professional exam?",
+            "selected_chunk_ids": [
+              "e09c4045-2e16-45f7-8d31-b65a1025e0ba",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "5aac4c09-2665-4d31-a58c-c2572b83b5db",
+              "1559485e-2774-4f42-8bca-935c61e18fb7",
+              "0ac686d1-a1e0-412e-a3b8-6317181a7c53"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 1074,
+            "budget_violation": false,
+            "optimization_ms": 1.060082984622568
+          },
+          {
+            "id": "dq05",
+            "query": "How often can employees access private counseling at company expense, and how far in advance must a new starter's computer be requested?",
+            "selected_chunk_ids": [
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "bad3fc79-83f4-4266-826a-fd230f68c882",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "31b0de72-d976-4353-a026-a087f439518f",
+              "e09c4045-2e16-45f7-8d31-b65a1025e0ba"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 1175,
+            "budget_violation": false,
+            "optimization_ms": 1.3120000076014549
+          },
+          {
+            "id": "dq06",
+            "query": "How soon must suspicious emails be reported to the cyber team, and when is company login access revoked after an employee leaves?",
+            "selected_chunk_ids": [
+              "31b0de72-d976-4353-a026-a087f439518f",
+              "7902e9ec-f80b-44e7-b2f4-58218826b06d",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3",
+              "8a6ee49b-7df4-460e-a112-42697fe6b45d"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 990,
+            "budget_violation": false,
+            "optimization_ms": 1.4052079932298511
+          },
+          {
+            "id": "dq07",
+            "query": "What is the target annual bonus percentage for grade G5 and the annual home office equipment reimbursement cap?",
+            "selected_chunk_ids": [
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "f2a487d8-13ff-4042-bb7d-98214f1329c8",
+              "1559485e-2774-4f42-8bca-935c61e18fb7",
+              "2cc5e56b-daee-4a1c-a5a7-1e4524ec76c0"
+            ],
+            "ground_truth_coverage": 0.5,
+            "provenance_coverage": 1.0,
+            "context_tokens": 901,
+            "budget_violation": false,
+            "optimization_ms": 1.0196249932050705
+          },
+          {
+            "id": "dq08",
+            "query": "How much family health insurance coverage is provided per policy year, and what purchase amount requires finance director approval?",
+            "selected_chunk_ids": [
+              "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+              "45a1dd6b-3179-48b2-8bde-178344cce0cd",
+              "892d36d7-e1c6-452b-84ff-7200ab08bb2b",
+              "7660433e-d4fb-48d9-96fe-c370e9f64765",
+              "e9eff8bc-4497-4f60-b645-1fe5a1734dff"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 769,
+            "budget_violation": false,
+            "optimization_ms": 0.982375000603497
+          },
+          {
+            "id": "dq09",
+            "query": "Compare paid annual leave entitlements and carry-forward limits between 2026 and 2027.",
+            "selected_chunk_ids": [
+              "0ee2305c-0aca-4c86-95ee-36eea8545242",
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+              "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+              "0d5e421f-59c4-430f-af92-1481c3241db4",
+              "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 873,
+            "budget_violation": false,
+            "optimization_ms": 1.0531670122873038
+          },
+          {
+            "id": "dq10",
+            "query": "What is the sick leave allowance and medical certification threshold in 2027, and how many weeks of parental leave are available to eligible primary caregivers in 2026?",
+            "selected_chunk_ids": [
+              "37aa55c4-f3b7-42d9-8a78-670c39ee200c",
+              "242f20ec-04bf-4798-b008-34e44d7e9b3c",
+              "0d5e421f-59c4-430f-af92-1481c3241db4",
+              "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+              "7ee08c03-bd3b-45f8-8c5e-16d9fd6dc608"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 1143,
+            "budget_violation": false,
+            "optimization_ms": 1.3683750003110617
+          },
+          {
+            "id": "dq11",
+            "query": "What is the RPO for critical payment services and what are the P1 incident acknowledgement and restoration SLA targets?",
+            "selected_chunk_ids": [
+              "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+              "cdd011af-7466-485e-92b3-240213c5f23c",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 778,
+            "budget_violation": false,
+            "optimization_ms": 1.096000021789223
+          },
+          {
+            "id": "dq12",
+            "query": "What is the RTO for critical payment services and how many WFH days per week are permitted with manager approval?",
+            "selected_chunk_ids": [
+              "a29cae18-7e0b-4f9d-b54a-d6f28b91a053",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "a25d5558-cd1a-475b-9f31-6f2c12b2ae53",
+              "8e6f1b9e-2131-41c5-9a75-c6dd3b1abc27",
+              "c26b7b22-5b14-4915-85db-6ed4bd931d06"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 979,
+            "budget_violation": false,
+            "optimization_ms": 1.119874999858439
+          },
+          {
+            "id": "dq13",
+            "query": "What are the domestic hotel reimbursement cap, grade G5 target annual bonus percentage and annual family health insurance coverage?",
+            "selected_chunk_ids": [
+              "353910f5-9956-4bd8-8044-8d34ec909d79",
+              "e951f20c-c98c-43b2-81f1-e2c0d4e45484",
+              "c877a97f-80a6-475b-9e7b-6c053a58ca44",
+              "3c53643c-60a6-46a1-a1de-974b1236b130",
+              "f2a487d8-13ff-4042-bb7d-98214f1329c8"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 798,
+            "budget_violation": false,
+            "optimization_ms": 0.9392499923706055
+          },
+          {
+            "id": "dq14",
+            "query": "Explain when performance reviews occur, the standard notice period for permanent employees and the standard laptop replacement cycle.",
+            "selected_chunk_ids": [
+              "489974df-98d7-4bb5-8b99-0c5a0ceebe93",
+              "18fc17c8-c809-4ede-a6c6-525218926079",
+              "b6231967-19da-4c73-934d-34dcb3d419a4",
+              "e859eee9-8b9c-48b7-8f3a-6113445ea91e",
+              "850bb885-a438-49b7-bbe2-d0cb4d842be3"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 950,
+            "budget_violation": false,
+            "optimization_ms": 1.012416003504768
+          },
+          {
+            "id": "dq15",
+            "query": "Compare paid annual leave and carry-forward limits in 2026 and 2027, explain how many WFH days per week are permitted with manager approval, and whether employees can get reimbursed for passing a professional exam.",
+            "selected_chunk_ids": [
+              "eb9690ec-8f86-4f67-ba68-b31e2f8a5cfe",
+              "0d5e421f-59c4-430f-af92-1481c3241db4",
+              "44f40a9f-f657-4585-9ca0-250bb4e5d32e",
+              "5441b7b9-6416-4d4d-8304-6399b72756c5",
+              "0ee2305c-0aca-4c86-95ee-36eea8545242"
+            ],
+            "ground_truth_coverage": 1.0,
+            "provenance_coverage": 1.0,
+            "context_tokens": 1772,
+            "budget_violation": false,
+            "optimization_ms": 1.2485000188462436
+          }
+        ]
+      }
+    }
+  }
+}

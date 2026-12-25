@@ -1,3 +1,4 @@
+from backend.app.rag.evidence_plan import EvidenceBatch, chunk_key, find_ranked_cover
 from backend.app.rag.context_format import format_context_block
 import hashlib
 from typing import Sequence
@@ -111,6 +112,8 @@ class ContextOptimizer:
         results: Sequence[RerankedResult],
         query: str = "",
     ) -> list[RerankedResult]:
+        if isinstance(results, EvidenceBatch) and results.groups:
+            return self._optimize_evidence(results, query)
         optimized = list(results)
         if self.dedup_enabled:
             optimized = self.deduplicate(
@@ -125,6 +128,69 @@ class ContextOptimizer:
             optimized
         )
         return optimized
+    def context_tokens(self, results: Sequence[RerankedResult]) -> int:
+        if not results:
+            return 0
+        context = "\n\n".join(
+            self._format_context_block(result, index)
+            for index, result in enumerate(results, start=1)
+        )
+        return self.token_counter.count(context)
+
+    def _content_key(self, result: RerankedResult) -> tuple:
+        return (
+            result.chunk.file_id,
+            result.chunk.source,
+            result.chunk.page_number,
+            self._content_hash(result.content),
+        )
+
+    def _optimize_evidence(
+        self, batch: EvidenceBatch[RerankedResult], query: str,
+    ) -> list[RerankedResult]:
+        # Choose a full, uncompressed cover using exact formatted context cost.
+        # Search the entire retrieved pool, not just the initial top-k.
+        anchors = find_ranked_cover(
+            batch.candidates,
+            batch.groups,
+            batch.top_k,
+            fits=lambda items: self.context_tokens(items) <= self.max_context_tokens,
+        )
+        if anchors is None:
+            return []
+
+        # Never deduplicate or compress a required anchor. In particular,
+        # different chunk IDs with identical text can carry distinct provenance.
+        selected = list(anchors)
+        selected_ids = {chunk_key(result) for result in anchors}
+        seen_content = {self._content_key(result) for result in anchors}
+
+        for original in batch.candidates:
+            if len(selected) >= batch.top_k:
+                break
+            key = chunk_key(original)
+            content_key = self._content_key(original)
+            if key in selected_ids:
+                continue
+            if self.dedup_enabled and content_key in seen_content:
+                continue
+            candidate = original
+            if self.compression_enabled and query.strip():
+                candidate = self.compress_results(query, [original])[0]
+            if self.context_tokens([*selected, candidate]) > self.max_context_tokens:
+                continue
+            selected.append(candidate)
+            selected_ids.add(key)
+            seen_content.add(content_key)
+
+        # Defensive invariant check for the actual final context.
+        if (
+            not batch.has_full_coverage(selected)
+            or self.context_tokens(selected) > self.max_context_tokens
+        ):
+            return []
+        return selected
+
     def compress_results(
         self,
         query: str,

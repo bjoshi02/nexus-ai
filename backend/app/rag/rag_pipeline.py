@@ -1,3 +1,5 @@
+from backend.app.rag.temporal_query_planner import TemporalPlanningError, plan_temporal_searches
+from backend.app.rag.evidence_plan import EvidenceBatch, build_evidence_batch
 from backend.app.rag.context_format import format_context_block
 from backend.app.rag.metadata_filters import MetadataFilters
 from backend.app.rag.temporal_query_resolver import TemporalQueryResolver
@@ -298,7 +300,6 @@ class RAGPipeline:
                 "Duplicate document has different temporal metadata; "
                 "update its metadata explicitly"
             )
-
     async def _duplicate_response(
         self,
         document: DocumentMetadata
@@ -317,7 +318,6 @@ class RAGPipeline:
             any(target.matches(result.chunk) for result in results)
             for target in targets
         )
-
     async def _retrieve_temporal(
         self, question: str, top_k: int, threshold: float,
         targets: tuple[MetadataFilters, ...],
@@ -327,41 +327,39 @@ class RAGPipeline:
     ) -> list:
         if top_k <= 0:
             raise ValueError("top_k must be positive")
-        # Execute once per eligibility period using the original question.
-        # Sequential calls avoid introducing parallel experiments before Day 35.
+        try:
+            units = plan_temporal_searches(
+                question, targets, self.temporal_query_resolver,
+            )
+        except TemporalPlanningError as error:
+            logger.warning("Unable to plan mixed temporal query: %s", error)
+            return []
+
+        # Temporal constraints attach to each independent clause, never to
+        # unrelated clauses. Keep sequential execution for Day 35 benchmarking.
         result_lists = []
-        for target in targets:
+        for unit in units:
+            kwargs = {}
+            if unit.filters is not None:
+                kwargs["filters"] = unit.filters
             results = await self.retriever.search(
-                query=question,
+                query=unit.query,
                 top_k=top_k,
                 threshold=threshold,
                 source=source,
                 file_id=file_id,
                 page_number=page_number,
-                filters=target,
+                **kwargs,
             )
-            # Defensive validation: no out-of-period result may leak through.
-            result_lists.append([
-                result for result in results
-                if target.matches(result.chunk)
-            ])
-
-        merged = []
-        seen = set()
-        max_length = max((len(results) for results in result_lists), default=0)
-        for rank in range(max_length):
-            for results in result_lists:
-                if rank >= len(results):
-                    continue
-                result = results[rank]
-                chunk_id = str(result.chunk.id)
-                if chunk_id in seen:
-                    continue
-                seen.add(chunk_id)
-                merged.append(result)
-                if len(merged) == top_k:
-                    return merged
-        return merged
+            if unit.filters is not None:
+                results = [
+                    result for result in results
+                    if unit.filters.matches(result.chunk)
+                ]
+            result_lists.append(list(results))
+        return build_evidence_batch(
+            result_lists, top_k, [unit.label for unit in units],
+        )
 
     async def _retrieve(
         self,
@@ -386,7 +384,6 @@ class RAGPipeline:
                 file_id=file_id,
                 page_number=page_number,
             )
-
         use_decomposition = (
             settings.RAG_QUERY_DECOMPOSITION_ENABLED
             and self.query_router is not None
@@ -461,7 +458,6 @@ class RAGPipeline:
             except ValueError as error:
                 logger.warning("Unable to resolve temporal query: %s", error)
                 return self._empty_response(question)
-
         # Step 1: Select retrieval strategy and retrieve relevant evidence.
         results = await self._retrieve(
             question=question,
@@ -486,8 +482,12 @@ class RAGPipeline:
                 for result in results
             ],
         )
+        evidence_plan = results if isinstance(results, EvidenceBatch) else None
         if not results or not self._has_temporal_coverage(results, temporal_targets):
             logger.info("Insufficient evidence for requested temporal targets")
+            return self._empty_response(question)
+        if evidence_plan is not None and not evidence_plan.has_full_coverage():
+            logger.info("Missing retrieval groups: %s", evidence_plan.missing_groups())
             return self._empty_response(question)
         # Step 2: Optimize retrieved context.
         if (
@@ -513,6 +513,9 @@ class RAGPipeline:
             )
         if not results or not self._has_temporal_coverage(results, temporal_targets):
             logger.info("Context optimization did not preserve all temporal targets")
+            return self._empty_response(question)
+        if evidence_plan is not None and not evidence_plan.has_full_coverage(results):
+            logger.info("Missing context groups: %s", evidence_plan.missing_groups(results))
             return self._empty_response(question)
         # Step 3: Construct source references.
         sources = [
