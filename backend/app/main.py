@@ -1,38 +1,43 @@
-
+import logging
 from contextlib import asynccontextmanager
+from time import perf_counter
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from backend.app.agents.graph.checkpoint import checkpoint_manager
+from backend.app.api.agent import router as agent_router
 from backend.app.api.chat import router as chat_router
 from backend.app.api.rag import router as rag_router
-from backend.app.api.agent import router as agent_router
-
 from backend.app.core.api_errors import (
     http_exception_handler,
-    validation_exception_handler,
     unhandled_exception_handler,
+    validation_exception_handler,
 )
-
-from backend.app.services.llm_service import llm_service
-from backend.app.services.embedding_service import (
-    embedding_service,
-)
-
-from backend.app.database.connection import database
 from backend.app.core.config import settings
-
-from backend.app.agents.graph.checkpoint import (
-    checkpoint_manager,
+from backend.app.core.observability import (
+    METRICS_REGISTRY,
+    configure_logging,
+    record_http_request,
+    request_id_context,
 )
+from backend.app.database.connection import database
+from backend.app.services.embedding_service import embedding_service
+from backend.app.services.llm_service import llm_service
+
+
+configure_logging()
+
+logger = logging.getLogger("nexusai.http")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-
     try:
         await database.connect()
 
@@ -40,7 +45,6 @@ async def lifespan(app: FastAPI):
             await checkpoint_manager.connect()
 
         yield
-
     finally:
         try:
             await checkpoint_manager.close()
@@ -57,17 +61,14 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-
 app.add_exception_handler(
     StarletteHTTPException,
     http_exception_handler,
 )
-
 app.add_exception_handler(
     RequestValidationError,
     validation_exception_handler,
 )
-
 app.add_exception_handler(
     Exception,
     unhandled_exception_handler,
@@ -80,14 +81,47 @@ async def request_context_middleware(
     call_next,
 ):
     request_id = str(uuid4())
-
     request.state.request_id = request_id
 
-    response = await call_next(request)
+    context_token = request_id_context.set(request_id)
+    started_at = perf_counter()
+    status_code = 500
 
-    response.headers["X-Request-ID"] = request_id
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+        response.headers["X-Request-ID"] = request_id
+        return response
+    finally:
+        duration_seconds = perf_counter() - started_at
+        duration_ms = round(duration_seconds * 1000, 2)
 
-    return response
+        # FastAPI attaches the matched route to the ASGI scope.
+        # Use its template rather than the raw URL to avoid
+        # creating a separate metric series for every resource ID.
+        route_object = request.scope.get("route")
+        route = getattr(route_object, "path", "unmatched")
+
+        try:
+            record_http_request(
+                method=request.method,
+                route=route,
+                status_code=status_code,
+                duration_seconds=duration_seconds,
+            )
+
+            logger.info(
+                "HTTP request completed",
+                extra={
+                    "request_id": request_id,
+                    "method": request.method,
+                    "path": request.url.path,
+                    "status_code": status_code,
+                    "duration_ms": duration_ms,
+                },
+            )
+        finally:
+            request_id_context.reset(context_token)
 
 
 app.add_middleware(
@@ -110,9 +144,17 @@ app.include_router(agent_router)
 
 @app.get("/health")
 async def health_check():
-
     return {
         "status": "UP",
         "application": "NexusAI",
         "version": "0.1.0",
     }
+
+
+@app.get("/metrics", include_in_schema=False)
+async def metrics():
+    """Expose Prometheus metrics for scraping."""
+    return Response(
+        content=generate_latest(METRICS_REGISTRY),
+        media_type=CONTENT_TYPE_LATEST,
+    )
