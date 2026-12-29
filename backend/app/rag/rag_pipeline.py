@@ -688,7 +688,7 @@ class RAGPipeline:
         prompt: str,
         sources: list[SourceReference],
         return_failure_code: bool = False,
-    ) -> str | tuple[str, RAGFailureCode]:
+    ) -> str | tuple[str, RAGFailureCode | None]:
         answer = await llm_service.generate_response(
             prompt=prompt,
             system_prompt=self.SYSTEM_PROMPT,
