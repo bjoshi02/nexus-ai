@@ -505,7 +505,7 @@ async def approve_agent_execution(
 
     except HTTPException:
         raise
-    
+
     except (
         httpx.TimeoutException,
         APITimeoutError,
@@ -516,7 +516,7 @@ async def approve_agent_execution(
             status_code=504,
             detail="Agent approval execution timed out",
         )
-        
+
     except (httpx.HTTPError, APIError):
         logger.exception("Agent approval provider request failed")
         raise HTTPException(

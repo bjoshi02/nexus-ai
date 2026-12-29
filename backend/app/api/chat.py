@@ -55,11 +55,3 @@ async def chat(request: ChatRequest):
             detail="Unable to communicate with LLM provider",
         )
 
-    except APIError:
-
-        logger.exception("LLM provider request failed")
-
-        raise HTTPException(
-            status_code=502,
-            detail="Unable to communicate with LLM provider"
-        )
