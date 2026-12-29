@@ -1,4 +1,5 @@
 import logging
+
 from contextlib import asynccontextmanager
 from time import perf_counter
 from uuid import uuid4
@@ -6,7 +7,7 @@ from uuid import uuid4
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
+from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -20,6 +21,7 @@ from backend.app.core.api_errors import (
     validation_exception_handler,
 )
 from backend.app.core.config import settings
+from backend.app.core.health_checks import readiness_report
 from backend.app.core.observability import (
     METRICS_REGISTRY,
     configure_logging,
@@ -45,6 +47,7 @@ async def lifespan(app: FastAPI):
             await checkpoint_manager.connect()
 
         yield
+
     finally:
         try:
             await checkpoint_manager.close()
@@ -65,10 +68,12 @@ app.add_exception_handler(
     StarletteHTTPException,
     http_exception_handler,
 )
+
 app.add_exception_handler(
     RequestValidationError,
     validation_exception_handler,
 )
+
 app.add_exception_handler(
     Exception,
     unhandled_exception_handler,
@@ -82,7 +87,6 @@ async def request_context_middleware(
 ):
     request_id = str(uuid4())
     request.state.request_id = request_id
-
     context_token = request_id_context.set(request_id)
     started_at = perf_counter()
     status_code = 500
@@ -92,13 +96,11 @@ async def request_context_middleware(
         status_code = response.status_code
         response.headers["X-Request-ID"] = request_id
         return response
+
     finally:
         duration_seconds = perf_counter() - started_at
         duration_ms = round(duration_seconds * 1000, 2)
 
-        # FastAPI attaches the matched route to the ASGI scope.
-        # Use its template rather than the raw URL to avoid
-        # creating a separate metric series for every resource ID.
         route_object = request.scope.get("route")
         route = getattr(route_object, "path", "unmatched")
 
@@ -120,6 +122,7 @@ async def request_context_middleware(
                     "duration_ms": duration_ms,
                 },
             )
+
         finally:
             request_id_context.reset(context_token)
 
@@ -143,12 +146,29 @@ app.include_router(agent_router)
 
 
 @app.get("/health")
+@app.get("/health/live")
 async def health_check():
+    """Liveness: confirms the API process is running."""
     return {
         "status": "UP",
         "application": "NexusAI",
         "version": "0.1.0",
     }
+
+
+@app.get("/health/ready")
+async def readiness_check():
+    """Readiness: verifies critical application dependencies."""
+    report = await readiness_report()
+
+    status_code = (
+        200 if report["status"] == "UP" else 503
+    )
+
+    return JSONResponse(
+        status_code=status_code,
+        content=report,
+    )
 
 
 @app.get("/metrics", include_in_schema=False)
