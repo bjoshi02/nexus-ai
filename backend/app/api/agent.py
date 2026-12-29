@@ -1,6 +1,9 @@
 import logging
 import os
 
+import httpx
+from openai import APIError, APITimeoutError
+
 from fastapi import APIRouter, HTTPException, Response
 
 from backend.app.agents.agent_factory import create_agent
@@ -331,6 +334,24 @@ async def query_agent(
             ),
         ) from exc
 
+    except (
+        httpx.TimeoutException,
+        APITimeoutError,
+        TimeoutError,
+    ):
+        logger.exception("Agent request timed out")
+        raise HTTPException(
+            status_code=504,
+            detail="Agent request timed out",
+        )
+
+    except (httpx.HTTPError, APIError):
+        logger.exception("Agent provider request failed")
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to communicate with agent provider",
+        )
+
     except Exception:
 
         logger.exception(
@@ -484,6 +505,24 @@ async def approve_agent_execution(
 
     except HTTPException:
         raise
+    
+    except (
+        httpx.TimeoutException,
+        APITimeoutError,
+        TimeoutError,
+    ):
+        logger.exception("Agent approval execution timed out")
+        raise HTTPException(
+            status_code=504,
+            detail="Agent approval execution timed out",
+        )
+        
+    except (httpx.HTTPError, APIError):
+        logger.exception("Agent approval provider request failed")
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to communicate with agent provider",
+        )
 
     except Exception:
 

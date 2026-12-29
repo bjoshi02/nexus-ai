@@ -1,4 +1,4 @@
-
+import httpx
 import logging
 
 from fastapi import APIRouter, HTTPException
@@ -37,13 +37,22 @@ async def chat(request: ChatRequest):
             provider=llm_service.provider
         )
 
-    except APITimeoutError:
-
+    except (
+        httpx.TimeoutException,
+        APITimeoutError,
+        TimeoutError,
+    ):
         logger.exception("LLM request timed out")
-
         raise HTTPException(
             status_code=504,
-            detail="LLM request timed out"
+            detail="LLM request timed out",
+        )
+
+    except (httpx.HTTPError, APIError):
+        logger.exception("LLM provider request failed")
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to communicate with LLM provider",
         )
 
     except APIError:

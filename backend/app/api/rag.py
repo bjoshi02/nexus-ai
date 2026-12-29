@@ -93,11 +93,15 @@ async def ingest_document(
             status_code=400,
             detail=str(error)
         )
-    except httpx.TimeoutException:
+    except (
+        httpx.TimeoutException,
+        APITimeoutError,
+        TimeoutError,
+    ):
         logger.exception("Embedding request timed out")
         raise HTTPException(
             status_code=504,
-            detail="Embedding service timed out"
+            detail="Embedding service timed out",
         )
     except httpx.HTTPError:
         logger.exception("Embedding service failed")
@@ -131,12 +135,13 @@ async def query_documents(
         )
     except (
         httpx.TimeoutException,
-        APITimeoutError
+        APITimeoutError,
+        TimeoutError,
     ):
         logger.exception("RAG request timed out")
         raise HTTPException(
             status_code=504,
-            detail="Model request timed out"
+            detail="Model request timed out",
         )
     except (httpx.HTTPError, APIError, RuntimeError):
         logger.exception("RAG generation failed")
