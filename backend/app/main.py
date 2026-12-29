@@ -47,7 +47,6 @@ async def lifespan(app: FastAPI):
             await checkpoint_manager.connect()
 
         yield
-
     finally:
         try:
             await checkpoint_manager.close()
@@ -96,7 +95,6 @@ async def request_context_middleware(
         status_code = response.status_code
         response.headers["X-Request-ID"] = request_id
         return response
-
     finally:
         duration_seconds = perf_counter() - started_at
         duration_ms = round(duration_seconds * 1000, 2)
@@ -122,17 +120,13 @@ async def request_context_middleware(
                     "duration_ms": duration_ms,
                 },
             )
-
         finally:
             request_id_context.reset(context_token)
 
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ],
+    allow_origins=settings.cors_origins,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],

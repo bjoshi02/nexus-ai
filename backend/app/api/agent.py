@@ -1,5 +1,4 @@
 import logging
-import os
 
 import httpx
 from openai import APIError, APITimeoutError
@@ -93,7 +92,7 @@ def create_api_agent():
         checkpointer=checkpoint_manager.saver,
     )
 
-    if os.getenv("NEXUSAI_APPROVAL_DEMO", "0") == "1":
+    if settings.NEXUSAI_APPROVAL_DEMO:
 
         agent.registry.register(
             ApprovalDemoTool()

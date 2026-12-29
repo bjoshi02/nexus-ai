@@ -49,6 +49,7 @@ python-docx==1.2.0
 python-dotenv==1.2.4
 python-multipart==0.0.34
 PyYAML==6.0.4
+pydantic-settings==2.16.4
 rank-bm25==0.2.2
 regex==2026.12.6
 requests==2.34.2
