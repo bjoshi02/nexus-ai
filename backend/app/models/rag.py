@@ -1,6 +1,7 @@
 from backend.app.models.document import TemporalMetadata
 from pydantic import BaseModel, Field
 from uuid import UUID
+from enum import Enum
 from backend.app.core.config import settings
 class IngestionResponse(BaseModel):
     source: str
@@ -47,9 +48,15 @@ class SourceReference(TemporalMetadata):
     ranks: dict[str, int] = Field(
         default_factory=dict
     )
+class RAGFailureCode(str, Enum):
+    EMPTY_KNOWLEDGE_BASE = "empty_knowledge_base"
+    INSUFFICIENT_EVIDENCE = "insufficient_evidence"
+    TEMPORAL_RESOLUTION_FAILURE = "temporal_resolution_failure"
+    INVALID_CITATIONS = "invalid_citations"
 class RAGQueryResponse(BaseModel):
     question: str
     answer: str
     sources: list[SourceReference]
     model: str
     provider: str
+    failure_code: RAGFailureCode | None = None

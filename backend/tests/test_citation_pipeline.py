@@ -245,3 +245,35 @@ def test_insufficient_evidence_is_tracked_separately(
     assert metrics.validation_attempts == 0
     assert metrics.validation_failures == 0
     assert metrics.final_failures == 0
+
+@pytest.mark.asyncio
+async def test_invalid_citation_returns_failure_code(
+    pipeline,
+    sources,
+    monkeypatch,
+):
+    from backend.app.models.rag import RAGFailureCode
+
+    monkeypatch.setattr(
+        settings, "RAG_CITATION_VALIDATION_ENABLED", True
+    )
+    monkeypatch.setattr(
+        settings, "RAG_CITATION_RETRY_ENABLED", False
+    )
+
+    monkeypatch.setattr(
+        llm_service,
+        "generate_response",
+        AsyncMock(return_value="Answer [99]."),
+    )
+
+    answer, failure_code = (
+        await pipeline._generate_validated_answer(
+            "Test prompt",
+            sources,
+            return_failure_code=True,
+        )
+    )
+
+    assert answer == pipeline.INSUFFICIENT_CONTEXT_ANSWER
+    assert failure_code == RAGFailureCode.INVALID_CITATIONS

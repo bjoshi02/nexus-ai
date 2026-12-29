@@ -43,6 +43,12 @@ export interface RAGQueryResponse {
   sources: SourceReference[];
   model: string;
   provider: string;
+  failure_code?:
+    | "empty_knowledge_base"
+    | "insufficient_evidence"
+    | "temporal_resolution_failure"
+    | "invalid_citations"
+    | null;
 }
 
 export interface IngestionResponse {

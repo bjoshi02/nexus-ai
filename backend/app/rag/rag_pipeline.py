@@ -57,6 +57,7 @@ from backend.app.models.document import (
 from backend.app.models.rag import (
     IngestionResponse,
     RAGQueryResponse,
+    RAGFailureCode,
     SourceReference
 )
 from backend.app.rag.query_decomposer import (
@@ -329,13 +330,11 @@ class RAGPipeline:
     ) -> list:
         if top_k <= 0:
             raise ValueError("top_k must be positive")
-        try:
-            units = plan_temporal_searches(
-                question, targets, self.temporal_query_resolver,
-            )
-        except TemporalPlanningError as error:
-            logger.warning("Unable to plan mixed temporal query: %s", error)
-            return []
+        units = plan_temporal_searches(
+            question,
+            targets,
+            self.temporal_query_resolver,
+        )
 
         # Temporal constraints attach to each independent clause, never to
         # unrelated clauses. Keep sequential execution for Day 35 benchmarking.
@@ -446,33 +445,57 @@ class RAGPipeline:
         file_id: str | None = None,
         page_number: int | None = None,
     ) -> RAGQueryResponse:
-        if await self.vector_store.count() == 0:
-            return self._empty_response(question)
         if not question.strip():
             raise ValueError(
                 "Question must not be empty"
             )
-        # Resolve the original question before any LLM transformation.
+
+        if await self.vector_store.count() == 0:
+            return self._empty_response(
+                question,
+                RAGFailureCode.EMPTY_KNOWLEDGE_BASE,
+            )
+
         temporal_targets = ()
+
         if self.temporal_query_resolver is not None:
             try:
-                temporal_targets = self.temporal_query_resolver.resolve(question)
+                temporal_targets = (
+                    self.temporal_query_resolver.resolve(question)
+                )
             except ValueError as error:
-                logger.warning("Unable to resolve temporal query: %s", error)
-                return self._empty_response(question)
+                logger.warning(
+                    "Unable to resolve temporal query: %s",
+                    error,
+                )
+                return self._empty_response(
+                    question,
+                    RAGFailureCode.TEMPORAL_RESOLUTION_FAILURE,
+                )
         # Step 1: Select retrieval strategy and retrieve relevant evidence.
-        results = await self._retrieve(
-            question=question,
-            top_k=top_k,
-            threshold=threshold,
-            source=source,
-            file_id=file_id,
-            page_number=page_number,
-            **(
-                {"temporal_filters": temporal_targets}
-                if self.temporal_query_resolver is not None else {}
-            ),
-        )
+        try:
+            results = await self._retrieve(
+                question=question,
+                top_k=top_k,
+                threshold=threshold,
+                source=source,
+                file_id=file_id,
+                page_number=page_number,
+                **(
+                    {"temporal_filters": temporal_targets}
+                    if self.temporal_query_resolver is not None
+                    else {}
+                ),
+            )
+        except TemporalPlanningError as error:
+            logger.warning(
+                "Temporal retrieval planning failed: %s",
+                error,
+            )
+            return self._empty_response(
+                question,
+                RAGFailureCode.TEMPORAL_RESOLUTION_FAILURE,
+            )
         logger.info(
             "Retrieved chunks: %d",
             len(results),
@@ -553,10 +576,19 @@ class RAGPipeline:
             sources,
         )
         # Step 5: Generate the answer.
-        answer = await self._generate_validated_answer(
+        generation_result = await self._generate_validated_answer(
             prompt=prompt,
             sources=sources,
+            return_failure_code=True,
         )
+
+        if isinstance(generation_result, tuple):
+            answer, failure_code = generation_result
+        else:
+            # Compatibility with tests and callers that mock this method
+            # and return the original string result.
+            answer = generation_result
+            failure_code = None
         # Step 6: Return the answer and citations.
         return RAGQueryResponse(
             question=question,
@@ -564,6 +596,7 @@ class RAGPipeline:
             sources=sources,
             model=llm_service.model,
             provider=llm_service.provider,
+            failure_code=failure_code,
         )
     def _build_prompt(
         self,
@@ -596,8 +629,12 @@ class RAGPipeline:
     def _empty_response(
         self,
         question: str,
+        failure_code: RAGFailureCode = (
+            RAGFailureCode.INSUFFICIENT_EVIDENCE
+        ),
     ) -> RAGQueryResponse:
-        self.citation_metrics.record_insufficient_evidence()
+        if failure_code == RAGFailureCode.INSUFFICIENT_EVIDENCE:
+            self.citation_metrics.record_insufficient_evidence()
 
         return RAGQueryResponse(
             question=question,
@@ -605,6 +642,7 @@ class RAGPipeline:
             sources=[],
             model=llm_service.model,
             provider=llm_service.provider,
+            failure_code=failure_code,
         )
     def _validate_answer(
         self,
@@ -649,7 +687,8 @@ class RAGPipeline:
         self,
         prompt: str,
         sources: list[SourceReference],
-    ) -> str:
+        return_failure_code: bool = False,
+    ) -> str | tuple[str, RAGFailureCode]:
         answer = await llm_service.generate_response(
             prompt=prompt,
             system_prompt=self.SYSTEM_PROMPT,
@@ -665,11 +704,20 @@ class RAGPipeline:
 
         # First validation attempt.
         if self._validate_answer(answer, sources):
+            if return_failure_code:
+                return answer, None
             return answer
 
         # No corrective generation configured.
         if not settings.RAG_CITATION_RETRY_ENABLED:
             self.citation_metrics.record_final_failure()
+
+            if return_failure_code:
+                return (
+                    self.INSUFFICIENT_CONTEXT_ANSWER,
+                    RAGFailureCode.INVALID_CITATIONS,
+                )
+
             return self.INSUFFICIENT_CONTEXT_ANSWER
 
         allowed_ids = ", ".join(
@@ -708,6 +756,10 @@ class RAGPipeline:
             )
         ):
             self.citation_metrics.record_recovery()
+
+            if return_failure_code:
+                return corrected_answer, None
+
             return corrected_answer
 
         self.citation_metrics.record_final_failure()
@@ -716,6 +768,12 @@ class RAGPipeline:
             "Answer failed citation validation "
             "after corrective generation"
         )
+
+        if return_failure_code:
+            return (
+                self.INSUFFICIENT_CONTEXT_ANSWER,
+                RAGFailureCode.INVALID_CITATIONS,
+            )
 
         return self.INSUFFICIENT_CONTEXT_ANSWER
 

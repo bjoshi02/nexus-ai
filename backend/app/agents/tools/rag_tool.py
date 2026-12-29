@@ -80,8 +80,15 @@ class RAGTool(BaseTool):
 
         invocation_id = uuid4().hex[:12]
 
+        failure_code = (
+            response.failure_code.value
+            if response.failure_code is not None
+            else None
+        )
+
         insufficient_context = (
-            not response.sources
+            failure_code is not None
+            or not response.sources
             or response.answer.strip()
             == self.pipeline.INSUFFICIENT_CONTEXT_ANSWER
         )
@@ -95,6 +102,9 @@ class RAGTool(BaseTool):
                     self.pipeline.INSUFFICIENT_CONTEXT_ANSWER
                 ),
                 "sources": [],
+                "failure_code": (
+                    failure_code or "insufficient_evidence"
+                ),
             }
 
         citation_mapping = {
@@ -144,4 +154,5 @@ class RAGTool(BaseTool):
             "question": question,
             "answer": answer,
             "sources": sources,
+            "failure_code": None,
         }

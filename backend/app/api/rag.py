@@ -144,6 +144,12 @@ async def query_documents(
             status_code=502,
             detail="Unable to complete RAG request"
         )
+    except Exception:
+        logger.exception("Unexpected RAG query failure")
+        raise HTTPException(
+            status_code=500,
+            detail="An unexpected error occurred while processing the RAG request",
+        )
 @router.get("/stats")
 async def get_stats():
     return {

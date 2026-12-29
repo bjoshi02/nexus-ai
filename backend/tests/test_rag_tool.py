@@ -246,3 +246,19 @@ def test_rag_tool_schema(pipeline):
     assert "question" in parameters["required"]
 
     assert "source" in parameters["properties"]
+
+@pytest.mark.asyncio
+async def test_rag_tool_preserves_failure_code(pipeline):
+    from backend.app.models.rag import RAGFailureCode
+
+    pipeline.query.return_value.failure_code = (
+        RAGFailureCode.INVALID_CITATIONS
+    )
+
+    result = await RAGTool(pipeline).execute(
+        question="Annual leave entitlement?"
+    )
+
+    assert result["status"] == "insufficient_context"
+    assert result["failure_code"] == "invalid_citations"
+    assert result["sources"] == []

@@ -219,10 +219,23 @@ async def test_mixed_pipeline_abstains_if_ordinary_group_is_missing(pipeline):
 
 
 @pytest.mark.asyncio
-async def test_ambiguous_temporal_query_does_not_trigger_unfiltered_retrieval(pipeline):
-    targets = pipeline.temporal_query_resolver.resolve("Compare annual leave in 2026 and 2027")
-    selected = await pipeline._retrieve_temporal(
-        "Annual leave in 2026 and what about 2027?", 5, -1, targets,
+async def test_ambiguous_temporal_query_does_not_trigger_unfiltered_retrieval(
+    pipeline,
+):
+    from backend.app.rag.temporal_query_planner import (
+        TemporalPlanningError,
     )
-    assert selected == []
+
+    targets = pipeline.temporal_query_resolver.resolve(
+        "Compare annual leave in 2026 and 2027"
+    )
+
+    with pytest.raises(TemporalPlanningError):
+        await pipeline._retrieve_temporal(
+            "Annual leave in 2026 and what about 2027?",
+            5,
+            -1,
+            targets,
+        )
+
     pipeline.retriever.search.assert_not_awaited()
