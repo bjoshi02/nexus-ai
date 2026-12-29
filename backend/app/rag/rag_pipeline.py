@@ -1,3 +1,4 @@
+from backend.app.rag.citation_metrics import CitationMetrics
 from backend.app.rag.temporal_query_planner import TemporalPlanningError, plan_temporal_searches
 from backend.app.rag.evidence_plan import EvidenceBatch, build_evidence_batch
 from backend.app.rag.context_format import format_context_block
@@ -107,6 +108,7 @@ class RAGPipeline:
         self.decomposition_retriever = (
             decomposition_retriever
         )
+        self.citation_metrics = CitationMetrics()
     INSUFFICIENT_CONTEXT_ANSWER = (
         "The knowledge base does not contain "
         "sufficient relevant information to "
@@ -595,6 +597,8 @@ class RAGPipeline:
         self,
         question: str,
     ) -> RAGQueryResponse:
+        self.citation_metrics.record_insufficient_evidence()
+
         return RAGQueryResponse(
             question=question,
             answer=self.INSUFFICIENT_CONTEXT_ANSWER,
@@ -611,6 +615,7 @@ class RAGPipeline:
             answer.strip()
             == self.INSUFFICIENT_CONTEXT_ANSWER
         )
+
         validation = citation_validator.validate(
             answer=answer,
             available_ids=[
@@ -622,15 +627,24 @@ class RAGPipeline:
                 and not is_abstention
             ),
         )
+
+        self.citation_metrics.record_validation(
+            validation.is_valid
+        )
+
         if not validation.is_valid:
             logger.warning(
                 "Citation validation failed | "
                 "Invalid IDs: %s | "
-                "Missing citations: %s",
+                "Missing citations: %s | "
+                "Citation validity: %s",
                 validation.invalid_ids,
                 validation.missing_citations,
+                validation.citation_validity,
             )
+
         return validation.is_valid
+
     async def _generate_validated_answer(
         self,
         prompt: str,
@@ -640,23 +654,29 @@ class RAGPipeline:
             prompt=prompt,
             system_prompt=self.SYSTEM_PROMPT,
         )
+
         if not answer or not answer.strip():
             raise RuntimeError(
                 "LLM returned an empty response"
             )
+
         if not settings.RAG_CITATION_VALIDATION_ENABLED:
             return answer
-        if self._validate_answer(
-            answer,
-            sources,
-        ):
+
+        # First validation attempt.
+        if self._validate_answer(answer, sources):
             return answer
+
+        # No corrective generation configured.
         if not settings.RAG_CITATION_RETRY_ENABLED:
+            self.citation_metrics.record_final_failure()
             return self.INSUFFICIENT_CONTEXT_ANSWER
+
         allowed_ids = ", ".join(
             f"[{source.reference_id}]"
             for source in sources
         )
+
         correction_prompt = (
             prompt
             + "\n\n"
@@ -668,12 +688,17 @@ class RAGPipeline:
             + "If the context is insufficient, "
             + "return the prescribed abstention response."
         )
+
+        # Record the corrective generation attempt.
+        self.citation_metrics.record_retry()
+
         corrected_answer = (
             await llm_service.generate_response(
                 prompt=correction_prompt,
                 system_prompt=self.SYSTEM_PROMPT,
             )
         )
+
         if (
             corrected_answer
             and corrected_answer.strip()
@@ -682,12 +707,18 @@ class RAGPipeline:
                 sources,
             )
         ):
+            self.citation_metrics.record_recovery()
             return corrected_answer
+
+        self.citation_metrics.record_final_failure()
+
         logger.warning(
             "Answer failed citation validation "
             "after corrective generation"
         )
+
         return self.INSUFFICIENT_CONTEXT_ANSWER
+
 vector_store = PgVectorStore(database)
 dense_retriever = DenseRetriever(
     embedding_service=embedding_service,
