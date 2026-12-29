@@ -79,6 +79,14 @@ class Settings(BaseSettings):
     POSTGRES_DB: str = "nexusai"
     POSTGRES_USER: str = "nexus_user"
     POSTGRES_PASSWORD: str = Field(default="", repr=False)
+    POSTGRES_SSLMODE: Literal[
+        "disable",
+        "allow",
+        "prefer",
+        "require",
+        "verify-ca",
+        "verify-full",
+    ] = "prefer"
 
     # Database connection pool
     DB_POOL_MIN_SIZE: int = 1

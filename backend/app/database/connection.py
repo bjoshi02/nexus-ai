@@ -22,7 +22,8 @@ class Database:
             port=settings.POSTGRES_PORT,
             dbname=settings.POSTGRES_DB,
             user=settings.POSTGRES_USER,
-            password=settings.POSTGRES_PASSWORD
+            password=settings.POSTGRES_PASSWORD,
+            sslmode=settings.POSTGRES_SSLMODE,
         )
 
         self.pool = AsyncConnectionPool(

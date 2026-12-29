@@ -28,6 +28,7 @@ interface DocumentTableProps {
     document: DocumentMetadata,
   ) => Promise<void>;
   onRefresh: () => Promise<void>;
+  canDelete: boolean;
 }
 
 function formatSize(bytes: number) {
@@ -71,6 +72,7 @@ export function DocumentTable({
   deleting,
   onDelete,
   onRefresh,
+  canDelete,
 }: DocumentTableProps) {
   const router = useRouter();
 
@@ -371,7 +373,8 @@ export function DocumentTable({
                         <MessageSquare size={16} />
                       </button>
 
-                      <button
+                      {canDelete && (
+                        <button
                         disabled={busy}
                         onClick={() =>
                           setSelected(document)
@@ -389,6 +392,7 @@ export function DocumentTable({
                           <Trash2 size={16} />
                         )}
                       </button>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -403,7 +407,7 @@ export function DocumentTable({
         {documents.length} documents
       </div>
 
-      {selected && (
+      {canDelete && selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div
             role="alertdialog"

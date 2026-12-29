@@ -23,6 +23,9 @@ import { useDocuments } from "@/hooks/use-documents";
 export default function DocumentsPage() {
   const knowledge = useDocuments();
 
+  const canMutateDocuments =
+    process.env.NODE_ENV !== "production";
+
   const [sidebarOpen, setSidebarOpen] =
     useState(false);
 
@@ -141,12 +144,25 @@ export default function DocumentsPage() {
               loading={knowledge.loading}
             />
 
-            <DocumentUpload
-              uploading={knowledge.uploading}
-              disabled={knowledge.busy}
-              progress={knowledge.progress}
-              onUpload={knowledge.uploadFiles}
-            />
+            {canMutateDocuments ? (
+              <DocumentUpload
+                uploading={knowledge.uploading}
+                disabled={knowledge.busy}
+                progress={knowledge.progress}
+                onUpload={knowledge.uploadFiles}
+              />
+            ) : (
+              <div className="rounded-xl border border-border bg-surface p-5">
+                <h2 className="text-sm font-semibold">
+                  Knowledge base is read-only
+                </h2>
+                <p className="mt-2 text-xs leading-relaxed text-muted">
+                  Document ingestion and deletion are disabled
+                  in this production deployment. You can still
+                  browse indexed documents and use them for AI queries.
+                </p>
+              </div>
+            )}
 
             <DocumentTable
               documents={knowledge.documents}
@@ -155,9 +171,11 @@ export default function DocumentsPage() {
               deleting={knowledge.deleting}
               onDelete={knowledge.deleteDocument}
               onRefresh={knowledge.refresh}
+              canDelete={canMutateDocuments}
             />
 
-            <section className="rounded-xl border border-red-500/20 bg-surface p-5">
+            {canMutateDocuments && (
+              <section className="rounded-xl border border-red-500/20 bg-surface p-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h3 className="text-sm font-medium text-red-500">
@@ -192,6 +210,7 @@ export default function DocumentsPage() {
                 </button>
               </div>
             </section>
+            )}
 
             <p className="pb-4 text-center text-[10px] text-muted">
               NexusAI Knowledge Engine ·
@@ -201,7 +220,7 @@ export default function DocumentsPage() {
         </div>
       </main>
 
-      {showClear && (
+      {canMutateDocuments && showClear && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div
             role="alertdialog"

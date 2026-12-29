@@ -19,12 +19,13 @@ class CheckpointManager:
             dbname=settings.POSTGRES_DB,
             user=settings.POSTGRES_USER,
             password=settings.POSTGRES_PASSWORD,
+            sslmode=settings.POSTGRES_SSLMODE,
         )
 
         self.pool = AsyncConnectionPool(
             conninfo=conninfo,
-            min_size=1,
-            max_size=5,
+            min_size=settings.DB_POOL_MIN_SIZE,
+            max_size=settings.DB_POOL_MAX_SIZE,
             kwargs={
                 "autocommit": True,
                 "prepare_threshold": 0,
