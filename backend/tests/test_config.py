@@ -149,3 +149,51 @@ def test_secret_values_are_not_in_settings_repr():
 
     assert "test-api-key" not in representation
     assert "test-database-password" not in representation
+
+def test_default_embedding_provider_is_ollama():
+    config = make_settings()
+
+    assert config.EMBEDDING_PROVIDER == "ollama"
+    assert config.EMBEDDING_MODEL == "nomic-embed-text"
+
+
+def test_openai_embedding_provider_requires_api_key():
+    with pytest.raises(
+        ValidationError,
+        match="OPENAI_API_KEY is required",
+    ):
+        make_settings(EMBEDDING_PROVIDER="openai")
+
+
+def test_openai_embedding_provider_uses_openai_model():
+    config = make_settings(
+        EMBEDDING_PROVIDER="openai",
+        OPENAI_API_KEY="test-api-key",
+    )
+
+    assert config.EMBEDDING_PROVIDER == "openai"
+    assert config.EMBEDDING_MODEL == "text-embedding-3-small"
+    assert config.EMBEDDING_DIMENSION == 768
+
+
+def test_embedding_provider_is_normalized():
+    config = make_settings(
+        EMBEDDING_PROVIDER="OPENAI",
+        OPENAI_API_KEY="test-api-key",
+    )
+
+    assert config.EMBEDDING_PROVIDER == "openai"
+
+
+def test_invalid_embedding_provider_is_rejected():
+    with pytest.raises(ValidationError):
+        make_settings(EMBEDDING_PROVIDER="unsupported")
+
+def test_reranker_is_enabled_by_default():
+    config = make_settings()
+    assert config.RERANKER_ENABLED is True
+
+
+def test_reranker_can_be_disabled():
+    config = make_settings(RERANKER_ENABLED="false")
+    assert config.RERANKER_ENABLED is False

@@ -37,13 +37,16 @@ class Settings(BaseSettings):
     NEXUSAI_APPROVAL_DEMO: bool = False
 
     # Embedding configuration
+    EMBEDDING_PROVIDER: Literal["ollama", "openai"] = "ollama"
     EMBEDDING_MODEL: str = "nomic-embed-text"
+    OPENAI_EMBEDDING_MODEL: str = "text-embedding-3-small"
     EMBEDDING_BASE_URL: str = "http://localhost:11434"
     EMBEDDING_BATCH_SIZE: int = 32
     EMBEDDING_TIMEOUT: float = 120.0
     EMBEDDING_DIMENSION: int = 768
 
     # RAG retrieval and chunking
+    RERANKER_ENABLED: bool = True
     RAG_CHUNK_SIZE: int = 1000
     RAG_CHUNK_OVERLAP: int = 200
     RAG_TOP_K: int = 3
@@ -96,6 +99,11 @@ class Settings(BaseSettings):
     def normalize_agent_engine(cls, value: str) -> str:
         return str(value).strip().lower()
 
+    @field_validator("EMBEDDING_PROVIDER", mode="before")
+    @classmethod
+    def normalize_embedding_provider(cls, value: str) -> str:
+        return str(value).strip().lower()
+
     @field_validator("LLM_PROVIDER", mode="before")
     @classmethod
     def normalize_llm_provider(cls, value: str) -> str:
@@ -110,6 +118,7 @@ class Settings(BaseSettings):
         "OLLAMA_MODEL",
         "OPENAI_MODEL",
         "EMBEDDING_MODEL",
+        "OPENAI_EMBEDDING_MODEL",
         mode="before",
     )
     @classmethod
@@ -213,7 +222,13 @@ class Settings(BaseSettings):
         if self.POSTGRES_PORT > 65535:
             raise ValueError("POSTGRES_PORT must not exceed 65535")
 
-        if self.LLM_PROVIDER == "openai" and not self.OPENAI_API_KEY:
+        if self.EMBEDDING_PROVIDER == "openai":
+            self.EMBEDDING_MODEL = self.OPENAI_EMBEDDING_MODEL
+
+        if (
+            self.LLM_PROVIDER == "openai"
+            or self.EMBEDDING_PROVIDER == "openai"
+        ) and not self.OPENAI_API_KEY:
             raise ValueError(
                 "OPENAI_API_KEY is required when LLM_PROVIDER is openai"
             )

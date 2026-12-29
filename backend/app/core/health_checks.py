@@ -30,8 +30,8 @@ async def check_llm_provider() -> None:
 
 
 async def check_embedding_provider() -> None:
-    response = await embedding_service.client.get("/api/tags")
-    response.raise_for_status()
+
+    await embedding_service.check_health()
 
 
 async def _run_check(

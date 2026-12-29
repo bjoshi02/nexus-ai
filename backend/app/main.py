@@ -4,6 +4,8 @@ from math import ceil
 from time import perf_counter
 from uuid import uuid4
 
+from backend.app.database.migrations import migration_runner
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -47,6 +49,7 @@ logger = logging.getLogger("nexusai.http")
 async def lifespan(app: FastAPI):
     try:
         await database.connect()
+        await migration_runner.run()
         if settings.AGENT_ENGINE == "langgraph":
             await checkpoint_manager.connect()
         yield

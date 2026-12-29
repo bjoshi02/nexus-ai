@@ -791,16 +791,21 @@ hybrid_retriever = HybridRetriever(
     candidate_k=20,
     rrf_k=60,
 )
-cross_encoder_reranker = CrossEncoderReranker(
-    model_name=(
-        "cross-encoder/ms-marco-MiniLM-L6-v2"
-    ),
-    batch_size=16,
-    device="cpu",
-)
+if settings.RERANKER_ENABLED:
+    logger.info("RAG CrossEncoder reranking enabled")
+    active_reranker = CrossEncoderReranker(
+        model_name="cross-encoder/ms-marco-MiniLM-L6-v2",
+        batch_size=16,
+        device="cpu",
+    )
+else:
+    logger.info("RAG CrossEncoder reranking disabled")
+    from backend.app.rag.reranker import PassthroughReranker
+
+    active_reranker = PassthroughReranker()
 reranking_retriever = RerankingRetriever(
     hybrid_retriever=hybrid_retriever,
-    reranker=cross_encoder_reranker,
+    reranker=active_reranker,
     candidate_k=20,
 )
 query_transformer = QueryTransformer(
@@ -815,7 +820,7 @@ multi_query_retriever = MultiQueryRetriever(
 )
 multi_query_reranking_retriever = RerankingRetriever(
     hybrid_retriever=multi_query_retriever,
-    reranker=cross_encoder_reranker,
+    reranker=active_reranker,
     candidate_k=20,
 )
 context_compressor = ContextCompressor(
