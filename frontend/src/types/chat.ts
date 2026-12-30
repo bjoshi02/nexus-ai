@@ -1,6 +1,12 @@
-import type { SourceReference } from "@/types/api";
+import type {
+  SourceReference,
+  AgentStatus,
+  AgentToolTrace,
+  AgentSourceReference,
+  AgentApprovalRequest,
+} from "@/types/api";
 
-export type ChatMode = "rag" | "general";
+export type ChatMode = "rag" | "general" | "agent";
 
 export type MessageRole = "user" | "assistant";
 
@@ -10,10 +16,16 @@ export interface Message {
   content: string;
   createdAt: string;
   sources?: SourceReference[];
+  agentSources?: AgentSourceReference[];
   model?: string;
   provider?: string;
   latencyMs?: number;
   mode?: ChatMode;
+  agentStatus?: AgentStatus;
+  agentTraces?: AgentToolTrace[];
+  agentIterations?: number;
+  agentToolCalls?: number;
+  agentApprovalRequest?: AgentApprovalRequest;
 }
 
 export interface Conversation {
@@ -22,6 +34,7 @@ export interface Conversation {
   messages: Message[];
   createdAt: string;
   updatedAt: string;
+  agentSessionId?: string;
 }
 
 export interface RetrievalSettings {

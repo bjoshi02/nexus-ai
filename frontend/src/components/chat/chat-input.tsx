@@ -7,6 +7,7 @@ import {
   Square,
   Database,
   Brain,
+  Bot,
   SlidersHorizontal,
   ChevronDown,
   FileText,
@@ -44,7 +45,7 @@ export function ChatInput({
 
   const textarea = useRef<HTMLTextAreaElement>(null);
 
-  const maxLength = mode === "rag" ? 5000 : 10000;
+  const maxLength = mode === "rag" || mode === "agent" ? 5000 : 10000;
 
   function submit() {
     const message = input.trim();
@@ -239,7 +240,9 @@ export function ChatInput({
           placeholder={
             mode === "rag"
               ? "Ask anything about your documents..."
-              : "Ask NexusAI anything..."
+              : mode === "agent"
+                ? "Ask NexusAI Agent to complete a task..."
+                : "Ask NexusAI anything..."
           }
           onChange={(event) => {
             setInput(event.target.value);
@@ -267,15 +270,11 @@ export function ChatInput({
         <div className="flex items-center gap-2">
           <div className="relative flex items-center gap-2 rounded-lg border border-border px-2.5 py-2 text-xs">
             {mode === "rag" ? (
-              <Database
-                size={14}
-                className="text-accent-text"
-              />
+              <Database size={14} className="text-accent-text" />
+            ) : mode === "agent" ? (
+              <Bot size={14} className="text-accent-text" />
             ) : (
-              <Brain
-                size={14}
-                className="text-accent-text"
-              />
+              <Brain size={14} className="text-accent-text" />
             )}
 
             <select
@@ -289,6 +288,7 @@ export function ChatInput({
             >
               <option value="rag">Intelligent RAG</option>
               <option value="general">General AI</option>
+              <option value="agent">Agent</option>
             </select>
 
             <ChevronDown

@@ -7,6 +7,9 @@ import {
   Network,
   ShieldCheck,
   LoaderCircle,
+  Check,
+  X,
+
 } from "lucide-react";
 
 import { useChat } from "@/hooks/use-chat";
@@ -127,6 +130,80 @@ export default function Home() {
                 />
               ))}
 
+              {chat.pendingApproval && (
+                <section className="animate-enter rounded-xl border border-amber-500/40 bg-amber-500/5 p-4 sm:p-5">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck size={18} className="text-amber-500" />
+                    <h3 className="text-sm font-semibold">
+                      Human approval required
+                    </h3>
+                    <span className="ml-auto rounded-md bg-amber-500/10 px-2 py-1 text-[10px] text-amber-600">
+                      Awaiting approval
+                    </span>
+                  </div>
+
+                  <p className="mt-3 text-sm text-foreground">
+                    {chat.pendingApproval.request.reason}
+                  </p>
+
+                  <div className="mt-4">
+                    <p className="mb-2 text-xs font-semibold text-muted">
+                      Protected tools
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {chat.pendingApproval.request.protected_tools.map((tool) => (
+                        <span
+                          key={tool}
+                          className="rounded-md bg-secondary px-2 py-1 text-xs"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-4">
+                    <p className="mb-2 text-xs font-semibold text-muted">
+                      Proposed tool calls
+                    </p>
+                    <div className="space-y-2">
+                      {chat.pendingApproval.request.tool_calls.map((call, index) => (
+                        <pre
+                          key={index}
+                          className="overflow-x-auto rounded-lg bg-secondary p-3 text-xs"
+                        >
+                          {JSON.stringify(call, null, 2)}
+                        </pre>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      disabled={chat.loading}
+                      onClick={() => chat.resolveAgentApproval("approve")}
+                      className="flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <Check size={14} />
+                      Approve
+                    </button>
+                    <button
+                      type="button"
+                      disabled={chat.loading}
+                      onClick={() => chat.resolveAgentApproval("reject")}
+                      className="flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-xs font-medium hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <X size={14} />
+                      Reject
+                    </button>
+                  </div>
+                  <p className="mt-3 text-[11px] text-muted">
+                    The agent will continue only after your decision.
+                  </p>
+                </section>
+              )}
+
               {chat.loading && (
                 <div
                   role="status"
@@ -149,7 +226,9 @@ export default function Home() {
 
                       {chat.mode === "rag"
                         ? "Retrieving knowledge and generating an answer..."
-                        : "Generating a response..."}
+                        : chat.mode === "agent"
+                          ? "Agent is reasoning and executing tools..."
+                          : "Generating a response..."}
                     </div>
                   </div>
                 </div>

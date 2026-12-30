@@ -9,6 +9,9 @@ import type {
   KnowledgeBaseStats,
   DeleteDocumentResponse,
   ClearIndexResponse,
+  AgentQueryRequest,
+  AgentQueryResponse,
+  AgentApprovalDecisionRequest,
 } from "@/types/api";
 
 const API_URL = (
@@ -91,6 +94,26 @@ export const api = {
     signal?: AbortSignal,
   ) =>
     request<RAGQueryResponse>("/api/v1/rag/query", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    }),
+
+  agentQuery: (
+    payload: AgentQueryRequest,
+    signal?: AbortSignal,
+  ) =>
+    request<AgentQueryResponse>("/api/v1/agent/query", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    }),
+
+  agentApproval: (
+    payload: AgentApprovalDecisionRequest,
+    signal?: AbortSignal,
+  ) =>
+    request<AgentQueryResponse>("/api/v1/agent/approval", {
       method: "POST",
       body: JSON.stringify(payload),
       signal,

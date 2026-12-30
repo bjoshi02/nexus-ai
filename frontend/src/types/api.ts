@@ -51,6 +51,92 @@ export interface RAGQueryResponse {
     | null;
 }
 
+export type AgentStatus =
+  | "running"
+  | "awaiting_approval"
+  | "rejected"
+  | "completed"
+  | "max_iterations"
+  | "max_tool_calls"
+  | "invalid_response"
+  | "failed";
+
+export interface AgentQueryRequest {
+  question: string;
+  session_id?: string;
+}
+
+export interface AgentToolTrace {
+  iteration: number;
+  tool_name: string;
+  success: boolean;
+  duration_ms: number;
+}
+
+export interface AgentSourceReference {
+  citation_id: string;
+  file_id?: string | null;
+  chunk_id: string;
+  source: string;
+  page_number?: number | null;
+  content: string;
+}
+
+export interface AgentApprovalToolCall {
+  [key: string]: unknown;
+}
+
+export interface AgentApprovalRequest {
+  approval_id: string;
+  iteration: number;
+  reason: string;
+  tool_calls: AgentApprovalToolCall[];
+  protected_tools: string[];
+}
+
+export interface AgentMemoryMetrics {
+  history_tokens: number;
+  retained_turns: number;
+  excluded_turns: number;
+  persisted: boolean;
+}
+
+export interface AgentQueryResponse {
+  question: string;
+  answer: string | null;
+  status: AgentStatus;
+  sources: AgentSourceReference[];
+  traces: AgentToolTrace[];
+  iterations: number;
+  total_tool_calls: number;
+  correction_retries: number;
+  reliability: Record<string, unknown>;
+  duration_ms: number;
+  llm_duration_ms: number;
+  tool_duration_ms: number;
+  model: string;
+  provider: string;
+  citation_valid: boolean | null;
+  error: string | null;
+  session_id: string | null;
+  session_version: number | null;
+  memory: AgentMemoryMetrics | null;
+  thread_id: string | null;
+  approval_request: AgentApprovalRequest | null;
+  approval_token: string | null;
+}
+
+export type ApprovalAction = "approve" | "reject";
+
+export interface AgentApprovalDecisionRequest {
+  thread_id: string;
+  session_id: string;
+  approval_id: string;
+  approval_token: string;
+  action: ApprovalAction;
+  reason?: string | null;
+}
+
 export interface IngestionResponse {
   source: string;
   documents_processed: number;
