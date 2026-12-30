@@ -92,6 +92,7 @@ async def test_readiness_returns_200_when_all_dependencies_are_healthy(
 
     body = response.json()
 
+    assert body["checks"]["agent_llm_provider"]["status"] == "UP"
     assert body["status"] == "UP"
     assert body["checks"]["database"]["status"] == "UP"
     assert body["checks"]["checkpoint_database"]["status"] == "UP"
@@ -124,6 +125,11 @@ async def test_readiness_returns_503_when_dependency_is_down(
     monkeypatch.setattr(
         health_checks,
         "check_embedding_provider",
+        healthy_check,
+    )
+    monkeypatch.setattr(
+        health_checks,
+        "check_agent_llm_provider",
         healthy_check,
     )
 
@@ -168,9 +174,15 @@ async def test_checkpoint_check_is_skipped_for_custom_agent_engine(
         "check_embedding_provider",
         healthy_check,
     )
+    monkeypatch.setattr(
+        health_checks,
+        "check_agent_llm_provider",
+        healthy_check,
+    )
 
     report = await health_checks.readiness_report()
 
+    assert report["checks"]["agent_llm_provider"]["status"] == "UP"
     assert report["status"] == "UP"
     assert "checkpoint_database" not in report["checks"]
 
@@ -193,3 +205,41 @@ async def test_readiness_check_times_out(monkeypatch):
 
     assert result["status"] == "DOWN"
     assert result["duration_ms"] < 100
+
+@pytest.mark.asyncio
+async def test_readiness_returns_503_when_agent_llm_is_down(
+    monkeypatch,
+):
+    async def unavailable_check():
+        raise RuntimeError("Agent model unavailable")
+
+    monkeypatch.setattr(
+        health_checks.settings,
+        "AGENT_ENGINE",
+        "custom",
+    )
+    monkeypatch.setattr(
+        health_checks,
+        "check_database",
+        healthy_check,
+    )
+    monkeypatch.setattr(
+        health_checks,
+        "check_llm_provider",
+        healthy_check,
+    )
+    monkeypatch.setattr(
+        health_checks,
+        "check_agent_llm_provider",
+        unavailable_check,
+    )
+    monkeypatch.setattr(
+        health_checks,
+        "check_embedding_provider",
+        healthy_check,
+    )
+
+    report = await health_checks.readiness_report()
+
+    assert report["status"] == "DOWN"
+    assert report["checks"]["agent_llm_provider"]["status"] == "DOWN"

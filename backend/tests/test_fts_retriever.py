@@ -60,14 +60,12 @@ class TestFTSRetriever(unittest.IsolatedAsyncioTestCase):
             top_k=3,
         )
 
-        for call in self.cursor.execute.await_args_list:
-            print(call.args)
 
         args = self.cursor.execute.call_args.args
 
         self.assertEqual(
             args[1],
-            ("database connection", "nomic-embed-text", 3),
+            ("database connection", 3),
         )
 
     async def test_empty_query(self):

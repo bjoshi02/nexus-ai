@@ -185,16 +185,25 @@ async def test_pgvector_materializes_eligibility_before_limit():
     database = MagicMock()
     database.pool = pool
     store = PgVectorStore(database)
+
     embedding = [1.0] + [0.0] * (settings.EMBEDDING_DIMENSION - 1)
     filters = MetadataFilters(
         document_family="leave", effective_on=TARGET,
     )
+
     await store.search(embedding, top_k=2, filters=filters)
-    sql, params = cursor.execute.await_args.args
+
+    sql, params = cursor.execute.await_args_list[-1].args
+
     assert "WITH eligible AS MATERIALIZED" in sql
-    assert "LEFT JOIN documents d ON d.id = dc.file_id" in sql
+    assert "JOIN document_chunk_embeddings dce" in sql
+    assert "dce.embedding_model = %s" in sql
+    assert "LEFT JOIN documents d" in sql
+    assert "ON d.id = dc.file_id" in sql
     assert sql.index("d.effective_from <= %s") < sql.index("LIMIT %s")
-    assert params[:4] == (settings.EMBEDDING_MODEL, "leave", TARGET, TARGET)
+    assert params[:4] == (
+        settings.EMBEDDING_MODEL, "leave", TARGET, TARGET
+    )
     assert params[-1] == 2
     assert sql.count("%s") == len(params)
 
@@ -205,12 +214,19 @@ async def test_pgvector_unfiltered_ann_path():
     database = MagicMock()
     database.pool = pool
     store = PgVectorStore(database)
+
     embedding = [1.0] + [0.0] * (settings.EMBEDDING_DIMENSION - 1)
+
     await store.search(embedding)
-    sql, params = cursor.execute.await_args.args
+
+    sql, params = cursor.execute.await_args_list[-1].args
+
     assert "WITH candidates AS MATERIALIZED" in sql
-    assert sql.index("ORDER BY dc.embedding <=> %s") < sql.index("LIMIT %s")
+    assert "JOIN document_chunk_embeddings dce" in sql
+    assert "dce.embedding_model = %s" in sql
+    assert sql.index("ORDER BY dce.embedding <=> %s") < sql.index("LIMIT %s")
     assert sql.index("LIMIT %s") < sql.index("LEFT JOIN documents")
+    assert params[0] == settings.EMBEDDING_MODEL
     assert sql.count("%s") == len(params)
 
 
@@ -224,17 +240,25 @@ async def test_fts_strict_and_fallback_use_same_filters():
         "effective_from": date(2026, 1, 1),
         "effective_to": date(2027, 1, 1),
     }]])
+
     filters = MetadataFilters(
         document_family="leave", effective_on=TARGET,
     )
+
     results = await FTSRetriever(pool).search("leave", filters=filters)
+
     assert cursor.execute.await_count == 2
+
     for call in cursor.execute.await_args_list:
         sql, params = call.args
-        assert "LEFT JOIN documents d ON d.id = dc.file_id" in sql
+
+        assert "LEFT JOIN documents d" in sql
+        assert "ON d.id = dc.file_id" in sql
+        assert "dc.embedding_model" not in sql
         assert sql.index("d.effective_from <= %s") < sql.index("LIMIT %s")
-        assert params[2:5] == ("leave", TARGET, TARGET)
+        assert params[1:4] == ("leave", TARGET, TARGET)
         assert sql.count("%s") == len(params)
+
     assert results[0].chunk.version == "2026"
     assert results[0].chunk.is_effective_on(TARGET)
 

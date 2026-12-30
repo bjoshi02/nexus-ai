@@ -37,7 +37,10 @@ from backend.app.core.rate_limiter import (
 )
 from backend.app.database.connection import database
 from backend.app.services.embedding_service import embedding_service
-from backend.app.services.llm_service import llm_service
+from backend.app.services.llm_service import (
+    agent_llm_service,
+    llm_service,
+)
 
 
 configure_logging()
@@ -57,9 +60,16 @@ async def lifespan(app: FastAPI):
         try:
             await checkpoint_manager.close()
         finally:
-            await database.close()
-            await embedding_service.close()
-            await llm_service.client.close()
+            try:
+                await database.close()
+            finally:
+                try:
+                    await embedding_service.close()
+                finally:
+                    try:
+                        await llm_service.close()
+                    finally:
+                        await agent_llm_service.close()
 
 
 app = FastAPI(

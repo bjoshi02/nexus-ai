@@ -1,3 +1,4 @@
+
 import asyncio
 import logging
 from time import perf_counter
@@ -7,8 +8,10 @@ from backend.app.agents.graph.checkpoint import checkpoint_manager
 from backend.app.core.config import settings
 from backend.app.database.connection import database
 from backend.app.services.embedding_service import embedding_service
-from backend.app.services.llm_service import llm_service
-
+from backend.app.services.llm_service import (
+    agent_llm_service,
+    llm_service,
+)
 
 logger = logging.getLogger("nexusai.health")
 
@@ -26,11 +29,14 @@ async def check_checkpoint_database() -> None:
 
 
 async def check_llm_provider() -> None:
-    await llm_service.client.models.list()
+    await llm_service.check_health()
+
+
+async def check_agent_llm_provider() -> None:
+    await agent_llm_service.check_health()
 
 
 async def check_embedding_provider() -> None:
-
     await embedding_service.check_health()
 
 
@@ -39,13 +45,11 @@ async def _run_check(
     check: Callable[[], Awaitable[None]],
 ) -> dict:
     started_at = perf_counter()
-
     try:
         await asyncio.wait_for(
             check(),
             timeout=HEALTH_CHECK_TIMEOUT_SECONDS,
         )
-
         return {
             "status": "UP",
             "duration_ms": round(
@@ -53,13 +57,11 @@ async def _run_check(
                 2,
             ),
         }
-
     except Exception as exc:
         duration_ms = round(
             (perf_counter() - started_at) * 1000,
             2,
         )
-
         logger.warning(
             "Readiness check failed",
             extra={
@@ -68,7 +70,6 @@ async def _run_check(
                 "duration_ms": duration_ms,
             },
         )
-
         return {
             "status": "DOWN",
             "duration_ms": duration_ms,
@@ -79,6 +80,7 @@ async def readiness_report() -> dict:
     checks_to_run = {
         "database": check_database,
         "llm_provider": check_llm_provider,
+        "agent_llm_provider": check_agent_llm_provider,
         "embedding_provider": check_embedding_provider,
     }
 
@@ -88,7 +90,6 @@ async def readiness_report() -> dict:
         )
 
     names = list(checks_to_run)
-
     results = await asyncio.gather(
         *[
             _run_check(name, check)
@@ -97,7 +98,6 @@ async def readiness_report() -> dict:
     )
 
     checks = dict(zip(names, results))
-
     ready = all(
         result["status"] == "UP"
         for result in checks.values()

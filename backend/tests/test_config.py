@@ -197,3 +197,39 @@ def test_reranker_is_enabled_by_default():
 def test_reranker_can_be_disabled():
     config = make_settings(RERANKER_ENABLED="false")
     assert config.RERANKER_ENABLED is False
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "LLM_TIMEOUT",
+        "AGENT_LLM_TIMEOUT",
+        "EMBEDDING_TIMEOUT",
+        "GEMINI_EMBEDDING_MAX_RETRY_DELAY",
+        "LLM_TEMPERATURE",
+        "RAG_QUERY_TRANSFORM_TEMPERATURE",
+        "RAG_SIMILARITY_THRESHOLD",
+    ],
+)
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf")])
+def test_non_finite_numeric_settings_are_rejected(field, value):
+    with pytest.raises(ValidationError):
+        make_settings(**{field: value})
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["AGENT_OLLAMA_MODEL", "AGENT_OPENAI_MODEL"],
+)
+@pytest.mark.parametrize("value", ["", "   "])
+def test_blank_optional_agent_models_are_rejected(field, value):
+    with pytest.raises(ValidationError):
+        make_settings(**{field: value})
+
+
+def test_optional_agent_models_are_normalized():
+    config = make_settings(
+        AGENT_OLLAMA_MODEL="  qwen3:8b  ",
+        AGENT_OPENAI_MODEL="  custom-model  ",
+    )
+    assert config.AGENT_OLLAMA_MODEL == "qwen3:8b"
+    assert config.AGENT_OPENAI_MODEL == "custom-model"

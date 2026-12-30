@@ -1,23 +1,31 @@
-from backend.app.rag.metadata_filters import MetadataFilters
-from backend.app.rag.retrieval_contracts import resolve_filters
 from dataclasses import dataclass
+
 from psycopg_pool import AsyncConnectionPool
 from psycopg.rows import dict_row
+
+from backend.app.rag.metadata_filters import MetadataFilters
+from backend.app.rag.retrieval_contracts import resolve_filters
 from backend.app.models.document import DocumentChunk
-from backend.app.core.config import settings
+
+
 @dataclass(frozen=True)
 class FTSResult:
     chunk: DocumentChunk
     score: float
+
     @property
     def chunk_id(self) -> str:
         return str(self.chunk.id)
+
     @property
     def content(self) -> str:
         return self.chunk.content
+
+
 class FTSRetriever:
     def __init__(self, pool: AsyncConnectionPool):
         self.pool = pool
+
     async def search(
         self,
         query: str,
@@ -29,9 +37,10 @@ class FTSRetriever:
     ) -> list[FTSResult]:
         if top_k <= 0:
             raise ValueError("top_k must be positive")
+
         if not query.strip():
             return []
-        # Step 1: Strict lexical retrieval.
+
         results = await self._execute_search(
             query=query,
             top_k=top_k,
@@ -41,9 +50,10 @@ class FTSRetriever:
             fallback=False,
             **({"filters": filters} if filters is not None else {}),
         )
+
         if results:
             return results
-        # Step 2: Broader OR-based retrieval.
+
         return await self._execute_search(
             query=query,
             top_k=top_k,
@@ -53,6 +63,7 @@ class FTSRetriever:
             fallback=True,
             **({"filters": filters} if filters is not None else {}),
         )
+
     async def _execute_search(
         self,
         query: str,
@@ -63,24 +74,22 @@ class FTSRetriever:
         fallback: bool,
         filters: MetadataFilters | None = None,
     ) -> list[FTSResult]:
-        conditions = [
-            "dc.search_vector @@ sq.query",
-            "dc.embedding_model = %s",
-        ]
-        params = [
-            query,
-            settings.EMBEDDING_MODEL,
-        ]
+        conditions = ["dc.search_vector @@ sq.query"]
+        params = [query]
+
         resolved = resolve_filters(
             filters,
             source=source,
             file_id=file_id,
             page_number=page_number,
         )
+
         filter_conditions, filter_params = resolved.to_sql()
         conditions.extend(filter_conditions)
         params.extend(filter_params)
+
         where_clause = " AND ".join(conditions)
+
         if fallback:
             query_expression = """
                 (
@@ -99,6 +108,7 @@ class FTSRetriever:
             query_expression = """
                 websearch_to_tsquery('english', %s)
             """
+
         sql = f"""
             WITH search_query AS (
                 SELECT {query_expression} AS query
@@ -127,16 +137,14 @@ class FTSRetriever:
             ORDER BY score DESC, dc.id
             LIMIT %s
         """
+
         params.append(top_k)
+
         async with self.pool.connection() as conn:
-            async with conn.cursor(
-                row_factory=dict_row
-            ) as cursor:
-                await cursor.execute(
-                    sql,
-                    tuple(params),
-                )
+            async with conn.cursor(row_factory=dict_row) as cursor:
+                await cursor.execute(sql, tuple(params))
                 rows = await cursor.fetchall()
+
         return [
             FTSResult(
                 chunk=DocumentChunk(

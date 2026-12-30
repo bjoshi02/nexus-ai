@@ -1,20 +1,39 @@
 
+import asyncio
 import logging
 from typing import Any
 
-from openai import AsyncOpenAI
+import httpx
+from openai import (
+    APIConnectionError,
+    APIStatusError,
+    AsyncOpenAI,
+)
 
 from backend.app.core.config import settings
-from backend.app.agents.models import (
-    AgentLLMResponse,
-    ToolCall,
-)
+from backend.app.agents.models import AgentLLMResponse, ToolCall
 
 
 logger = logging.getLogger(__name__)
 
+GEMINI_OPENAI_BASE_URL = (
+    "https://generativelanguage.googleapis.com/v1beta/openai/"
+)
+
+GEMINI_REST_BASE_URL = (
+    "https://generativelanguage.googleapis.com/v1beta/"
+)
+
 
 class LLMService:
+    # Explicit retry policy for Gemini free-tier resilience.
+    GEMINI_MAX_RETRIES = 2
+    GEMINI_RETRY_BASE_DELAY = 0.5
+    GEMINI_RETRY_MAX_DELAY = 4.0
+
+    GEMINI_RETRYABLE_STATUS_CODES = {
+        429, 500, 502, 503, 504,
+    }
 
     def __init__(
         self,
@@ -23,13 +42,11 @@ class LLMService:
         timeout: float | None = None,
     ):
         self.provider = settings.LLM_PROVIDER
-
         self.max_tokens = (
             max_tokens
             if max_tokens is not None
             else settings.LLM_MAX_TOKENS
         )
-
         self.timeout = (
             timeout
             if timeout is not None
@@ -43,31 +60,114 @@ class LLMService:
                 timeout=self.timeout,
                 max_retries=0,
             )
-
-            self.model = (
-                model or settings.OLLAMA_MODEL
-            )
+            self.model = model or settings.OLLAMA_MODEL
 
         elif self.provider == "openai":
             if not settings.OPENAI_API_KEY:
-                raise ValueError(
-                    "OpenAI API key is missing"
-                )
+                raise ValueError("OpenAI API key is missing")
 
             self.client = AsyncOpenAI(
                 api_key=settings.OPENAI_API_KEY,
                 timeout=self.timeout,
                 max_retries=0,
             )
+            self.model = model or settings.OPENAI_MODEL
 
-            self.model = (
-                model or settings.OPENAI_MODEL
+        elif self.provider == "gemini":
+            if not settings.GEMINI_API_KEY:
+                raise ValueError("Gemini API key is missing")
+
+            self.client = AsyncOpenAI(
+                api_key=settings.GEMINI_API_KEY,
+                base_url=GEMINI_OPENAI_BASE_URL,
+                timeout=self.timeout,
+                max_retries=0,
             )
+            self.model = model or settings.GEMINI_MODEL
 
         else:
             raise ValueError(
                 f"Unsupported provider: {self.provider}"
             )
+
+    @staticmethod
+    def _retry_after(response: Any) -> float | None:
+        """Extract a numeric Retry-After value when available."""
+        try:
+            value = response.headers.get("retry-after")
+            if value is None:
+                return None
+
+            delay = float(value)
+            if delay < 0:
+                return None
+
+            return delay
+        except (AttributeError, TypeError, ValueError):
+            return None
+
+    async def _create_completion(
+        self,
+        **request_params: Any,
+    ) -> Any:
+        """Create a completion with bounded Gemini-only retries."""
+        retries = (
+            self.GEMINI_MAX_RETRIES
+            if self.provider == "gemini"
+            else 0
+        )
+
+        for attempt in range(retries + 1):
+            try:
+                return await (
+                    self.client.chat.completions.create(
+                        **request_params
+                    )
+                )
+
+            except APIStatusError as exc:
+                retryable = (
+                    exc.status_code
+                    in self.GEMINI_RETRYABLE_STATUS_CODES
+                )
+
+                if not retryable or attempt >= retries:
+                    raise
+
+                retry_after = self._retry_after(
+                    exc.response
+                )
+
+            except APIConnectionError:
+                if attempt >= retries:
+                    raise
+
+                retry_after = None
+
+            delay = min(
+                self.GEMINI_RETRY_BASE_DELAY * (2 ** attempt),
+                self.GEMINI_RETRY_MAX_DELAY,
+            )
+
+            if retry_after is not None:
+                delay = min(
+                    retry_after,
+                    self.GEMINI_RETRY_MAX_DELAY,
+                )
+
+            logger.warning(
+                "Transient Gemini request failure; "
+                "retrying | Attempt: %d/%d | Delay: %.2fs",
+                attempt + 1,
+                retries,
+                delay,
+            )
+
+            await asyncio.sleep(delay)
+
+        raise RuntimeError(
+            "LLM completion retry loop exited unexpectedly"
+        )
 
     async def generate_response(
         self,
@@ -77,7 +177,6 @@ class LLMService:
         max_tokens: int | None = None,
         response_format: dict[str, Any] | None = None,
     ) -> str:
-
         if system_prompt is None:
             system_prompt = (
                 "You are NexusAI, a helpful and accurate "
@@ -110,14 +209,10 @@ class LLMService:
         }
 
         if response_format is not None:
-            request_params["response_format"] = (
-                response_format
-            )
+            request_params["response_format"] = response_format
 
-        response = (
-            await self.client.chat.completions.create(
-                **request_params
-            )
+        response = await self._create_completion(
+            **request_params
         )
 
         if not response.choices:
@@ -137,16 +232,18 @@ class LLMService:
 
         if choice.finish_reason == "length":
             raise RuntimeError(
-                "LLM response truncated. "
-                "Increase max_tokens."
+                "LLM response truncated. Increase max_tokens."
+            )
+
+        if choice.finish_reason == "content_filter":
+            raise RuntimeError(
+                "LLM response was filtered by the provider"
             )
 
         content = choice.message.content
 
         if not content or not content.strip():
-            raise RuntimeError(
-                "LLM returned empty content"
-            )
+            raise RuntimeError("LLM returned empty content")
 
         return content.strip()
 
@@ -157,7 +254,6 @@ class LLMService:
         temperature: float = 0.0,
         max_tokens: int | None = None,
     ) -> AgentLLMResponse:
-
         request_params = {
             "model": self.model,
             "messages": messages,
@@ -172,10 +268,8 @@ class LLMService:
         if tools:
             request_params["tools"] = tools
 
-        response = (
-            await self.client.chat.completions.create(
-                **request_params
-            )
+        response = await self._create_completion(
+            **request_params
         )
 
         if not response.choices:
@@ -199,7 +293,6 @@ class LLMService:
         tool_calls = []
 
         for call in message.tool_calls or []:
-
             if call.type != "function":
                 raise RuntimeError(
                     f"Unsupported tool call type: {call.type}"
@@ -240,16 +333,41 @@ class LLMService:
             finish_reason=choice.finish_reason,
         )
 
+    async def check_health(self) -> None:
+        if self.provider == "gemini":
+            async with httpx.AsyncClient(
+                base_url=GEMINI_REST_BASE_URL,
+                headers={
+                    "x-goog-api-key": (
+                        settings.GEMINI_API_KEY or ""
+                    ),
+                },
+                timeout=3.0,
+            ) as client:
+                response = await client.get(
+                    f"models/{self.model}"
+                )
+                response.raise_for_status()
+
+            return
+
+        await self.client.models.list()
+
+    async def close(self) -> None:
+        await self.client.close()
+
 
 llm_service = LLMService()
 
+if settings.LLM_PROVIDER == "ollama":
+    agent_model = settings.AGENT_OLLAMA_MODEL
+elif settings.LLM_PROVIDER == "openai":
+    agent_model = settings.AGENT_OPENAI_MODEL
+else:
+    agent_model = settings.AGENT_GEMINI_MODEL
 
 agent_llm_service = LLMService(
-    model=(
-        settings.AGENT_OLLAMA_MODEL
-        if settings.LLM_PROVIDER == "ollama"
-        else settings.AGENT_OPENAI_MODEL
-    ),
+    model=agent_model,
     max_tokens=settings.AGENT_LLM_MAX_TOKENS,
     timeout=settings.AGENT_LLM_TIMEOUT,
 )

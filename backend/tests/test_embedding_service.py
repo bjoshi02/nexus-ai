@@ -155,3 +155,77 @@ async def test_openai_embeddings_request_configured_dimensions(
     assert request["model"] == "text-embedding-3-small"
     assert request["input"] == ["test"]
     assert request["dimensions"] == settings.EMBEDDING_DIMENSION
+
+
+def test_explicit_gemini_provider_does_not_change_global_settings(
+    monkeypatch,
+):
+    from backend.app.core.config import settings
+
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "test-key")
+    original_provider = settings.EMBEDDING_PROVIDER
+    original_model = settings.EMBEDDING_MODEL
+
+    service = EmbeddingService(
+        provider="gemini",
+        model="gemini-embedding-001",
+        batch_size=8,
+    )
+
+    try:
+        assert service.provider == "gemini"
+        assert service.model == "gemini-embedding-001"
+        assert service.batch_size == 8
+        assert settings.EMBEDDING_PROVIDER == original_provider
+        assert settings.EMBEDDING_MODEL == original_model
+    finally:
+        import asyncio
+        asyncio.run(service.close())
+
+
+def test_explicit_ollama_provider_uses_nomic_model():
+    service = EmbeddingService(
+        provider="ollama",
+        model="nomic-embed-text",
+        batch_size=4,
+    )
+
+    try:
+        assert service.provider == "ollama"
+        assert service.model == "nomic-embed-text"
+        assert service.batch_size == 4
+    finally:
+        import asyncio
+        asyncio.run(service.close())
+
+
+def test_explicit_openai_provider_uses_configured_model(
+    monkeypatch,
+):
+    from backend.app.core.config import settings
+
+    monkeypatch.setattr(settings, "OPENAI_API_KEY", "test-key")
+
+    service = EmbeddingService(
+        provider="openai",
+        model="text-embedding-3-small",
+    )
+
+    try:
+        assert service.provider == "openai"
+        assert service.model == "text-embedding-3-small"
+    finally:
+        import asyncio
+        asyncio.run(service.close())
+
+
+def test_embedding_service_rejects_non_positive_batch_size():
+    with pytest.raises(
+        ValueError,
+        match="batch size must be positive",
+    ):
+        EmbeddingService(
+            provider="ollama",
+            model="nomic-embed-text",
+            batch_size=0,
+        )

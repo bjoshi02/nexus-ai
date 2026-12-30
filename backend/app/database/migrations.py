@@ -1,6 +1,7 @@
 import hashlib
 import logging
 import re
+
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -17,6 +18,8 @@ MIGRATIONS_DIR = (
 )
 
 ADVISORY_LOCK_KEY = 2026122901
+
+LEGACY_SCHEMA_VERSION = 9
 
 MIGRATION_TABLE_SQL = """
 CREATE TABLE IF NOT EXISTS schema_migrations (
@@ -98,7 +101,10 @@ class MigrationRunner:
         seen_versions = set()
 
         for path in sorted(self.migrations_dir.glob("*.sql")):
-            match = re.fullmatch(r"(\d+)_([a-zA-Z0-9_-]+)\.sql", path.name)
+            match = re.fullmatch(
+                r"(\d+)_([a-zA-Z0-9_-]+)\.sql",
+                path.name,
+            )
 
             if not match:
                 raise ValueError(
@@ -113,6 +119,7 @@ class MigrationRunner:
                 )
 
             seen_versions.add(version)
+
             sql = path.read_text(encoding="utf-8")
 
             if not sql.strip():
@@ -136,10 +143,15 @@ class MigrationRunner:
                 f"No SQL migrations found in {self.migrations_dir}"
             )
 
-        return sorted(migrations, key=lambda item: item.version)
+        return sorted(
+            migrations,
+            key=lambda item: item.version,
+        )
 
     async def _is_legacy_schema_complete(self, connection) -> bool:
-        cursor = await connection.execute(LEGACY_SCHEMA_CHECK_SQL)
+        cursor = await connection.execute(
+            LEGACY_SCHEMA_CHECK_SQL
+        )
         row = await cursor.fetchone()
         return bool(row[0])
 
@@ -147,8 +159,14 @@ class MigrationRunner:
         self,
         connection,
         migrations: list[Migration],
-    ) -> None:
-        for migration in migrations:
+    ) -> list[Migration]:
+        legacy_migrations = [
+            migration
+            for migration in migrations
+            if migration.version <= LEGACY_SCHEMA_VERSION
+        ]
+
+        for migration in legacy_migrations:
             await connection.execute(
                 """
                 INSERT INTO schema_migrations (
@@ -167,9 +185,13 @@ class MigrationRunner:
             )
 
         logger.info(
-            "Adopted existing database schema; registered %d migrations",
-            len(migrations),
+            "Adopted existing database schema; registered %d "
+            "legacy migrations through version %d",
+            len(legacy_migrations),
+            LEGACY_SCHEMA_VERSION,
         )
+
+        return legacy_migrations
 
     async def run(self) -> None:
         migrations = self.discover_migrations()
@@ -181,7 +203,9 @@ class MigrationRunner:
                     (ADVISORY_LOCK_KEY,),
                 )
 
-                await connection.execute(MIGRATION_TABLE_SQL)
+                await connection.execute(
+                    MIGRATION_TABLE_SQL
+                )
 
                 cursor = await connection.execute(
                     """
@@ -190,6 +214,7 @@ class MigrationRunner:
                     ORDER BY version
                     """
                 )
+
                 applied_rows = await cursor.fetchall()
 
                 applied = {
@@ -203,11 +228,16 @@ class MigrationRunner:
                 if not applied and await self._is_legacy_schema_complete(
                     connection
                 ):
-                    await self._adopt_legacy_schema(
+                    adopted = await self._adopt_legacy_schema(
                         connection,
                         migrations,
                     )
-                    return
+
+                    for migration in adopted:
+                        applied[migration.version] = {
+                            "filename": migration.filename,
+                            "checksum": migration.checksum,
+                        }
 
                 for migration in migrations:
                     existing = applied.get(migration.version)
@@ -255,7 +285,9 @@ class MigrationRunner:
                         ),
                     )
 
-                logger.info("Database migrations are up to date")
+                logger.info(
+                    "Database migrations are up to date"
+                )
 
 
 migration_runner = MigrationRunner()

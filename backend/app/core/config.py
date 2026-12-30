@@ -1,5 +1,5 @@
 from typing import Literal
-
+from math import isfinite
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -19,11 +19,17 @@ class Settings(BaseSettings):
     ENVIRONMENT: Literal["development", "production"] = "development"
 
     # LLM configuration
-    LLM_PROVIDER: Literal["ollama", "openai"] = "ollama"
+    LLM_PROVIDER: Literal["ollama", "openai", "gemini"] = "ollama"
+
     OLLAMA_BASE_URL: str = "http://localhost:11434/v1"
     OLLAMA_MODEL: str = "llama3.1:8b"
+
     OPENAI_API_KEY: str | None = Field(default=None, repr=False)
     OPENAI_MODEL: str = "gpt-4o-mini"
+
+    GEMINI_API_KEY: str | None = Field(default=None, repr=False)
+    GEMINI_MODEL: str = "gemini-3.8-flash"
+
     LLM_TEMPERATURE: float = 0.2
     LLM_MAX_TOKENS: int = 1024
     LLM_TIMEOUT: float = 120.0
@@ -31,19 +37,25 @@ class Settings(BaseSettings):
     # Agent LLM configuration
     AGENT_OLLAMA_MODEL: str | None = None
     AGENT_OPENAI_MODEL: str | None = None
+    AGENT_GEMINI_MODEL: str | None = None
     AGENT_LLM_MAX_TOKENS: int = 4096
     AGENT_LLM_TIMEOUT: float = 180.0
     AGENT_ENGINE: Literal["custom", "langgraph"] = "langgraph"
     NEXUSAI_APPROVAL_DEMO: bool = False
 
     # Embedding configuration
-    EMBEDDING_PROVIDER: Literal["ollama", "openai"] = "ollama"
+    EMBEDDING_PROVIDER: Literal["ollama", "openai", "gemini"] = "ollama"
     EMBEDDING_MODEL: str = "nomic-embed-text"
     OPENAI_EMBEDDING_MODEL: str = "text-embedding-3-small"
+    GEMINI_EMBEDDING_MODEL: str = "gemini-embedding-001"
     EMBEDDING_BASE_URL: str = "http://localhost:11434"
+
     EMBEDDING_BATCH_SIZE: int = 32
     EMBEDDING_TIMEOUT: float = 120.0
     EMBEDDING_DIMENSION: int = 768
+    GEMINI_EMBEDDING_MAX_RETRIES: int = 3
+    GEMINI_EMBEDDING_MAX_CONCURRENCY: int = 4
+    GEMINI_EMBEDDING_MAX_RETRY_DELAY: float = 8.0
 
     # RAG retrieval and chunking
     RERANKER_ENABLED: bool = True
@@ -79,6 +91,7 @@ class Settings(BaseSettings):
     POSTGRES_DB: str = "nexusai"
     POSTGRES_USER: str = "nexus_user"
     POSTGRES_PASSWORD: str = Field(default="", repr=False)
+
     POSTGRES_SSLMODE: Literal[
         "disable",
         "allow",
@@ -125,8 +138,10 @@ class Settings(BaseSettings):
         "POSTGRES_USER",
         "OLLAMA_MODEL",
         "OPENAI_MODEL",
+        "GEMINI_MODEL",
         "EMBEDDING_MODEL",
         "OPENAI_EMBEDDING_MODEL",
+        "GEMINI_EMBEDDING_MODEL",
         mode="before",
     )
     @classmethod
@@ -135,11 +150,23 @@ class Settings(BaseSettings):
             raise ValueError("This setting must not be blank")
         return value.strip()
 
+    @field_validator("AGENT_GEMINI_MODEL", mode="before")
+    @classmethod
+    def normalize_optional_agent_gemini_model(
+        cls, value: str | None
+    ) -> str | None:
+        if value is None:
+            return None
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("AGENT_GEMINI_MODEL must not be blank")
+        return value.strip()
+
     @field_validator(
         "LLM_MAX_TOKENS",
         "AGENT_LLM_MAX_TOKENS",
         "EMBEDDING_BATCH_SIZE",
         "EMBEDDING_DIMENSION",
+        "GEMINI_EMBEDDING_MAX_CONCURRENCY",
         "RAG_CHUNK_SIZE",
         "RAG_TOP_K",
         "RAG_CHUNK_SIZE_TOKENS",
@@ -158,30 +185,54 @@ class Settings(BaseSettings):
             raise ValueError("Value must be greater than zero")
         return value
 
+    @field_validator("GEMINI_EMBEDDING_MAX_RETRIES")
+    @classmethod
+    def validate_non_negative_retries(cls, value: int) -> int:
+        if value < 0:
+            raise ValueError("Gemini embedding retries cannot be negative")
+        return value
+
     @field_validator(
         "LLM_TIMEOUT",
         "AGENT_LLM_TIMEOUT",
         "EMBEDDING_TIMEOUT",
+        "GEMINI_EMBEDDING_MAX_RETRY_DELAY",
     )
     @classmethod
     def validate_positive_timeouts(cls, value: float) -> float:
-        if value <= 0:
-            raise ValueError("Timeout must be greater than zero")
+        if not isfinite(value) or value <= 0:
+            raise ValueError("Value must be finite and greater than zero")
         return value
+
+    @field_validator(
+        "AGENT_OLLAMA_MODEL",
+        "AGENT_OPENAI_MODEL",
+        mode="before",
+    )
+    @classmethod
+    def normalize_optional_agent_models(
+        cls,
+        value: str | None,
+    ) -> str | None:
+        if value is None:
+            return None
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("Agent model overrides must not be blank")
+        return value.strip()
 
     @field_validator("LLM_TEMPERATURE", "RAG_QUERY_TRANSFORM_TEMPERATURE")
     @classmethod
     def validate_temperature(cls, value: float) -> float:
-        if not 0.0 <= value <= 2.0:
-            raise ValueError("Temperature must be between 0 and 2")
+        if not isfinite(value) or not 0.0 <= value <= 2.0:
+            raise ValueError("Temperature must be finite and between 0 and 2")
         return value
 
     @field_validator("RAG_SIMILARITY_THRESHOLD")
     @classmethod
     def validate_similarity_threshold(cls, value: float) -> float:
-        if not 0.0 <= value <= 1.0:
+        if not isfinite(value) or not 0.0 <= value <= 1.0:
             raise ValueError(
-                "Similarity threshold must be between 0 and 1"
+                "Similarity threshold must be finite and between 0 and 1"
             )
         return value
 
@@ -192,9 +243,16 @@ class Settings(BaseSettings):
             raise ValueError("Chunk overlap cannot be negative")
         return value
 
-    @field_validator("OPENAI_API_KEY", "POSTGRES_PASSWORD", mode="before")
+    @field_validator(
+        "OPENAI_API_KEY",
+        "GEMINI_API_KEY",
+        "POSTGRES_PASSWORD",
+        mode="before",
+    )
     @classmethod
-    def normalize_optional_secrets(cls, value: str | None) -> str | None:
+    def normalize_optional_secrets(
+        cls, value: str | None
+    ) -> str | None:
         if value is None:
             return None
         return value.strip()
@@ -207,15 +265,15 @@ class Settings(BaseSettings):
         if self.AGENT_OPENAI_MODEL is None:
             self.AGENT_OPENAI_MODEL = self.OPENAI_MODEL
 
+        if self.AGENT_GEMINI_MODEL is None:
+            self.AGENT_GEMINI_MODEL = self.GEMINI_MODEL
+
         if self.RAG_CHUNK_OVERLAP >= self.RAG_CHUNK_SIZE:
             raise ValueError(
                 "RAG_CHUNK_OVERLAP must be smaller than RAG_CHUNK_SIZE"
             )
 
-        if (
-            self.RAG_CHUNK_OVERLAP_TOKENS
-            >= self.RAG_CHUNK_SIZE_TOKENS
-        ):
+        if self.RAG_CHUNK_OVERLAP_TOKENS >= self.RAG_CHUNK_SIZE_TOKENS:
             raise ValueError(
                 "RAG_CHUNK_OVERLAP_TOKENS must be smaller than "
                 "RAG_CHUNK_SIZE_TOKENS"
@@ -232,13 +290,23 @@ class Settings(BaseSettings):
 
         if self.EMBEDDING_PROVIDER == "openai":
             self.EMBEDDING_MODEL = self.OPENAI_EMBEDDING_MODEL
+        elif self.EMBEDDING_PROVIDER == "gemini":
+            self.EMBEDDING_MODEL = self.GEMINI_EMBEDDING_MODEL
 
         if (
             self.LLM_PROVIDER == "openai"
             or self.EMBEDDING_PROVIDER == "openai"
         ) and not self.OPENAI_API_KEY:
             raise ValueError(
-                "OPENAI_API_KEY is required when LLM_PROVIDER is openai"
+                "OPENAI_API_KEY is required when an OpenAI provider is selected"
+            )
+
+        if (
+            self.LLM_PROVIDER == "gemini"
+            or self.EMBEDDING_PROVIDER == "gemini"
+        ) and not self.GEMINI_API_KEY:
+            raise ValueError(
+                "GEMINI_API_KEY is required when a Gemini provider is selected"
             )
 
         if self.ENVIRONMENT == "production":
@@ -258,7 +326,6 @@ class Settings(BaseSettings):
                     raise ValueError(
                         "Production CORS origins must use HTTPS"
                     )
-
                 if "*" in origin:
                     raise ValueError(
                         "Wildcard CORS origins are not allowed in production"
